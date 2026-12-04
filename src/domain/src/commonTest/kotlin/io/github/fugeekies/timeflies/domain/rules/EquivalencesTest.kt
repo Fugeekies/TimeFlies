@@ -51,6 +51,32 @@ class EquivalencesTest {
     }
 
     @Test
+    fun bestMatchSortedAgreesWithUnorderedMatchingAcrossNearestDateTies() {
+        val event = testEvent("self", "2018-07-15")
+        val target = LocalDate(1997, 12, 1)
+        val candidates = listOf(
+            testEvent("self", "1997-12-01"),
+            testEvent("later-id", "1997-11-01", importance = 2),
+            testEvent("best-id", "1997-11-01", importance = 2),
+            testEvent("earlier-date", "1997-12-31", importance = 2),
+            testEvent("too-far", "1994-01-01"),
+        )
+        val sorted = candidates.sortedBy { it.dateFor(region) }
+        val expected = Equivalences.bestMatch(event, target, candidates, region, today)?.id
+
+        assertEquals("best-id", expected)
+        assertEquals(expected, Equivalences.bestMatchSorted(event, target, sorted, region, today)?.id)
+    }
+
+    @Test
+    fun bestMatchSortedIgnoresEventsLessThanAYearOld() {
+        val event = testEvent("old", "2010-01-01")
+        val recent = testEvent("recent", "2026-01-01")
+
+        assertNull(Equivalences.bestMatchSorted(event, LocalDate(2026, 1, 1), listOf(recent), region, today))
+    }
+
+    @Test
     fun pairsOnlyTheSameTypeAndNeverTheEventItself() {
         val event = testEvent("self", "2000-01-01", type = EventType.SITCOM_HIT)
         val candidates = listOf(event, testEvent("other-type", "2000-01-02", type = EventType.BLOCKBUSTER))

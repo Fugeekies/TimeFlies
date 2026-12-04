@@ -34,6 +34,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Changed
 
+- Dépendances mises à jour : Kotlin 2.5.0, Compose Hot Reload 1.3.0, Android Gradle Plugin 9.5.3, kotlinx.serialization 1.13.0 et Gradle 9.9.3.
 - Notification Windows au lancement de TimeFlies (au démarrage du PC ou à la main), une fois par jour, au lieu de chaque matin à une heure choisie : plus de réglage d'heure ni de vérification toutes les minutes, l'application ne fait plus rien en attendant dans la barre des tâches. L'infobulle se met à jour à minuit et quand les réglages changent. `settings.json` passe en version 9 ; le choix d'activer la notification est gardé.
 - Revue du code : les cas d'usage des écrans passent en un seul lot (`AppUseCases`) au lieu de quinze paramètres de `App()` ; les petits composables communs (titre d'écran, message, panneau) sont dans `ui/components` au lieu d'être recopiés d'écran en écran ; une seule fabrique DataStore pour `settings.json` et `personal-events.json` ; une seule aide `recoverFailures` remplace les `try`/`catch` recopiés dans les ViewModels ; imports triés et inutiles retirés. Aucun changement visible.
 - Sport sans répétition : le premier et le dernier Ballon d'or d'un même joueur seulement (Messi 2009 et 2023, Cristiano Ronaldo 2008 et 2017), et seulement le record du monde actuel de chaque discipline (Beamon, Lavillenie, Kipchoge et le premier record de Duplantis retirés).
@@ -51,6 +52,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Performance
 
+- Équivalences : la recherche de la correspondance la plus proche s'arrête dès qu'aucun événement plus éloigné ne peut la battre, au lieu de parcourir toute la fenêtre de cinq ans.
 - Recherche de « Quel âge ? » : les titres sont mis en minuscules et sans accents une seule fois, et non plus à chaque lettre tapée ; 20 recherches sur la vraie base en 5,5 ms au lieu de 20,5 ms (`docs/benchmarks/performance-2026-11-20-revue.md`). Les listes d'Équivalences et de « Quel âge ? » demandent directement les événements d'au moins un an au lieu de tout lire puis filtrer.
 - APK Android réduite par R8 : 2,7 Mo au lieu de 11 Mo.
 - Widget Android : recalculé seulement quand ce qu'il affiche change (naissance, région, premier lancement, style), plus à chaque réglage d'Équivalences.
@@ -62,6 +64,10 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 - Les événements se chargent hors du fil de l'interface : le premier écran ne se fige plus pendant la lecture de la base, qui grossira jusqu'à 5 000 événements.
 - Équivalences, « Quel âge ? » et Réglages se recalculent aussi à minuit quand l'application reste ouverte, comme Aujourd'hui.
 - Windows, en débogage : fermer la fenêtre quitte l'application, au lieu de la cacher en gardant le port du débogueur (F5 ne relançait plus rien).
+
+### Security
+
+- Le wrapper Gradle vérifie désormais le SHA-256 de la distribution avant de l'utiliser.
 
 ## [0.1.0] - 2026-11-16
 

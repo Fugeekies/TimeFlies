@@ -50,10 +50,87 @@ object Equivalences {
             .minWithOrNull(ranking(target, region))
     }
 
+    /**
+     * The equivalent of [event] among [sortedCandidates], sorted by regional date. Checks only the nearest date
+     * groups, stopping once a farther candidate cannot outrank the best match found so far.
+     */
+    fun bestMatchSorted(
+        event: Event,
+        target: LocalDate,
+        sortedCandidates: List<Event>,
+        region: Region,
+        today: LocalDate,
+    ): Event? {
+        if (target > today) return null
+        val window = window(target)
+        val start = lowerBound(sortedCandidates, window.start, region)
+        val end = upperBound(sortedCandidates, window.endInclusive, region)
+        var left = lowerBound(sortedCandidates, target, region) - 1
+        var right = left + 1
+        var best: Event? = null
+        var bestDistance = Int.MAX_VALUE
+        val ranking = ranking(target, region)
+
+        while (left >= start || right < end) {
+            val leftDate = sortedCandidates.getOrNull(left)?.dateFor(region)
+            val rightDate = sortedCandidates.getOrNull(right)?.dateFor(region)
+            val leftDistance = leftDate?.let { abs(it.daysUntil(target)) } ?: Int.MAX_VALUE
+            val rightDistance = rightDate?.let { abs(it.daysUntil(target)) } ?: Int.MAX_VALUE
+            val nextDistance = minOf(leftDistance, rightDistance)
+            if (nextDistance > bestDistance) break
+
+            if (leftDistance == nextDistance) {
+                while (left >= start && sortedCandidates[left].dateFor(region) == leftDate) {
+                    val candidate = sortedCandidates[left--]
+                    if (candidate.id != event.id && candidate.type == event.type &&
+                        isOldEnough(candidate.dateFor(region), today) &&
+                        (best == null || ranking.compare(candidate, best) < 0)
+                    ) {
+                        best = candidate
+                        bestDistance = nextDistance
+                    }
+                }
+            }
+            if (rightDistance == nextDistance) {
+                while (right < end && sortedCandidates[right].dateFor(region) == rightDate) {
+                    val candidate = sortedCandidates[right++]
+                    if (candidate.id != event.id && candidate.type == event.type &&
+                        isOldEnough(candidate.dateFor(region), today) &&
+                        (best == null || ranking.compare(candidate, best) < 0)
+                    ) {
+                        best = candidate
+                        bestDistance = nextDistance
+                    }
+                }
+            }
+        }
+        return best
+    }
+
     /** Order of the candidates for [target]: the closest first, then the highest importance, the earliest date, the smallest id. */
     fun ranking(target: LocalDate, region: Region): Comparator<Event> =
         compareBy<Event> { abs(it.dateFor(region).daysUntil(target)) }
             .thenByDescending { it.importance }
             .thenBy { it.dateFor(region) }
             .thenBy { it.id }
+
+    private fun lowerBound(sorted: List<Event>, date: LocalDate, region: Region): Int {
+        var low = 0
+        var high = sorted.size
+        while (low < high) {
+            val mid = (low + high) ushr 1
+            if (sorted[mid].dateFor(region) < date) low = mid + 1 else high = mid
+        }
+        return low
+    }
+
+    private fun upperBound(sorted: List<Event>, date: LocalDate, region: Region): Int {
+        var low = 0
+        var high = sorted.size
+        while (low < high) {
+            val mid = (low + high) ushr 1
+            if (sorted[mid].dateFor(region) <= date) low = mid + 1 else high = mid
+        }
+        return low
+    }
 }

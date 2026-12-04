@@ -2,7 +2,6 @@ package io.github.fugeekies.timeflies.domain.usecase
 
 import io.github.fugeekies.timeflies.domain.model.Equivalence
 import io.github.fugeekies.timeflies.domain.model.EquivalenceSide
-import io.github.fugeekies.timeflies.domain.model.Event
 import io.github.fugeekies.timeflies.domain.model.EventType
 import io.github.fugeekies.timeflies.domain.model.Family
 import io.github.fugeekies.timeflies.domain.model.Region
@@ -39,7 +38,7 @@ class GetEquivalences(
                 val date = event.dateFor(region)
                 val others = otherBirths.map { otherBirth ->
                     val target = Equivalences.targetDate(date, userBirth, otherBirth)
-                    Equivalences.bestMatch(event, target, around(ofType, target, region), region, today)?.let { match ->
+                    Equivalences.bestMatchSorted(event, target, ofType, region, today)?.let { match ->
                         val matchDate = match.dateFor(region)
                         EquivalenceSide(match, matchDate, Ages.userAge(otherBirth, matchDate))
                     }
@@ -49,24 +48,5 @@ class GetEquivalences(
             }
         }
         return cards.sortedWith(compareByDescending<Equivalence> { it.user.date }.thenBy { it.user.event.id })
-    }
-
-    /** The events of [sorted] within the tolerance of [target], found by binary search. */
-    private fun around(sorted: List<Event>, target: LocalDate, region: Region): List<Event> {
-        val window = Equivalences.window(target)
-        val start = lowerBound(sorted, window.start, region)
-        var end = start
-        while (end < sorted.size && sorted[end].dateFor(region) <= window.endInclusive) end++
-        return sorted.subList(start, end)
-    }
-
-    private fun lowerBound(sorted: List<Event>, date: LocalDate, region: Region): Int {
-        var low = 0
-        var high = sorted.size
-        while (low < high) {
-            val mid = (low + high) ushr 1
-            if (sorted[mid].dateFor(region) < date) low = mid + 1 else high = mid
-        }
-        return low
     }
 }
