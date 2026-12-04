@@ -1,17 +1,17 @@
-# Versions stables figées au jalon 1 (14/11/2026), toutes publiées depuis au moins deux semaines.
+# Versions stables vérifiées le 04/12/2026.
 # DataStore 1.3.0 et Okio 3.18.2 ajoutés au jalon 4, Kermit 2.2.0 au jalon 6 (15/11/2026).
 # Glance 1.2.0 et WorkManager 2.12.0 ajoutés au jalon 11 (16/11/2026), publiés les 26/08 et 23/09/2026.
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 compose-multiplatform = "1.12.2"
 compose-material3 = "1.9.0"
-compose-hot-reload = "1.2.0"
+compose-hot-reload = "1.3.0"
 androidx-lifecycle = "2.11.0"
-android-gradle-plugin = "9.5.0"
+android-gradle-plugin = "9.5.3"
 androidx-activity = "1.13.0"
 kotlinx-coroutines = "1.11.0"
 kotlinx-datetime = "0.8.0"
-kotlinx-serialization = "1.12.0"
+kotlinx-serialization = "1.13.0"
 androidx-datastore = "1.3.0"
 okio = "3.18.2"
 kermit = "2.2.0"
