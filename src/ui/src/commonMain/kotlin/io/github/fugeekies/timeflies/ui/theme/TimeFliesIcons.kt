@@ -37,6 +37,17 @@ object TimeFliesIcons {
         moveTo(20f, 20f); lineTo(16f, 16f)
     }
 
+    val Close: ImageVector = strokeIcon("Close") {
+        moveTo(6f, 6f); lineTo(18f, 18f)
+        moveTo(18f, 6f); lineTo(6f, 18f)
+    }
+
+    val Info: ImageVector = strokeIcon("Info") {
+        moveTo(12f, 21f); arcTo(9f, 9f, 0f, true, true, 12f, 3f); arcTo(9f, 9f, 0f, true, true, 12f, 21f); close()
+        moveTo(12f, 11f); lineTo(12f, 17f)
+        moveTo(11.5f, 7f); lineTo(12.5f, 7f)
+    }
+
     val Tune: ImageVector = strokeIcon("Tune") {
         moveTo(4f, 6f); lineTo(14f, 6f); moveTo(18f, 6f); lineTo(20f, 6f)
         moveTo(4f, 12f); lineTo(8f, 12f); moveTo(12f, 12f); lineTo(20f, 12f)

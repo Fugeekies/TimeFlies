@@ -99,9 +99,14 @@
 
     <string name="event_ages_title">Wie alt?</string>
     <string name="event_ages_search_hint">Suche einen Film, eine Serie, einen Künstler…</string>
+    <string name="event_ages_clear_search">Suche löschen</string>
+    <string name="event_ages_source_info">Quellenangabe</string>
+    <string name="event_ages_source_title">Quelle des Ereignisses</string>
+    <string name="event_ages_source_site">Website: %1$s</string>
     <string name="event_ages_no_results">Kein Ereignis passt zu dieser Suche.</string>
     <string name="event_ages_no_themes">Kein Thema ausgewählt. Wähle über die Schaltfläche Themen mindestens eines aus.</string>
     <string name="event_ages_reduced">Gib deinen Geburtsmonat und dein Geburtsjahr an, um dein Alter bei jedem Ereignis zu sehen.</string>
+    <string name="open_source">Quelle öffnen</string>
     <string name="event_ages_a11y_line">%1$s: %2$s.</string>
     <plurals name="years_signed">
         <item quantity="one">%1$s Jahr</item>

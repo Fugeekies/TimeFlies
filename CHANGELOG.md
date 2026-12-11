@@ -11,6 +11,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Added
 
+- « Quel âge ? » : bouton d'information par événement pour afficher le site source et ouvrir la page correspondante ; croix pour effacer la recherche en un clic.
 - Événements personnels : Réglages › Mes événements pour ajouter, modifier ou supprimer ses propres dates (titre, date au jour près). Leurs anniversaires arrivent sur Aujourd'hui, le widget Android et la notification Windows, et ils ouvrent la liste de « Quel âge ? » ; pas d'équivalence. Dessin au trait et couleur à eux. **Exporter** et **Importer** un fichier `timeflies-events.json` par le sélecteur de fichiers du système pour changer de téléphone ou de PC, sans doublon ni effacement ; rien n'est envoyé sur Internet.
 - Page de présentation en anglais sur [fugeekies.github.io/TimeFlies](https://fugeekies.github.io/TimeFlies/), publiée par le workflow « Pages », avec les captures des vrais écrans (`./gradlew :desktopApp:siteScreenshots`) et une image d'aperçu pour les réseaux sociaux.
 
@@ -34,6 +35,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Changed
 
+- Les thèmes cochés dans Équivalences et « Quel âge ? » restent partagés pendant la session, puis reviennent à « Tout cocher » à la fermeture de l'application. Les filtres détaillés de Réglages › Événements ne changent pas.
 - Dépendances mises à jour : Kotlin 2.5.0, Compose Hot Reload 1.3.0, Android Gradle Plugin 9.5.3, kotlinx.serialization 1.13.0 et Gradle 9.9.3.
 - Notification Windows au lancement de TimeFlies (au démarrage du PC ou à la main), une fois par jour, au lieu de chaque matin à une heure choisie : plus de réglage d'heure ni de vérification toutes les minutes, l'application ne fait plus rien en attendant dans la barre des tâches. L'infobulle se met à jour à minuit et quand les réglages changent. `settings.json` passe en version 9 ; le choix d'activer la notification est gardé.
 - Revue du code : les cas d'usage des écrans passent en un seul lot (`AppUseCases`) au lieu de quinze paramètres de `App()` ; les petits composables communs (titre d'écran, message, panneau) sont dans `ui/components` au lieu d'être recopiés d'écran en écran ; une seule fabrique DataStore pour `settings.json` et `personal-events.json` ; une seule aide `recoverFailures` remplace les `try`/`catch` recopiés dans les ViewModels ; imports triés et inutiles retirés. Aucun changement visible.
@@ -59,6 +61,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Fixed
 
+- Maman, j'ai raté l'avion ! : correction de la date de sortie en France, passée du 11 au 19 décembre 1990.
 - « Quel âge ? » et Équivalences : un âge ajouté naît le même jour de l'année que toi, l'écart est donc la différence des âges affichés. Né en février 1995 (31 ans), un âge « 32 » affichait « Moins d'un an d'écart » au lieu de « 1 an d'écart ».
 - Premier lancement : quand l'écran revenait dans la même session (« Revoir le premier lancement » du panneau de débogage), « C'est parti » et « Plus tard » restaient désactivés.
 - Les événements se chargent hors du fil de l'interface : le premier écran ne se fige plus pendant la lecture de la base, qui grossira jusqu'à 5 000 événements.

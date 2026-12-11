@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.Event
+import io.github.fugeekies.timeflies.domain.model.Family
 import io.github.fugeekies.timeflies.domain.port.DebugTools
 import io.github.fugeekies.timeflies.domain.usecase.ReleaseUpdates
 import io.github.fugeekies.timeflies.ui.debug.DebugScreen
@@ -56,6 +57,7 @@ import io.github.fugeekies.timeflies.ui.today.TodayScreen
 import io.github.fugeekies.timeflies.ui.today.TodayViewModel
 import io.github.fugeekies.timeflies.ui.update.UpdateBanner
 import io.github.fugeekies.timeflies.ui.update.UpdateViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -77,6 +79,7 @@ enum class AppScreen { TODAY, SETTINGS }
  * What only one platform adds to the shared screens; the defaults add nothing (Android for now).
  *
  * @property screenRequest a screen to open, asked from outside the window; [onScreenRequestHandled] clears it.
+ * @property windowVisible whether the platform window is visible; closing the Windows window clears transient search.
  * @property showWindowsPanel Settings shows the "Notification et démarrage" panel.
  * @property sendNotification the debug panel offers to send today's Windows notification at once.
  * @property widget Android: Settings shows the "Écran d'accueil" panel; null elsewhere.
@@ -88,6 +91,7 @@ enum class AppScreen { TODAY, SETTINGS }
 data class PlatformHooks(
     val screenRequest: AppScreen? = null,
     val onScreenRequestHandled: () -> Unit = {},
+    val windowVisible: Boolean = true,
     val showWindowsPanel: Boolean = false,
     val sendNotification: (() -> Unit)? = null,
     val widget: WidgetPinning? = null,
@@ -137,22 +141,33 @@ fun App(
     val destination = rememberSaveable { mutableStateOf(Destination.TODAY) }
     // Ages picked on the fly, shared by Equivalences and "Quel âge ?", forgotten when the app closes.
     val temporaryAges = remember { TemporaryAgesStore() }
+    var filtersInitializedFor by remember { mutableStateOf<Boolean?>(null) }
+    LaunchedEffect(settings?.onboardingDone) {
+        val current = settings ?: return@LaunchedEffect
+        if (current.onboardingDone) {
+            useCases.updateSettings.setEquivalenceFamilies(Family.THEMES.toSet())
+        }
+        filtersInitializedFor = current.onboardingDone
+    }
     key(language) {
         TimeFliesTheme(style = style, darkTheme = systemDark) {
             when (val current = settings) {
                 // Settings not read yet (a few milliseconds): a plain background rather than a flash of the wrong screen.
                 null -> Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
-                else -> if (!current.onboardingDone) {
-                    // A screen asked from the tray waits for nothing: the first launch screen comes first.
-                    LaunchedEffect(platform.screenRequest) { if (platform.screenRequest != null) platform.onScreenRequestHandled() }
-                    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-                        OnboardingScreen(
-                            viewModel { OnboardingViewModel(useCases.completeOnboarding, useCases.getEventGroups, useCases.clock) },
-                            Modifier.fillMaxSize().safeDrawingPadding(),
-                        )
+                else -> when {
+                    current.onboardingDone && filtersInitializedFor != true ->
+                        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+                    !current.onboardingDone -> {
+                        // A screen asked from the tray waits for nothing: the first launch screen comes first.
+                        LaunchedEffect(platform.screenRequest) { if (platform.screenRequest != null) platform.onScreenRequestHandled() }
+                        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                            OnboardingScreen(
+                                viewModel { OnboardingViewModel(useCases.completeOnboarding, useCases.getEventGroups, useCases.clock) },
+                                Modifier.fillMaxSize().safeDrawingPadding(),
+                            )
+                        }
                     }
-                } else {
-                    MainScreens(
+                    else -> MainScreens(
                         useCases, appVersion, debugTools, platform, releaseUpdates, themeMode,
                         onThemeMode = { themeMode = it },
                         destination = destination,
@@ -177,6 +192,13 @@ private fun MainScreens(
     temporaryAges: TemporaryAgesStore,
 ) {
     var current by destination
+    val eventAgesQuery = remember { MutableStateFlow("") }
+    LaunchedEffect(platform.windowVisible) {
+        if (!platform.windowVisible) {
+            eventAgesQuery.value = ""
+            useCases.updateSettings.setEquivalenceFamilies(Family.THEMES.toSet())
+        }
+    }
     LaunchedEffect(platform.screenRequest) {
         when (platform.screenRequest) {
             AppScreen.TODAY -> current = Destination.TODAY
@@ -233,7 +255,7 @@ private fun MainScreens(
                     modifier = content,
                 )
                 Destination.EVENT_AGES -> EventAgesScreen(
-                    viewModel { EventAgesViewModel(searchEvents, getEventAges, personalEvents, observeSettings, updateSettings, clock, temporaryAges) },
+                    viewModel { EventAgesViewModel(searchEvents, getEventAges, personalEvents, observeSettings, updateSettings, clock, temporaryAges, eventAgesQuery) },
                     request = eventRequest,
                     onRequestHandled = { eventRequest = null },
                     onOpenSettings = openSettings,
