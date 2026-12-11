@@ -1,0 +1,226 @@
+[
+  {
+    "id": "tech-wordpress-2003",
+    "date": "2003-05-27",
+    "title": {
+      "fr": "WordPress"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/WordPress",
+    "note": "Date à laquelle WordPress devient officiellement le successeur de b2 selon l'article. Wikidata Q13166 : même date."
+  },
+  {
+    "id": "tech-safari-2003",
+    "date": "2003-01-07",
+    "title": {
+      "fr": "Safari"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Safari_(navigateur_web)",
+    "note": "Date de première version donnée dans l'infobox et confirmée dans l'article. Wikidata Q35773 : même date."
+  },
+  {
+    "id": "tech-google-street-view-2007",
+    "date": "2007-05-25",
+    "title": {
+      "fr": "Google Street View"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Google_Street_View",
+    "note": "Lancement du service selon l'article. Wikidata Q213602 : même date."
+  },
+  {
+    "id": "tech-ebay-1995",
+    "date": "1995-09-03",
+    "title": {
+      "fr": "eBay"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/EBay",
+    "note": "Lancement du site selon l'article. Wikidata Q58024 : même date."
+  },
+  {
+    "id": "tech-yahoo-mail-1997",
+    "date": "1997-10-08",
+    "title": {
+      "fr": "Yahoo! Mail"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Yahoo!_Mail",
+    "note": "Date de lancement donnée dans l'infobox. Wikidata Q868165 : même date."
+  },
+  {
+    "id": "tech-itunes-store-2003",
+    "date": "2003-04-28",
+    "title": {
+      "fr": "iTunes Store"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/ITunes_Store",
+    "note": "Mise à disposition aux États-Unis selon l'article. Wikidata Q9593 : même date."
+  },
+  {
+    "id": "tech-google-maps-2005",
+    "date": "2005-02-08",
+    "title": {
+      "fr": "Google Maps"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Google_Maps",
+    "note": "Lancement en Amérique du Nord selon l'article. Wikidata Q12013 : même date."
+  },
+  {
+    "id": "tech-stack-overflow-2008",
+    "date": "2008-09-15",
+    "title": {
+      "fr": "Stack Overflow"
+    },
+    "kind": "product-launch",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Stack_Overflow",
+    "note": "La bêta devient publique selon l'article. Wikidata Q549037 : même date."
+  },
+  {
+    "id": "tech-google-translate-2006",
+    "date": "2006-04-28",
+    "title": {
+      "fr": "Google Traduction"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Google_Traduction",
+    "note": "Date de lancement donnée dans l'infobox. Wikidata Q135622 : même date."
+  },
+  {
+    "id": "tech-amazon-prime-2005",
+    "date": "2005-02-02",
+    "title": {
+      "fr": "Amazon Prime"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Amazon_Prime",
+    "note": "Date de lancement donnée dans l'infobox. Wikidata Q21086634 : même date."
+  },
+  {
+    "id": "tech-google-chrome-2008",
+    "date": "2008-09-02",
+    "title": {
+      "fr": "Google Chrome"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Google_Chrome",
+    "note": "Première version bêta publique selon l'article. Wikidata Q777 : même date."
+  },
+  {
+    "id": "tech-internet-explorer-1995",
+    "date": "1995-08-16",
+    "title": {
+      "fr": "Internet Explorer"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Internet_Explorer",
+    "note": "Date de première version selon l'infobox. Wikidata Q1575 : même date."
+  },
+  {
+    "id": "tech-android-market-2008",
+    "date": "2008-10-22",
+    "title": {
+      "fr": "Android Market (Google Play)"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Google_Play",
+    "note": "Première disponibilité d'Android Market, devenu Google Play, selon l'article. Wikidata Q79576 : même date."
+  },
+  {
+    "id": "tech-apple-pay-2014",
+    "date": "2014-10-20",
+    "title": {
+      "fr": "Apple Pay"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Apple_Pay",
+    "note": "Première disponibilité aux États-Unis selon le tableau de l'article. Wikidata Q18010990 : même date."
+  },
+  {
+    "id": "tech-google-photos-2015",
+    "date": "2015-05-28",
+    "title": {
+      "fr": "Google Photos"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Google_Photos",
+    "note": "Lancement du service selon l'article. Wikidata Q20007086 : même date."
+  },
+  {
+    "id": "tech-chatgpt-2022",
+    "date": "2022-11-30",
+    "title": {
+      "fr": "ChatGPT"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/ChatGPT",
+    "note": "Date de première version donnée dans l'infobox. Wikidata Q115564437 : même date."
+  },
+  {
+    "id": "tech-steam-2003",
+    "date": "2003-09-12",
+    "title": {
+      "fr": "Steam"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Steam",
+    "note": "Date de première version et de mise à disposition selon l'article. Wikidata Q337535 : même date."
+  },
+  {
+    "id": "tech-visual-studio-code-2015",
+    "date": "2015-04-29",
+    "title": {
+      "fr": "Visual Studio Code"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Visual_Studio_Code",
+    "note": "Premier lancement public confirmé par l'article et sa source TechCrunch. Wikidata Q19841877 : même date."
+  },
+  {
+    "id": "tech-macos-2001",
+    "date": "2001-03-24",
+    "title": {
+      "fr": "Mac OS X (macOS)"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/MacOS",
+    "note": "Date de première version de Mac OS X 10.0, première version publique de macOS. Wikidata Q14116 : même date."
+  },
+  {
+    "id": "tech-windows-1-0-1985",
+    "date": "1985-11-20",
+    "title": {
+      "fr": "Windows 1.0",
+      "en": "Windows 1.0",
+      "de": "Microsoft Windows 1.0",
+      "it": "Windows 1.0",
+      "es": "Windows 1.0"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Windows_1.0",
+    "note": "Date officielle de la naissance de Windows selon l'article. Wikidata Q58378 : même date."
+  }
+]

@@ -63,6 +63,7 @@ fun DrawScope.drawTypeDrawing(type: EventType, color: Color) {
             EventType.VIDEO_GAME_PHENOMENON -> grid.arcadeStick(this)
             EventType.PHONE_LAUNCH -> grid.smartphone(this)
             EventType.SOCIAL_NETWORK_LAUNCH -> grid.heartBubble(this)
+            EventType.SOFTWARE_LAUNCH -> grid.softwareWindow(this)
             EventType.MUSIC_FORMAT -> grid.cassette(this)
             // Politics & history
             EventType.FRENCH_PRESIDENT_ELECTED -> grid.ballotBox(this)
@@ -331,6 +332,15 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
         box(12f, 14f, 76f, 56f, 14f)
         stroke(path { m(30f, 69f); l(24f, 88f); l(46f, 70f) })
         stroke(path { m(50f, 58f); q(28f, 44f, 35f, 33f); q(43f, 24f, 50f, 34f); q(57f, 24f, 65f, 33f); q(72f, 44f, 50f, 58f); close() })
+    }
+
+    // Software and digital services: a generic desktop window.
+    fun softwareWindow(scope: DrawScope) = with(scope) {
+        box(12f, 16f, 76f, 68f, 5f)
+        line(12f, 32f, 88f, 32f)
+        dot(22f, 24f, 2f); dot(30f, 24f, 2f); dot(38f, 24f, 2f)
+        box(22f, 42f, 56f, 30f, 3f)
+        line(30f, 52f, 42f, 52f); line(30f, 62f, 58f, 62f)
     }
 
     // Music format: an audio cassette.

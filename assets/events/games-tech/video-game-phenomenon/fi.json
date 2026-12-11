@@ -24,5 +24,20 @@
     "importance": 2,
     "source": "https://fr.wikipedia.org/wiki/Clash_Royale",
     "note": "Sortie en Europe, faute de date propre à la France, selon l'infobox. Wikidata Q22095476 : même date."
+  },
+  {
+    "id": "tech-angry-birds-2009",
+    "date": "2009-12-11",
+    "title": {
+      "fr": "Angry Birds",
+      "en": "Angry Birds",
+      "de": "Angry Birds",
+      "it": "Angry Birds",
+      "es": "Angry Birds"
+    },
+    "kind": "game-release",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Angry_Birds_(jeu_vidéo)",
+    "note": "Première sortie sur iOS selon l'infobox. Wikidata Q4558721 : même date."
   }
 ]

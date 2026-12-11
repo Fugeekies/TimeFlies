@@ -326,7 +326,7 @@
     <string name="family_contents_cinema">Blockbuster, Animationsfilme, französische Komödien, Sagas</string>
     <string name="family_contents_music">Hits, Kultalben, Boybands, verstorbene Musikikonen</string>
     <string name="family_contents_sport">Fußballstars, Weltmeisterschaft, Olympische Spiele, Rekorde</string>
-    <string name="family_contents_games_tech">Konsolen, Spielphänomene, Handys, soziale Netzwerke</string>
+    <string name="family_contents_games_tech">Konsolen, Spielphänomene, Handys, soziale Netzwerke, Software, Apps und Webdienste</string>
     <string name="family_contents_history">Wahlen, große Ereignisse, Königshäuser</string>
 
     <string name="type_sitcom_hit">Kult-Sitcom</string>
@@ -358,6 +358,7 @@
     <string name="type_video_game_phenomenon">Videospiel-Phänomen</string>
     <string name="type_phone_launch">Marktstart eines Handys</string>
     <string name="type_social_network_launch">Start eines sozialen Netzwerks</string>
+    <string name="type_software_launch">Software oder digitaler Dienst</string>
     <string name="type_music_format">Musikformat</string>
     <string name="type_french_president_elected">Französische Präsidentschaftswahl</string>
     <string name="type_us_president_elected">US-Präsidentschaftswahl</string>

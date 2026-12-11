@@ -1,0 +1,28 @@
+[
+  {
+    "id": "tech-vlc-media-player-2001",
+    "date": "2001-02-01",
+    "title": {
+      "fr": "VLC media player",
+      "en": "VLC media player",
+      "de": "VLC media player",
+      "it": "VLC media player",
+      "es": "VLC media player"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/VLC_media_player",
+    "note": "Première publication selon l'article. Wikidata Q171477 : même date (source VideoLAN)."
+  },
+  {
+    "id": "tech-qwant-2013",
+    "date": "2013-02-16",
+    "title": {
+      "fr": "Qwant"
+    },
+    "kind": "product-launch",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Qwant",
+    "note": "Date de création donnée dans l'infobox. Wikidata Q14657870 : même date."
+  }
+]

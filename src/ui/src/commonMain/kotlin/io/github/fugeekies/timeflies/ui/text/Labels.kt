@@ -68,6 +68,7 @@ import io.github.fugeekies.timeflies.ui.resources.type_royal_event
 import io.github.fugeekies.timeflies.ui.resources.type_saga_episode
 import io.github.fugeekies.timeflies.ui.resources.type_sitcom_hit
 import io.github.fugeekies.timeflies.ui.resources.type_social_network_launch
+import io.github.fugeekies.timeflies.ui.resources.type_software_launch
 import io.github.fugeekies.timeflies.ui.resources.type_sports_record
 import io.github.fugeekies.timeflies.ui.resources.type_summer_hit
 import io.github.fugeekies.timeflies.ui.resources.type_tennis_grand_slam
@@ -261,6 +262,7 @@ fun typeLabel(type: EventType): String = stringResource(
         EventType.VIDEO_GAME_PHENOMENON -> Res.string.type_video_game_phenomenon
         EventType.PHONE_LAUNCH -> Res.string.type_phone_launch
         EventType.SOCIAL_NETWORK_LAUNCH -> Res.string.type_social_network_launch
+        EventType.SOFTWARE_LAUNCH -> Res.string.type_software_launch
         EventType.MUSIC_FORMAT -> Res.string.type_music_format
         EventType.FRENCH_PRESIDENT_ELECTED -> Res.string.type_french_president_elected
         EventType.US_PRESIDENT_ELECTED -> Res.string.type_us_president_elected
