@@ -16,17 +16,25 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -49,15 +57,20 @@ import io.github.fugeekies.timeflies.ui.equivalences.spokenName
 import io.github.fugeekies.timeflies.ui.resources.Res
 import io.github.fugeekies.timeflies.ui.resources.equivalences_choose_ages
 import io.github.fugeekies.timeflies.ui.resources.event_ages_a11y_line
+import io.github.fugeekies.timeflies.ui.resources.event_ages_clear_search
 import io.github.fugeekies.timeflies.ui.resources.event_ages_no_results
 import io.github.fugeekies.timeflies.ui.resources.event_ages_no_themes
 import io.github.fugeekies.timeflies.ui.resources.event_ages_reduced
 import io.github.fugeekies.timeflies.ui.resources.event_ages_search_hint
+import io.github.fugeekies.timeflies.ui.resources.event_ages_source_info
+import io.github.fugeekies.timeflies.ui.resources.event_ages_source_site
+import io.github.fugeekies.timeflies.ui.resources.event_ages_source_title
 import io.github.fugeekies.timeflies.ui.resources.event_ages_title
 import io.github.fugeekies.timeflies.ui.resources.kind_and_date
-import io.github.fugeekies.timeflies.ui.resources.kind_and_year
 import io.github.fugeekies.timeflies.ui.resources.load_error
 import io.github.fugeekies.timeflies.ui.resources.loading
+import io.github.fugeekies.timeflies.ui.resources.ok
+import io.github.fugeekies.timeflies.ui.resources.open_source
 import io.github.fugeekies.timeflies.ui.resources.open_settings
 import io.github.fugeekies.timeflies.ui.text.familyLabel
 import io.github.fugeekies.timeflies.ui.text.kindLabel
@@ -65,6 +78,7 @@ import io.github.fugeekies.timeflies.ui.text.rememberDateTexts
 import io.github.fugeekies.timeflies.ui.text.shownTitle
 import io.github.fugeekies.timeflies.ui.text.signedYearsText
 import io.github.fugeekies.timeflies.ui.theme.LocalStyle
+import io.github.fugeekies.timeflies.ui.theme.TimeFliesIcons
 import io.github.fugeekies.timeflies.ui.theme.accent
 import org.jetbrains.compose.resources.stringResource
 
@@ -122,6 +136,16 @@ fun EventAgesScreen(
                     value = state.query,
                     onValueChange = viewModel::onQueryChange,
                     placeholder = { Text(stringResource(Res.string.event_ages_search_hint)) },
+                    trailingIcon = {
+                        if (state.query.isNotEmpty()) {
+                            IconButton(onClick = viewModel::clearQuery) {
+                                Icon(
+                                    TimeFliesIcons.Close,
+                                    contentDescription = stringResource(Res.string.event_ages_clear_search),
+                                )
+                            }
+                        }
+                    },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
                 )
@@ -159,13 +183,14 @@ private fun LazyListScope.eventList(state: EventAgesUiState) {
 }
 
 /**
- * Family dot, title, "nature · année", and under them the ages side by side in the order of the banner (decision of
+ * Family dot, title, "nature · full date", and under them the ages side by side in the order of the banner (decision of
  * 17/11/2026): "👤 6 ans  👤 −14 ans  👤 36 ans".
  */
 @Composable
 private fun LineRow(line: EventLine, region: Region) {
     val colors = MaterialTheme.colorScheme
     val event = line.event
+    var sourceInfoOpen by remember(event.id) { mutableStateOf(false) }
     val date = line.ages?.date ?: event.dateFor(region)
     val dates = rememberDateTexts()
     val base = "${event.shownTitle}, ${stringResource(Res.string.kind_and_date, kindLabel(event.kind), dates.long(date))}."
@@ -176,28 +201,60 @@ private fun LineRow(line: EventLine, region: Region) {
     val description = if (spoken == null) base else (listOf(base) + spoken).joinToString(" ")
     Column {
         Row(
-            Modifier.fillMaxWidth().padding(vertical = 8.dp).clearAndSetSemantics { contentDescription = description },
+            Modifier.fillMaxWidth().padding(vertical = 8.dp),
             verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Box(Modifier.padding(top = 7.dp).size(10.dp).background(LocalStyle.current.familyColors.getValue(event.family), CircleShape))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(event.shownTitle, style = MaterialTheme.typography.titleMedium, color = colors.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(
-                    stringResource(Res.string.kind_and_year, kindLabel(event.kind), date.year),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
-                )
-                if (ages != null) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        ages.ages.forEachIndexed { index, years -> AgeAtEvent(Person(index), years) }
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.Top) {
+                Column(
+                    Modifier.weight(1f).clearAndSetSemantics { contentDescription = description },
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(event.shownTitle, style = MaterialTheme.typography.titleMedium, color = colors.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(Res.string.kind_and_date, kindLabel(event.kind), dates.long(date)),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                    if (ages != null) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            ages.ages.forEachIndexed { index, years -> AgeAtEvent(Person(index), years) }
+                        }
+                    }
+                }
+                if (event.source.isNotBlank()) {
+                    IconButton(onClick = { sourceInfoOpen = true }) {
+                        Icon(TimeFliesIcons.Info, contentDescription = stringResource(Res.string.event_ages_source_info))
                     }
                 }
             }
         }
         HorizontalDivider(color = colors.outlineVariant)
     }
+    if (sourceInfoOpen) {
+        val uriHandler = LocalUriHandler.current
+        AlertDialog(
+            onDismissRequest = { sourceInfoOpen = false },
+            title = { Text(stringResource(Res.string.event_ages_source_title)) },
+            text = { Text(stringResource(Res.string.event_ages_source_site, event.source.sourceSite())) },
+            confirmButton = {
+                TextButton(onClick = {
+                    uriHandler.openUri(event.source)
+                    sourceInfoOpen = false
+                }) {
+                    Text(stringResource(Res.string.open_source))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { sourceInfoOpen = false }) { Text(stringResource(Res.string.ok)) }
+            },
+        )
+    }
 }
+
+private fun String.sourceSite(): String =
+    removePrefix("https://").removePrefix("www.").substringBefore('/').substringBefore('?').ifBlank { this }
 
 /** A person's pictogram and their age on the event's date, handwritten in their colour. */
 @Composable

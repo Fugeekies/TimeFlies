@@ -16,9 +16,10 @@ Quanti anni avevi quando è uscito *Titanic*? E tuo figlio, i tuoi genitori? Que
 
 - Senza ricerca, tutti gli eventi, ordinati per tema, dal più recente al più vecchio.
 - **I miei eventi**, quelli che hai aggiunto nelle [Impostazioni](settings.md#i-miei-eventi), vengono per primi, qualunque siano i temi selezionati; la ricerca li trova anche.
-- Il pulsante **Temi**, sopra la ricerca, seleziona o deseleziona le famiglie di eventi, come in [Equivalenze](equivalences.md#temi): è la stessa scelta per le due schermate, e viene conservata.
-- Il campo **Cerca un film, una serie, un artista…** filtra i titoli da 2 lettere in su, ignorando accenti e maiuscole.
-- Su ogni riga, sotto il titolo, **le età affiancate, nello stesso ordine che in alto** e nel colore di ogni persona. Prima di una nascita l'età è negativa: «−14 anni», quella persona non era ancora nata.
+- Il pulsante **Temi**, sopra la ricerca, seleziona o deseleziona le famiglie di eventi, come in [Equivalenze](equivalences.md#temi): la scelta è condivisa tra le due schermate. Alla chiusura dell'app vengono selezionati di nuovo tutti i temi; i filtri dettagliati in Impostazioni › Eventi non cambiano.
+- Il campo **Cerca un film, una serie, un artista…** filtra i titoli da 2 lettere in su, ignorando accenti e maiuscole. La croce a destra cancella il testo con un tocco; non viene salvato e sarà vuoto al prossimo avvio dell'app.
+- Sotto ogni titolo compaiono il tipo e la **data completa**, poi **le età affiancate, nello stesso ordine che in alto** e nel colore di ogni persona. Prima di una nascita l'età è negativa: «−14 anni», quella persona non era ancora nata.
+- Il pulsante **i** a destra del titolo mostra il sito della fonte e permette di aprire la relativa pagina.
 - Gli eventi di meno di un anno non compaiono ancora.
 
 ## Senza data di nascita

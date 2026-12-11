@@ -16,9 +16,10 @@
 
 - Sin búsqueda, todos los acontecimientos, ordenados por tema, del más reciente al más antiguo.
 - **Mis acontecimientos**, los que has añadido en [Ajustes](settings.md#mis-acontecimientos), aparecen primero, sean cuales sean los temas marcados; la búsqueda también los encuentra.
-- El botón **Temas**, encima de la búsqueda, marca o desmarca las familias de acontecimientos, como en [Equivalencias](equivalences.md#temas): es la misma elección para las dos pantallas, y se conserva.
-- El campo **Busca una película, una serie, un artista…** filtra los títulos a partir de 2 letras, sin tener en cuenta acentos ni mayúsculas.
-- En cada línea, bajo el título, **las edades una al lado de otra, en el mismo orden que arriba** y en el color de cada persona. Antes de un nacimiento, la edad es negativa: «−14 años», esa persona aún no había nacido.
+- El botón **Temas**, encima de la búsqueda, marca o desmarca las familias de acontecimientos, como en [Equivalencias](equivalences.md#temas): ambas pantallas comparten la misma selección. Al cerrar la aplicación se vuelven a marcar todos los temas; los filtros detallados de Ajustes › Acontecimientos no cambian.
+- El campo **Busca una película, una serie, un artista…** filtra los títulos a partir de 2 letras, sin tener en cuenta acentos ni mayúsculas. La cruz de la derecha borra el texto con un toque; no se guarda y aparecerá vacío la próxima vez que abras la aplicación.
+- Bajo cada título aparecen el tipo y la **fecha completa**, seguidos de **las edades una al lado de otra, en el mismo orden que arriba** y en el color de cada persona. Antes de un nacimiento, la edad es negativa: «−14 años», esa persona aún no había nacido.
+- El botón **i** a la derecha del título muestra el sitio web de la fuente y permite abrir su página.
 - Los acontecimientos de menos de un año todavía no aparecen.
 
 ## Sin fecha de nacimiento

@@ -58,12 +58,11 @@ class EventAgesViewModel(
     updateSettings: UpdateSettings,
     clock: Clock,
     temporaryAges: TemporaryAgesStore,
+    private val query: MutableStateFlow<String>,
 ) : GenerationsViewModel(observeSettings, updateSettings, clock, temporaryAges) {
 
     private val _state = MutableStateFlow(EventAgesUiState())
     val state: StateFlow<EventAgesUiState> = _state.asStateFlow()
-
-    private val query = MutableStateFlow("")
 
     /** Every event by family for [cachedKey], read once per region and event filter. */
     private var cachedByFamily: Map<Family, List<Event>>? = null
@@ -120,6 +119,8 @@ class EventAgesViewModel(
         query.value = text
         _state.update { it.copy(query = text) }
     }
+
+    fun clearQuery() = onQueryChange("")
 
     /** Opened from a card of Today or Equivalences: the event's title in the search, so its line shows at once. */
     fun open(event: Event) = onQueryChange(event.shownTitle)

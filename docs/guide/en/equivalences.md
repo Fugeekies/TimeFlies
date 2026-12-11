@@ -21,7 +21,7 @@ The same as on [How old?](event-ages.md): your age, then **Add an age** for one 
 
 ## Themes
 
-The **Themes** button ticks or unticks the families of events (Series & TV, Cinema, Music, Sport, Video games & tech, Politics & history), with **Check all** and **Uncheck all**. Your choice is kept and applies to [How old?](event-ages.md) too.
+The **Themes** button ticks or unticks event families (Series & TV, Cinema, Music, Sport, Video games & tech, Politics & history), with **Check all** and **Uncheck all**. Your choice is shared with [How old?](event-ages.md); all themes are ticked again when the app closes. The detailed filters in Settings › Events are unchanged.
 
 ## Without a birth date
 

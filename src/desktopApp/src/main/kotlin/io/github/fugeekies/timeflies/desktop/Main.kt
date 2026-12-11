@@ -162,6 +162,7 @@ fun main(args: Array<String>) {
                 platform = PlatformHooks(
                     screenRequest = screenRequest,
                     onScreenRequestHandled = { screenRequest = null },
+                    windowVisible = visible,
                     showWindowsPanel = tray != null,
                     sendNotification = tray?.let { current -> { scope.launch { trayUpdater.sendNow(current) } } },
                     files = remember(window) { DesktopFileExchange(window) },
