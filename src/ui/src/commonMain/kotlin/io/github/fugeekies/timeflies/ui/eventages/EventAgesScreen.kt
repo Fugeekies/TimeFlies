@@ -67,7 +67,6 @@ import io.github.fugeekies.timeflies.ui.resources.event_ages_source_site
 import io.github.fugeekies.timeflies.ui.resources.event_ages_source_title
 import io.github.fugeekies.timeflies.ui.resources.event_ages_title
 import io.github.fugeekies.timeflies.ui.resources.kind_and_date
-import io.github.fugeekies.timeflies.ui.resources.kind_and_year
 import io.github.fugeekies.timeflies.ui.resources.load_error
 import io.github.fugeekies.timeflies.ui.resources.loading
 import io.github.fugeekies.timeflies.ui.resources.ok
@@ -184,7 +183,7 @@ private fun LazyListScope.eventList(state: EventAgesUiState) {
 }
 
 /**
- * Family dot, title, "nature · année", and under them the ages side by side in the order of the banner (decision of
+ * Family dot, title, "nature · full date", and under them the ages side by side in the order of the banner (decision of
  * 17/11/2026): "👤 6 ans  👤 −14 ans  👤 36 ans".
  */
 @Composable
@@ -214,7 +213,7 @@ private fun LineRow(line: EventLine, region: Region) {
                 ) {
                     Text(event.shownTitle, style = MaterialTheme.typography.titleMedium, color = colors.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Text(
-                        stringResource(Res.string.kind_and_year, kindLabel(event.kind), date.year),
+                        stringResource(Res.string.kind_and_date, kindLabel(event.kind), dates.long(date)),
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurfaceVariant,
                     )

@@ -18,7 +18,7 @@ How old were you when *Titanic* came out? And your child, your parents? This scr
 - **My events**, the ones you added in [Settings](settings.md#my-events), come first, whatever themes are ticked; the search finds them too.
 - The **Themes** button, above the search, ticks or unticks event families, as on [Equivalences](equivalences.md#themes): both screens share the same choice. All themes are ticked again when the app closes; the detailed filters in Settings › Events are unchanged.
 - The **Search for a film, a series, an artist…** field filters the titles from 2 letters on, ignoring accents and capitals. The cross on the right clears the text in one tap; it is not saved and is blank the next time the app opens.
-- On each line, under the title, **the ages side by side, in the same order as at the top** and in each person's colour. Before a birth, the age is negative: "−14", that person was not born yet.
+- Under each title are the kind and the **full date**, followed by **the ages side by side, in the same order as at the top** and in each person's colour. Before a birth, the age is negative: "−14", that person was not born yet.
 - The **i** button to the right of a title shows the source website and offers to open its page.
 - Events less than a year old are not listed yet.
 

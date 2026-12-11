@@ -35,6 +35,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Changed
 
+- « Quel âge ? » : la nature de l'événement est désormais suivie de sa date complète, au lieu de sa seule année.
 - Les thèmes cochés dans Équivalences et « Quel âge ? » restent partagés pendant la session, puis reviennent à « Tout cocher » à la fermeture de l'application. Les filtres détaillés de Réglages › Événements ne changent pas.
 - Dépendances mises à jour : Kotlin 2.5.0, Compose Hot Reload 1.3.0, Android Gradle Plugin 9.5.3, kotlinx.serialization 1.13.0 et Gradle 9.9.3.
 - Notification Windows au lancement de TimeFlies (au démarrage du PC ou à la main), une fois par jour, au lieu de chaque matin à une heure choisie : plus de réglage d'heure ni de vérification toutes les minutes, l'application ne fait plus rien en attendant dans la barre des tâches. L'infobulle se met à jour à minuit et quand les réglages changent. `settings.json` passe en version 9 ; le choix d'activer la notification est gardé.
