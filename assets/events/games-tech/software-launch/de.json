@@ -1,0 +1,13 @@
+[
+  {
+    "id": "tech-ecosia-2009",
+    "date": "2009-12-07",
+    "title": {
+      "fr": "Ecosia"
+    },
+    "kind": "product-launch",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Ecosia",
+    "note": "Lancement du moteur de recherche selon l'article. Wikidata Q1282139 : même date."
+  }
+]

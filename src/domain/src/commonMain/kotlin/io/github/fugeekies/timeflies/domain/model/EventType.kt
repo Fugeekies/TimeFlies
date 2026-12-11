@@ -43,6 +43,7 @@ enum class EventType(val id: String, val family: Family) {
     VIDEO_GAME_PHENOMENON("video-game-phenomenon", Family.GAMES_TECH),
     PHONE_LAUNCH("phone-launch", Family.GAMES_TECH),
     SOCIAL_NETWORK_LAUNCH("social-network-launch", Family.GAMES_TECH),
+    SOFTWARE_LAUNCH("software-launch", Family.GAMES_TECH),
     MUSIC_FORMAT("music-format", Family.GAMES_TECH),
 
     // Politics & history

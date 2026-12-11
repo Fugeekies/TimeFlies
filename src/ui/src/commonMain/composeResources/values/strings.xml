@@ -435,7 +435,7 @@
     <string name="family_contents_cinema">Blockbusters, films d'animation, comédies françaises, sagas</string>
     <string name="family_contents_music">Tubes, albums cultes, boys bands, icônes disparues</string>
     <string name="family_contents_sport">Stars du foot, Coupe du monde, Jeux olympiques, records</string>
-    <string name="family_contents_games_tech">Consoles, jeux phénomènes, téléphones, réseaux sociaux</string>
+    <string name="family_contents_games_tech">Consoles, jeux phénomènes, téléphones, réseaux sociaux, logiciels, applis et services web</string>
     <string name="family_contents_history">Élections, grands événements, familles royales</string>
 
     <!-- Types, shown at the top of an equivalence card (docs/EVENTS_DATA.md, "Types") -->
@@ -468,6 +468,7 @@
     <string name="type_video_game_phenomenon">Jeu vidéo phénomène</string>
     <string name="type_phone_launch">Lancement d'un téléphone</string>
     <string name="type_social_network_launch">Lancement d'un réseau social</string>
+    <string name="type_software_launch">Logiciel ou service numérique</string>
     <string name="type_music_format">Format de musique</string>
     <string name="type_french_president_elected">Élection présidentielle française</string>
     <string name="type_us_president_elected">Élection présidentielle américaine</string>
