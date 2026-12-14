@@ -66,6 +66,7 @@ import io.github.fugeekies.timeflies.ui.resources.type_rap_album_hit
 import io.github.fugeekies.timeflies.ui.resources.type_reality_tv
 import io.github.fugeekies.timeflies.ui.resources.type_royal_event
 import io.github.fugeekies.timeflies.ui.resources.type_saga_episode
+import io.github.fugeekies.timeflies.ui.resources.type_sega_console
 import io.github.fugeekies.timeflies.ui.resources.type_sitcom_hit
 import io.github.fugeekies.timeflies.ui.resources.type_social_network_launch
 import io.github.fugeekies.timeflies.ui.resources.type_software_launch
@@ -78,6 +79,7 @@ import io.github.fugeekies.timeflies.ui.resources.type_video_game_phenomenon
 import io.github.fugeekies.timeflies.ui.resources.type_world_cup_win
 import io.github.fugeekies.timeflies.ui.resources.type_world_cup_win_france
 import io.github.fugeekies.timeflies.ui.resources.type_world_event
+import io.github.fugeekies.timeflies.ui.resources.type_xbox_console
 import io.github.fugeekies.timeflies.ui.resources.user_age_before_birth
 import io.github.fugeekies.timeflies.ui.resources.user_age_birth_year
 import io.github.fugeekies.timeflies.ui.resources.user_age_under_one
@@ -258,6 +260,8 @@ fun typeLabel(type: EventType): String = stringResource(
         EventType.TOUR_DE_FRANCE_WIN -> Res.string.type_tour_de_france_win
         EventType.NINTENDO_CONSOLE -> Res.string.type_nintendo_console
         EventType.PLAYSTATION_CONSOLE -> Res.string.type_playstation_console
+        EventType.XBOX_CONSOLE -> Res.string.type_xbox_console
+        EventType.SEGA_CONSOLE -> Res.string.type_sega_console
         EventType.HANDHELD_CONSOLE -> Res.string.type_handheld_console
         EventType.VIDEO_GAME_PHENOMENON -> Res.string.type_video_game_phenomenon
         EventType.PHONE_LAUNCH -> Res.string.type_phone_launch

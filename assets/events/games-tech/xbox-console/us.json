@@ -1,0 +1,46 @@
+[
+  {
+    "id": "tech-xbox-2002",
+    "date": "2002-03-14",
+    "title": {
+      "fr": "Xbox"
+    },
+    "kind": "product-launch",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Xbox_(console)",
+    "note": "Sortie en Europe selon l'infobox. Wikidata Q132020 : même date."
+  },
+  {
+    "id": "tech-xbox-360-2005",
+    "date": "2005-12-02",
+    "title": {
+      "fr": "Xbox 360"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Xbox_360",
+    "note": "Sortie en Europe selon l'infobox. Wikidata Q48263 donne le 22 novembre 2005 (Amérique du Nord), soit 10 jours d'écart, acceptés par la règle du 14/12/2026 (moins de 20 jours)."
+  },
+  {
+    "id": "tech-xbox-one-2013",
+    "date": "2013-11-22",
+    "title": {
+      "fr": "Xbox One"
+    },
+    "kind": "product-launch",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Xbox_One",
+    "note": "Sortie le même jour dans treize pays, dont la France, selon l'article. Wikidata Q13361286 : même date."
+  },
+  {
+    "id": "tech-xbox-series-2020",
+    "date": "2020-11-10",
+    "title": {
+      "fr": "Xbox Series X / S"
+    },
+    "kind": "product-launch",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Xbox_Series",
+    "note": "Sortie mondiale le même jour selon l'article. Wikidata Q98973368 : même date."
+  }
+]

@@ -39,6 +39,8 @@ enum class EventType(val id: String, val family: Family) {
     // Video games & tech
     NINTENDO_CONSOLE("nintendo-console", Family.GAMES_TECH),
     PLAYSTATION_CONSOLE("playstation-console", Family.GAMES_TECH),
+    XBOX_CONSOLE("xbox-console", Family.GAMES_TECH),
+    SEGA_CONSOLE("sega-console", Family.GAMES_TECH),
     HANDHELD_CONSOLE("handheld-console", Family.GAMES_TECH),
     VIDEO_GAME_PHENOMENON("video-game-phenomenon", Family.GAMES_TECH),
     PHONE_LAUNCH("phone-launch", Family.GAMES_TECH),

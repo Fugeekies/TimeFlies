@@ -59,6 +59,8 @@ fun DrawScope.drawTypeDrawing(type: EventType, color: Color) {
             // Video games & tech
             EventType.NINTENDO_CONSOLE -> grid.controller(this)
             EventType.PLAYSTATION_CONSOLE -> grid.disc(this)
+            EventType.XBOX_CONSOLE -> grid.consoleTower(this)
+            EventType.SEGA_CONSOLE -> grid.retroConsole(this)
             EventType.HANDHELD_CONSOLE -> grid.handheld(this)
             EventType.VIDEO_GAME_PHENOMENON -> grid.arcadeStick(this)
             EventType.PHONE_LAUNCH -> grid.smartphone(this)
@@ -309,6 +311,27 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
         line(36f, 64f, 48f, 64f); line(42f, 58f, 42f, 70f)
         dot(58f, 68f, 3.4f); dot(65f, 61f, 3.4f)
         line(54f, 82f, 62f, 82f)
+    }
+
+    // Xbox console: a vertical console tower with a circular power button.
+    fun consoleTower(scope: DrawScope) = with(scope) {
+        box(32f, 8f, 36f, 84f, 5f)
+        line(38f, 18f, 62f, 18f)
+        circle(50f, 42f, 10f)
+        line(50f, 36f, 50f, 42f)
+        line(40f, 82f, 60f, 82f)
+    }
+
+    // Sega console: a low-profile system with a cartridge slot and wired controller.
+    fun retroConsole(scope: DrawScope) = with(scope) {
+        box(12f, 22f, 76f, 42f, 8f)
+        line(34f, 34f, 66f, 34f)
+        circle(76f, 52f, 3f)
+        line(50f, 64f, 50f, 76f)
+        line(50f, 76f, 68f, 82f)
+        box(60f, 78f, 24f, 12f, 4f)
+        line(66f, 84f, 72f, 84f); line(69f, 81f, 69f, 87f)
+        dot(78f, 82f, 2f)
     }
 
     // Video game phenomenon: an arcade joystick.
