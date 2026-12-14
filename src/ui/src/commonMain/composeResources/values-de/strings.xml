@@ -354,6 +354,8 @@
     <string name="type_tour_de_france_win">Tour-de-France-Sieg</string>
     <string name="type_nintendo_console">Nintendo-Konsole</string>
     <string name="type_playstation_console">PlayStation-Konsole</string>
+    <string name="type_sega_console">Sega-Konsole</string>
+    <string name="type_xbox_console">Xbox-Konsole</string>
     <string name="type_handheld_console">Handheld-Konsole</string>
     <string name="type_video_game_phenomenon">Videospiel-Phänomen</string>
     <string name="type_phone_launch">Marktstart eines Handys</string>

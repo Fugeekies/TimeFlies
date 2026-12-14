@@ -11,6 +11,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Added
 
+- Consoles : Mega Drive, Sega Saturn, PSP, Xbox, Xbox 360, Xbox One et Xbox Series X/S, avec leurs dates de sortie vérifiées en Europe ou dans le monde.
 - Jeux vidéo & tech : type « Logiciel ou service numérique », objectif de 200 produits distincts (une entrée par produit, à sa première publication) ; ajout d'Angry Birds, VLC media player, Windows 1.0, Mac OS X, Internet Explorer, Safari, WordPress, Steam, Amazon Prime, Visual Studio Code, eBay, Yahoo! Mail, Android Market, Google Chrome, Google Maps, Google Traduction, Google Street View, Stack Overflow, ChatGPT, iTunes Store, Apple Pay, Google Photos, Ecosia et Qwant. Dates vérifiées dans les articles français et recoupées avec Wikidata. Instagram était déjà dans la base.
 - « Quel âge ? » : bouton d'information par événement pour afficher le site source et ouvrir la page correspondante ; croix pour effacer la recherche en un clic.
 - Événements personnels : Réglages › Mes événements pour ajouter, modifier ou supprimer ses propres dates (titre, date au jour près). Leurs anniversaires arrivent sur Aujourd'hui, le widget Android et la notification Windows, et ils ouvrent la liste de « Quel âge ? » ; pas d'équivalence. Dessin au trait et couleur à eux. **Exporter** et **Importer** un fichier `timeflies-events.json` par le sélecteur de fichiers du système pour changer de téléphone ou de PC, sans doublon ni effacement ; rien n'est envoyé sur Internet.
@@ -36,6 +37,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Changed
 
+- Contrôle croisé des dates : un écart inférieur à 20 jours entre l'article et Wikidata est maintenant accepté (au lieu d'une semaine) ; au-delà, l'événement reste écarté.
 - « Quel âge ? » : la nature de l'événement est désormais suivie de sa date complète, au lieu de sa seule année.
 - Les thèmes cochés dans Équivalences et « Quel âge ? » restent partagés pendant la session, puis reviennent à « Tout cocher » à la fermeture de l'application. Les filtres détaillés de Réglages › Événements ne changent pas.
 - Dépendances mises à jour : Kotlin 2.5.0, Compose Hot Reload 1.3.0, Android Gradle Plugin 9.5.3, kotlinx.serialization 1.13.0 et Gradle 9.9.3.

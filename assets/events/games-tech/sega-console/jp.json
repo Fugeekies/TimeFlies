@@ -1,0 +1,24 @@
+[
+  {
+    "id": "tech-mega-drive-1990",
+    "date": "1990-11-30",
+    "title": {
+      "fr": "Mega Drive"
+    },
+    "kind": "product-launch",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Mega_Drive",
+    "note": "Sortie européenne le 30 novembre 1990 selon l'article. Wikidata Q10676 : même date."
+  },
+  {
+    "id": "tech-sega-saturn-1995",
+    "date": "1995-07-08",
+    "title": {
+      "fr": "Sega Saturn"
+    },
+    "kind": "product-launch",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Sega_Saturn",
+    "note": "Sortie en Europe le 8 juillet 1995 selon l'article. Wikidata Q200912 : même date."
+  }
+]

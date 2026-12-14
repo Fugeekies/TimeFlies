@@ -38,7 +38,7 @@ Paliers communs à tous les thèmes (répartition indicative, à ajuster selon c
 | 2 | ~300 | ~1 800 | plusieurs anniversaires par jour, des équivalences pour la plupart des écarts d'âge |
 | 3 | ~850 | ~5 000 | objectif final |
 
-Chaque type a son **dessin au trait** pour la photo du Polaroïd (`TypeDrawings.kt`, docs/UI_DESIGN_SPEC.md § 1) : les 32 types sont dessinés (décision du 17/11/2026), et tout nouveau type arrive avec le sien : 35 types depuis le 18/11/2026 (laurier et étoile pour `world-cup-win`, raquette et balle pour `tennis-grand-slam`, vélo pour `tour-de-france-win`).
+Chaque type a son **dessin au trait** pour la photo du Polaroïd (`TypeDrawings.kt`, docs/UI_DESIGN_SPEC.md § 1) : les 32 types sont dessinés (décision du 17/11/2026), et tout nouveau type arrive avec le sien : 35 types depuis le 18/11/2026 (laurier et étoile pour `world-cup-win`, raquette et balle pour `tennis-grand-slam`, vélo pour `tour-de-france-win`), puis 37 depuis le 14/12/2026 (console Sega et tour Xbox).
 
 ### Données — Séries & télé
 Sitcoms et séries cultes, téléréalité, émissions jeunesse, dessins animés à la télé.
@@ -58,7 +58,7 @@ Stars du foot, victoires des Bleus, Jeux olympiques, records.
 
 ### Données — Jeux vidéo & tech
 Consoles, jeux phénomènes, téléphones, réseaux sociaux, formats de musique.
-- [x] Palier 1 : 161 événements (7 consoles Nintendo, 5 PlayStation, 12 consoles portables, 114 jeux phénomènes, 14 réseaux sociaux, 9 formats de musique), sortie en France ou en Europe (18/11/2026, PR [#36](https://github.com/Fugeekies/TimeFlies/pull/36)). Aucun téléphone : pas de date française au jour près dans les articles ; 176 après la troisième passe (20/11/2026) · [ ] Palier 2 · [ ] Palier 3
+- [x] Palier 1 : 161 événements (7 consoles Nintendo, 5 PlayStation, 13 consoles portables, 114 jeux phénomènes, 14 réseaux sociaux, 9 formats de musique), sortie en France ou en Europe (18/11/2026, PR [#36](https://github.com/Fugeekies/TimeFlies/pull/36)). Aucun téléphone : pas de date française au jour près dans les articles ; 176 après la troisième passe (20/11/2026), 200 après les ajouts de logiciels, puis 207 après l'ajout de deux Sega, de la PSP et de quatre Xbox (14/12/2026) · [ ] Palier 2 · [ ] Palier 3
 
 ### Données — Politique & histoire
 Élections, acteurs devenus politiciens, grands événements, familles royales.
