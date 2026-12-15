@@ -118,6 +118,7 @@ class AnniversariesTest {
         )
         assertEquals("in-3-days-25", result.main?.event?.id)
         assertEquals(3, result.mainInDays)
+        assertTrue(result.todayHasNoEvent)
         assertTrue(result.alsoToday.isEmpty())
         assertEquals(listOf(3, 7), result.upcoming.map { it.inDays })
         assertEquals(listOf("in-3-days-12"), result.upcoming.first().anniversaries.map { it.event.id })

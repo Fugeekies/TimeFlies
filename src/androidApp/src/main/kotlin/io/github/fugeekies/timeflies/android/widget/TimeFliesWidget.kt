@@ -92,7 +92,7 @@ class TimeFliesWidget : GlanceAppWidget() {
         // The widget may be computed before any window: its texts follow the language chosen in Settings too.
         AppLocale.apply(settings.language)
         val shock = graph.getDailyShock(settings.region, settings.birth?.let(Generations::userBirth))
-        val content = WidgetTexts.of(shock, settings.onboardingDone)
+        val content = WidgetTexts.of(shock, settings.onboardingDone, settings.wrapUpcoming)
         val style = settings.displayStyle
         val palette = WidgetPalette.of(false, style)
         // Bungee is much wider than Caveat, Big Shoulders Display much narrower: each its own size for the same room.

@@ -21,6 +21,9 @@
     <string name="also_today">Aussi aujourd'hui</string>
     <string name="upcoming">Bientôt…</string>
     <string name="nothing_soon">Rien aujourd'hui. Profite, tu ne vieillis pas.</string>
+    <string name="nothing_today">Rien d'événement aujourd'hui. Profite de la journée.</string>
+    <string name="upcoming_open">Afficher les prochains événements</string>
+    <string name="upcoming_close">Masquer les prochains événements</string>
     <string-array name="special_days_names">
         <item>Journée mondiale du braille</item>
         <item>Journée internationale de l'éducation</item>
@@ -234,6 +237,7 @@
     <string name="settings_display">AFFICHAGE</string>
     <string name="settings_style">Style</string>
     <string name="settings_style_help">Le style de toute l'application et du widget. Le VHS est toujours sombre.</string>
+    <string name="settings_wrap_upcoming">Regrouper les événements des jours suivants</string>
     <string name="style_polaroid">Polaroïd</string>
     <string name="style_vhs">VHS</string>
     <string name="style_ephemeris">Éphéméride</string>

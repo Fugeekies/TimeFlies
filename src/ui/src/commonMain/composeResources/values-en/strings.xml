@@ -18,6 +18,9 @@
     <string name="also_today">Also today</string>
     <string name="upcoming">Coming up…</string>
     <string name="nothing_soon">Nothing today. Enjoy it, you are not getting older.</string>
+    <string name="nothing_today">Nothing happens today. Enjoy the day.</string>
+    <string name="upcoming_open">Show upcoming events</string>
+    <string name="upcoming_close">Hide upcoming events</string>
     <string name="kind_and_date">%1$s · %2$s</string>
     <string name="kind_and_year">%1$s · %2$d</string>
     <string name="family_and_year">%1$s · %2$d</string>
@@ -164,6 +167,7 @@
     <string name="settings_display">DISPLAY</string>
     <string name="settings_style">Style</string>
     <string name="settings_style_help">The style of the whole app and of the widget. VHS is always dark.</string>
+    <string name="settings_wrap_upcoming">Wrap upcoming events</string>
     <string name="style_polaroid">Polaroid</string>
     <string name="style_vhs">VHS</string>
     <string name="style_ephemeris">Tear-off calendar</string>

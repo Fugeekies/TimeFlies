@@ -18,6 +18,9 @@
     <string name="also_today">También hoy</string>
     <string name="upcoming">Próximamente…</string>
     <string name="nothing_soon">Nada hoy. Disfruta, no te haces mayor.</string>
+    <string name="nothing_today">Hoy no hay ningún acontecimiento. Disfruta del día.</string>
+    <string name="upcoming_open">Mostrar próximos acontecimientos</string>
+    <string name="upcoming_close">Ocultar próximos acontecimientos</string>
     <string name="kind_and_date">%1$s · %2$s</string>
     <string name="kind_and_year">%1$s · %2$d</string>
     <string name="family_and_year">%1$s · %2$d</string>
@@ -164,6 +167,7 @@
     <string name="settings_display">VISUALIZACIÓN</string>
     <string name="settings_style">Estilo</string>
     <string name="settings_style_help">El estilo de toda la app y del widget. El VHS siempre es oscuro.</string>
+    <string name="settings_wrap_upcoming">Agrupar acontecimientos de los días siguientes</string>
     <string name="style_polaroid">Polaroid</string>
     <string name="style_vhs">VHS</string>
     <string name="style_ephemeris">Calendario de taco</string>

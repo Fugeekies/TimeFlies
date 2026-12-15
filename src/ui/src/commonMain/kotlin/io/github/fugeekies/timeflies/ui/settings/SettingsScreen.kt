@@ -87,6 +87,7 @@ import io.github.fugeekies.timeflies.ui.resources.settings_release_check_help
 import io.github.fugeekies.timeflies.ui.resources.settings_style
 import io.github.fugeekies.timeflies.ui.resources.settings_style_help
 import io.github.fugeekies.timeflies.ui.resources.settings_title
+import io.github.fugeekies.timeflies.ui.resources.settings_wrap_upcoming
 import io.github.fugeekies.timeflies.ui.resources.settings_widget
 import io.github.fugeekies.timeflies.ui.resources.settings_widget_add
 import io.github.fugeekies.timeflies.ui.resources.settings_widget_manual
@@ -137,7 +138,7 @@ fun SettingsScreen(
             Eyebrow(stringResource(Res.string.settings_generations))
             Panel { GenerationsPanel(current, viewModel) }
             Eyebrow(stringResource(Res.string.settings_display))
-            Panel { DisplayPanel(current.displayStyle, viewModel::onDisplayStyle, current.region, current.language, viewModel::onLanguage) }
+            Panel { DisplayPanel(current.displayStyle, viewModel::onDisplayStyle, current.wrapUpcoming, viewModel::onWrapUpcoming, current.region, current.language, viewModel::onLanguage) }
             // The user's own events, kept on the device, exported to change phones (decision of 19/11/2026).
             if (personalEvents != null) {
                 Eyebrow(stringResource(Res.string.settings_personal))
@@ -195,6 +196,8 @@ private fun ColumnScope.GenerationsPanel(state: SettingsUiState, viewModel: Sett
 private fun ColumnScope.DisplayPanel(
     style: DisplayStyle,
     onStyle: (DisplayStyle) -> Unit,
+    wrapUpcoming: Boolean,
+    onWrapUpcoming: (Boolean) -> Unit,
     region: Region,
     language: AppLanguage,
     onLanguage: (AppLanguage) -> Unit,
@@ -203,6 +206,7 @@ private fun ColumnScope.DisplayPanel(
     Text(stringResource(Res.string.settings_style), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
     Text(stringResource(Res.string.settings_style_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     StylePicker(style, onStyle)
+    CheckRow(stringResource(Res.string.settings_wrap_upcoming), wrapUpcoming, onWrapUpcoming)
     // France only for now (decision of 15/11/2026): shown, not editable. Other regions come with the translations.
     val regionName = if (region == Region.FRANCE) stringResource(Res.string.region_fr) else region.code
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

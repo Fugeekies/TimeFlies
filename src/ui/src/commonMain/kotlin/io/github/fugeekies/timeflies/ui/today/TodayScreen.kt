@@ -17,9 +17,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +59,9 @@ import io.github.fugeekies.timeflies.ui.resources.kind_and_year
 import io.github.fugeekies.timeflies.ui.resources.load_error
 import io.github.fugeekies.timeflies.ui.resources.loading
 import io.github.fugeekies.timeflies.ui.resources.nothing_soon
+import io.github.fugeekies.timeflies.ui.resources.nothing_today
+import io.github.fugeekies.timeflies.ui.resources.upcoming_close
+import io.github.fugeekies.timeflies.ui.resources.upcoming_open
 import io.github.fugeekies.timeflies.ui.resources.upcoming
 import io.github.fugeekies.timeflies.ui.resources.vhs_play
 import io.github.fugeekies.timeflies.ui.resources.will_turn
@@ -104,7 +111,7 @@ fun TodayScreen(viewModel: TodayViewModel, onOpenEvent: (Event) -> Unit = {}, mo
             val day = current.shock.today
             val develop = Develop(reducedMotion == false && viewModel.shouldDevelop(day)) { viewModel.onDeveloped(day) }
             CompositionLocalProvider(LocalOpenEvent provides onOpenEvent, LocalDevelop provides develop) {
-                TodayContent(current.shock, modifier)
+                TodayContent(current.shock, current.wrapUpcoming, modifier)
             }
         }
     }
@@ -112,8 +119,9 @@ fun TodayScreen(viewModel: TodayViewModel, onOpenEvent: (Event) -> Unit = {}, mo
 
 
 @Composable
-fun TodayContent(shock: DailyShock, modifier: Modifier = Modifier) {
+fun TodayContent(shock: DailyShock, wrapUpcoming: Boolean = false, modifier: Modifier = Modifier) {
     val dates = rememberDateTexts()
+    var upcomingExpanded by remember(shock.today, wrapUpcoming) { mutableStateOf(!wrapUpcoming) }
     BoxWithConstraints(modifier.fillMaxSize()) {
         val twoColumns = maxWidth >= 840.dp
         Column(
@@ -125,11 +133,13 @@ fun TodayContent(shock: DailyShock, modifier: Modifier = Modifier) {
             if (twoColumns) {
                 Row(horizontalArrangement = Arrangement.spacedBy(40.dp)) {
                     Box(Modifier.weight(1f)) { MainSheet(shock, dates) }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) { Lists(shock, dates) }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Lists(shock, dates, upcomingExpanded) { upcomingExpanded = !upcomingExpanded }
+                    }
                 }
             } else {
                 MainSheet(shock, dates)
-                Lists(shock, dates)
+                Lists(shock, dates, upcomingExpanded) { upcomingExpanded = !upcomingExpanded }
             }
         }
     }
@@ -216,6 +226,16 @@ private fun SpecialDayBanner(specialDays: List<SpecialDay>) {
 
 @Composable
 private fun MainSheet(shock: DailyShock, dates: DateTexts) {
+    if (shock.todayHasNoEvent) {
+        Text(
+            stringResource(Res.string.nothing_today),
+            fontFamily = LocalStyle.current.handwriting,
+            fontSize = 28.sp,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.padding(vertical = 24.dp),
+        )
+        return
+    }
     val main = shock.main
     if (main == null) {
         Text(
@@ -278,14 +298,19 @@ private fun Polaroid(anniversary: Anniversary, isToday: Boolean, dates: DateText
 }
 
 @Composable
-private fun Lists(shock: DailyShock, dates: DateTexts) {
+private fun Lists(shock: DailyShock, dates: DateTexts, upcomingExpanded: Boolean, onToggleUpcoming: () -> Unit) {
     if (shock.alsoToday.isNotEmpty()) {
         SectionTitle(stringResource(Res.string.also_today))
         shock.alsoToday.forEach { AnniversaryCard(it, dates) }
     }
     if (shock.upcoming.isNotEmpty()) {
         SectionTitle(stringResource(Res.string.upcoming))
-        shock.upcoming.forEach { UpcomingDaySection(it, dates) }
+        TextButton(onClick = onToggleUpcoming) {
+            Text(stringResource(if (upcomingExpanded) Res.string.upcoming_close else Res.string.upcoming_open))
+        }
+        if (upcomingExpanded) {
+            shock.upcoming.forEach { UpcomingDaySection(it, dates) }
+        }
     }
 }
 

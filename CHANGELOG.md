@@ -11,6 +11,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Added
 
+- Aujourd'hui et widget Android : jour sans événement avec une présentation dédiée, sans décaler un événement des jours suivants ; option « Regrouper les événements des jours suivants » dans Réglages › Affichage, ouverte ou fermée à la demande.
+
 - 52 journées internationales : encarts adaptés aux styles Polaroïd, VHS ou Éphéméride sur Aujourd'hui, dans le widget Android et dans la notification Windows, traduits en cinq langues.
 
 - Consoles : Mega Drive, Sega Saturn, PSP, Xbox, Xbox 360, Xbox One et Xbox Series X/S, avec leurs dates de sortie vérifiées en Europe ou dans le monde.

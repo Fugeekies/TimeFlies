@@ -50,6 +50,7 @@ data class SettingsUiState(
     val eventGroups: List<FilterNode>,
     val excludedEventGroups: Set<String>,
     val displayStyle: DisplayStyle,
+    val wrapUpcoming: Boolean,
     /** The language shown: the one chosen, else the system's when available, else French (milestone 17). */
     val language: AppLanguage,
 ) {
@@ -110,6 +111,7 @@ class SettingsViewModel(
         eventGroups = groups,
         excludedEventGroups = settings.excludedEventGroups,
         displayStyle = settings.displayStyle,
+        wrapUpcoming = settings.wrapUpcoming,
         language = AppLanguage.resolve(settings.language, AppLocale.systemTag()),
     )
 
@@ -158,6 +160,10 @@ class SettingsViewModel(
     /** Settings › Affichage: applied at once to the whole app and to the widget. */
     fun onDisplayStyle(style: DisplayStyle) {
         viewModelScope.launch { updateSettings.setDisplayStyle(style) }
+    }
+
+    fun onWrapUpcoming(enabled: Boolean) {
+        viewModelScope.launch { updateSettings.setWrapUpcoming(enabled) }
     }
 
     fun onReleaseCheck(enabled: Boolean) {

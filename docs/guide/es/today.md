@@ -5,6 +5,7 @@
 La pantalla de inicio: **el recordatorio del día de que el tiempo vuela**.
 
 Durante el año, una jornada internacional conocida puede mostrarse junto a los aniversarios del día. Su aspecto sigue el estilo elegido: papel manuscrito Polaroid, etiqueta VHS o hoja de Calendario de taco. La misma etiqueta adaptada aparece también en el widget de Android y en la notificación de Windows.
+Cuando no hay ningún acontecimiento hoy, la pantalla muestra una presentación dedicada en vez de adelantar uno de los días siguientes. En Ajustes › Visualización, la opción **Agrupar acontecimientos de los días siguientes** puede mantenerlos plegados al principio; puedes abrirlos u ocultarlos en cualquier momento. Su aspecto sigue el estilo elegido: papel manuscrito Polaroid, etiqueta VHS o hoja de Calendario de taco. La misma etiqueta adaptada aparece también en el widget de Android y en la notificación de Windows.
 
 ## La hoja del día
 

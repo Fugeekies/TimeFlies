@@ -32,6 +32,8 @@
 #### « Dans les prochains jours »
 * Anniversaires des 7 jours suivants (sans ceux du jour), groupés par jour : en-tête « Mercredi 4 novembre · dans 2 jours », puis les cartes compactes avec « fêtera ses 18 ans ».
 * 10 cartes au maximum, triées par jour puis dans l'ordre habituel.
+* Si aucun événement n'a lieu aujourd'hui, aucune carte des jours suivants ne devient le coup de vieux principal : une présentation dédiée « Rien d'événement aujourd'hui » est affichée.
+* Réglages › Affichage peut activer « Regrouper les événements des jours suivants » : pliés au départ, ils restent ouverts ou refermables à la demande ; sans l'option, ils sont ouverts au départ et peuvent être pliés.
 
 #### Bandeau de nouvelle version (décision du 16/11/2026)
 * Quand GitHub publie une version plus récente que celle qui tourne : un bandeau en haut de l'écran, « Nouvelle version : TimeFlies 0.2.0 », avec **Télécharger** (la page de la release dans le navigateur) et **Plus tard** (le bandeau ne revient qu'avec la version suivante).
