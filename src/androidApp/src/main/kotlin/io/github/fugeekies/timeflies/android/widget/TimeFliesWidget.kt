@@ -46,6 +46,7 @@ import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import androidx.compose.ui.graphics.Color
 import co.touchlab.kermit.Logger
 import io.github.fugeekies.timeflies.android.MainActivity
 import io.github.fugeekies.timeflies.android.TimeFliesApplication
@@ -125,13 +126,13 @@ class TimeFliesWidget : GlanceAppWidget() {
             Column(GlanceModifier.fillMaxSize()) {
                 content?.specialDay?.let {
                     val specialStyle = when (loaded.style) {
-                        DisplayStyle.POLAROID -> TextStyle(color = FixedColorProvider(android.graphics.Color.parseColor("#2B2420")), fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                        DisplayStyle.VHS -> TextStyle(color = FixedColorProvider(android.graphics.Color.parseColor("#1E1828")), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        DisplayStyle.POLAROID -> TextStyle(color = FixedColorProvider(Color(0xFF2B2420)), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        DisplayStyle.VHS -> TextStyle(color = FixedColorProvider(Color(0xFF1E1828)), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         DisplayStyle.EPHEMERIS -> TextStyle(color = colors.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
                     val specialModifier = when (loaded.style) {
-                        DisplayStyle.POLAROID -> GlanceModifier.fillMaxWidth().background(FixedColorProvider(android.graphics.Color.parseColor("#F0E2B4"))).padding(horizontal = 10.dp, vertical = 6.dp)
-                        DisplayStyle.VHS -> GlanceModifier.fillMaxWidth().background(FixedColorProvider(android.graphics.Color.parseColor("#FFFDF6"))).padding(horizontal = 10.dp, vertical = 6.dp)
+                        DisplayStyle.POLAROID -> GlanceModifier.fillMaxWidth().background(FixedColorProvider(Color(0xFFF0E2B4))).padding(horizontal = 10.dp, vertical = 6.dp)
+                        DisplayStyle.VHS -> GlanceModifier.fillMaxWidth().background(FixedColorProvider(Color(0xFFFFFDF6))).padding(horizontal = 10.dp, vertical = 6.dp)
                         DisplayStyle.EPHEMERIS -> GlanceModifier.fillMaxWidth().background(colors.background).padding(horizontal = 10.dp, vertical = 6.dp)
                     }
                     Text(it, maxLines = 1, modifier = specialModifier, style = specialStyle)
