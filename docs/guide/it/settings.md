@@ -46,6 +46,6 @@ Vedi [l'icona della barra delle applicazioni](windows-tray.md).
 
 ## Informazioni
 
-La versione, il numero di eventi della base e i link **Codice sorgente**, **Segnala una data sbagliata**, **Licenza GPL v3** e **Licenze dei caratteri e delle librerie**.
+La versione, il numero di eventi della base e i link **Codice sorgente**, **Versioni** (su GitHub), **Segnala una data sbagliata**, **Licenza GPL v3** e **Licenze dei caratteri e delle librerie**. Quando è nota una versione più recente, un indicatore apre direttamente la relativa release.
 
 **Cerca nuove versioni all'avvio**: al massimo una volta al giorno, TimeFlies chiede a GitHub l'ultima versione pubblicata. Non viene inviato nient'altro. Deseleziona la casella per disattivarlo.

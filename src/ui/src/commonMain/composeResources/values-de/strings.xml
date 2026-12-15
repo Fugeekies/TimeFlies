@@ -18,6 +18,9 @@
     <string name="also_today">Auch heute</string>
     <string name="upcoming">Demnächst…</string>
     <string name="nothing_soon">Heute nichts. Genieß es, du wirst nicht älter.</string>
+    <string name="nothing_today">Heute gibt es kein Ereignis. Genieße den Tag.</string>
+    <string name="upcoming_open">Ereignisse des Tages anzeigen</string>
+    <string name="upcoming_close">Ereignisse des Tages ausblenden</string>
     <string name="kind_and_date">%1$s · %2$s</string>
     <string name="kind_and_year">%1$s · %2$d</string>
     <string name="family_and_year">%1$s · %2$d</string>
@@ -164,6 +167,7 @@
     <string name="settings_display">ANZEIGE</string>
     <string name="settings_style">Stil</string>
     <string name="settings_style_help">Der Stil der ganzen App und des Widgets. VHS ist immer dunkel.</string>
+    <string name="settings_wrap_upcoming">Kommende Ereignisse einklappen</string>
     <string name="style_polaroid">Polaroid</string>
     <string name="style_vhs">VHS</string>
     <string name="style_ephemeris">Abreißkalender</string>
@@ -181,6 +185,7 @@
         <item quantity="other">%1$d Ereignisse</item>
     </plurals>
     <string name="about_source">Quellcode</string>
+    <string name="about_releases">Versionen</string>
     <string name="about_report">Falsches Datum melden</string>
     <string name="about_license">Lizenz GPL v3</string>
     <string name="about_third_party">Lizenzen der Schriften und Bibliotheken</string>

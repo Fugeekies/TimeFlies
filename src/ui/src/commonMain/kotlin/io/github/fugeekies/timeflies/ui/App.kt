@@ -240,7 +240,7 @@ private fun MainScreens(
                     )
                 }
                 Destination.SETTINGS -> SettingsScreen(
-                    viewModel { SettingsViewModel(observeSettings, updateSettings, countEvents, getEventGroups, clock) },
+                    viewModel { SettingsViewModel(observeSettings, updateSettings, countEvents, getEventGroups, clock, releaseUpdates) },
                     appVersion,
                     content,
                     showWindowsPanel = platform.showWindowsPanel,

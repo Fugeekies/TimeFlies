@@ -83,6 +83,7 @@ object Anniversaries {
             mainInDays = mainInDays,
             alsoToday = if (mainInDays == 0) todayList.drop(1) else emptyList(),
             upcoming = upcoming,
+            todayHasNoEvent = todayList.isEmpty(),
         )
     }
 

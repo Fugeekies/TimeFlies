@@ -3,6 +3,7 @@ package io.github.fugeekies.timeflies.ui.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.fugeekies.timeflies.domain.model.AppLanguage
+import io.github.fugeekies.timeflies.domain.model.AppRelease
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.Region
 import io.github.fugeekies.timeflies.domain.model.Settings
@@ -12,6 +13,7 @@ import io.github.fugeekies.timeflies.domain.rules.Generations
 import io.github.fugeekies.timeflies.domain.usecase.CountEvents
 import io.github.fugeekies.timeflies.domain.usecase.GetEventGroups
 import io.github.fugeekies.timeflies.domain.usecase.ObserveSettings
+import io.github.fugeekies.timeflies.domain.usecase.ReleaseUpdates
 import io.github.fugeekies.timeflies.domain.usecase.UpdateSettings
 import io.github.fugeekies.timeflies.ui.dayChanges
 import io.github.fugeekies.timeflies.ui.events.FilterNode
@@ -23,6 +25,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -47,9 +50,11 @@ data class SettingsUiState(
     val eventCount: Int?,
     val windows: WindowsSettings,
     val releaseCheck: Boolean,
+    val availableRelease: AppRelease?,
     val eventGroups: List<FilterNode>,
     val excludedEventGroups: Set<String>,
     val displayStyle: DisplayStyle,
+    val wrapUpcoming: Boolean,
     /** The language shown: the one chosen, else the system's when available, else French (milestone 17). */
     val language: AppLanguage,
 ) {
@@ -67,6 +72,7 @@ class SettingsViewModel(
     countEvents: CountEvents,
     getEventGroups: GetEventGroups,
     private val clock: Clock,
+    releaseUpdates: ReleaseUpdates? = null,
 ) : ViewModel() {
 
     private data class Draft(val month: Month? = null, val year: Int? = null)
@@ -75,7 +81,7 @@ class SettingsViewModel(
     private val eventCount = MutableStateFlow<Int?>(null)
     private val eventGroups = MutableStateFlow<List<FilterNode>>(emptyList())
 
-    val state: StateFlow<SettingsUiState?> = combine(
+    private val settingsState = combine(
         observeSettings(),
         draft,
         eventCount,
@@ -83,7 +89,14 @@ class SettingsViewModel(
         // The age shown next to the birth changes with the day.
         clock.dayChanges(),
     ) { settings, draft, count, groups, _ ->
-        uiState(settings, draft, count, groups)
+        uiState(settings, draft, count, groups, null)
+    }
+
+    val state: StateFlow<SettingsUiState?> = combine(
+        settingsState,
+        releaseUpdates?.available() ?: flowOf(null),
+    ) { current, availableRelease ->
+        current.copy(availableRelease = availableRelease)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     init {
@@ -98,7 +111,7 @@ class SettingsViewModel(
         }
     }
 
-    private fun uiState(settings: Settings, draft: Draft, count: Int?, groups: List<FilterNode>) = SettingsUiState(
+    private fun uiState(settings: Settings, draft: Draft, count: Int?, groups: List<FilterNode>, availableRelease: AppRelease?) = SettingsUiState(
         today = clock.today(),
         birth = settings.birth,
         month = settings.birth?.month ?: draft.month,
@@ -107,9 +120,11 @@ class SettingsViewModel(
         eventCount = count,
         windows = settings.windows,
         releaseCheck = settings.releaseCheck.enabled,
+        availableRelease = availableRelease,
         eventGroups = groups,
         excludedEventGroups = settings.excludedEventGroups,
         displayStyle = settings.displayStyle,
+        wrapUpcoming = settings.wrapUpcoming,
         language = AppLanguage.resolve(settings.language, AppLocale.systemTag()),
     )
 
@@ -158,6 +173,10 @@ class SettingsViewModel(
     /** Settings › Affichage: applied at once to the whole app and to the widget. */
     fun onDisplayStyle(style: DisplayStyle) {
         viewModelScope.launch { updateSettings.setDisplayStyle(style) }
+    }
+
+    fun onWrapUpcoming(enabled: Boolean) {
+        viewModelScope.launch { updateSettings.setWrapUpcoming(enabled) }
     }
 
     fun onReleaseCheck(enabled: Boolean) {

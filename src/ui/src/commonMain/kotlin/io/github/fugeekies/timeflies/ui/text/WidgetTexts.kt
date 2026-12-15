@@ -9,6 +9,8 @@ import io.github.fugeekies.timeflies.ui.resources.days
 import io.github.fugeekies.timeflies.ui.resources.in_days
 import io.github.fugeekies.timeflies.ui.resources.kind_and_year
 import io.github.fugeekies.timeflies.ui.resources.nothing_soon
+import io.github.fugeekies.timeflies.ui.resources.nothing_today
+import io.github.fugeekies.timeflies.ui.resources.event_count
 import io.github.fugeekies.timeflies.ui.resources.widget_compact
 import io.github.fugeekies.timeflies.ui.resources.widget_next
 import io.github.fugeekies.timeflies.ui.resources.widget_open_app
@@ -49,10 +51,13 @@ data class WidgetContent(val sheets: List<WidgetSheet>, val message: String?, va
 
 /** Texts of the Android widget, read outside of Compose: Glance has no access to the Compose resources. */
 object WidgetTexts {
-    suspend fun of(shock: DailyShock, onboardingDone: Boolean): WidgetContent {
+    suspend fun of(shock: DailyShock, onboardingDone: Boolean, wrapUpcoming: Boolean = false): WidgetContent {
         val nextLabel = getString(Res.string.widget_next)
         val specialDay = specialDayText(shock.specialDays)
         if (!onboardingDone) return WidgetContent(emptyList(), getString(Res.string.widget_open_app), nextLabel, specialDay)
+        if (wrapUpcoming && shock.todayHasNoEvent) {
+            return WidgetContent(emptyList(), getString(Res.string.nothing_today), nextLabel, specialDay)
+        }
         val sheets = WidgetSheets.of(shock)
         if (sheets.isEmpty()) return WidgetContent(emptyList(), getString(Res.string.nothing_soon), nextLabel, specialDay)
         val dates = loadDateTexts()
@@ -66,7 +71,17 @@ object WidgetTexts {
                     detail = getString(Res.string.kind_and_year, getString(kindResource(anniversary.event.kind)), anniversary.eventDate.year),
                     userAge = ShockMessages.userAge(anniversary.userAge),
                     eventYear = anniversary.eventDate.year,
-                    compact = WidgetSheets.following(shock, index).map { compact(it, shock, sheets.first()) },
+                    compact = if (wrapUpcoming) {
+                        shock.upcoming.map { day ->
+                            getString(
+                                Res.string.widget_compact,
+                                dates.dayAndMonth(day.date).uppercase(),
+                                getPluralString(Res.plurals.event_count, day.anniversaries.size, day.anniversaries.size),
+                            )
+                        }
+                    } else {
+                        WidgetSheets.following(shock, index).map { compact(it, shock, sheets.first()) }
+                    },
                 )
             },
             message = null,

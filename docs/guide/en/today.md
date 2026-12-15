@@ -5,6 +5,7 @@
 The opening screen: **today's reminder that time flies**.
 
 Throughout the year, a well-known international day may be shown alongside the day's anniversaries. Its appearance follows the selected style: handwritten Polaroid paper, a VHS label or an Ephemeris page. The adapted label also appears in the Android widget and Windows notification.
+When no event is scheduled today, Today shows a dedicated presentation instead of showing an upcoming event as today's main card. In Settings › Display, **Wrap upcoming events** can keep each later date folded at first, with its event count; you can open or fold each day at any time. Its appearance follows the selected style: handwritten Polaroid paper, a VHS label or an Ephemeris page. The adapted label also appears in the Android widget and Windows notification.
 
 ## Today's sheet
 

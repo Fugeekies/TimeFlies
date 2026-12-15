@@ -23,7 +23,7 @@ import kotlinx.datetime.LocalDate
 
 sealed interface TodayUiState {
     data object Loading : TodayUiState
-    data class Loaded(val shock: DailyShock) : TodayUiState
+    data class Loaded(val shock: DailyShock, val wrapUpcoming: Boolean) : TodayUiState
     data object Error : TodayUiState
 }
 
@@ -62,7 +62,10 @@ class TodayViewModel(
                 TodayUiState.Error
             },
         ) {
-            TodayUiState.Loaded(getDailyShock(settings.region, settings.birth?.let(Generations::userBirth)))
+            TodayUiState.Loaded(
+                getDailyShock(settings.region, settings.birth?.let(Generations::userBirth)),
+                settings.wrapUpcoming,
+            )
         }
     }
 

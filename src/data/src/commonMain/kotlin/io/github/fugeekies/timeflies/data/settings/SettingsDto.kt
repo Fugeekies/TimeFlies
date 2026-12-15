@@ -41,6 +41,8 @@ internal data class SettingsDto(
     val style: String = DisplayStyle.POLAROID.id,
     /** Version 8: the language chosen in Settings ("fr", "en", "de", "it", "es"); null or unknown: the system's. */
     val language: String? = null,
+    /** Version 10: upcoming anniversaries start folded. */
+    val wrapUpcoming: Boolean = false,
 ) {
     /** The domain settings; values edited by hand outside their range fall back to safe ones. */
     fun toDomain(): Settings = Settings(
@@ -53,10 +55,11 @@ internal data class SettingsDto(
         excludedEventGroups = excludedEventGroups.toSet(),
         displayStyle = DisplayStyle.of(style) ?: DisplayStyle.POLAROID,
         language = language?.let(AppLanguage::of),
+        wrapUpcoming = wrapUpcoming,
     )
 
     companion object {
-        const val CURRENT_VERSION = 9
+        const val CURRENT_VERSION = 10
 
         fun of(settings: Settings) = SettingsDto(
             birthYear = settings.birth?.year,
@@ -70,6 +73,7 @@ internal data class SettingsDto(
             excludedEventGroups = settings.excludedEventGroups.sorted(),
             style = settings.displayStyle.id,
             language = settings.language?.tag,
+            wrapUpcoming = settings.wrapUpcoming,
         )
     }
 }

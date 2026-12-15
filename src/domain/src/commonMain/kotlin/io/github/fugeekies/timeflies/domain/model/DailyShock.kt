@@ -38,5 +38,6 @@ data class DailyShock(
     val mainInDays: Int,
     val alsoToday: List<Anniversary>,
     val upcoming: List<UpcomingDay>,
+    val todayHasNoEvent: Boolean = false,
     val specialDays: List<SpecialDay> = emptyList(),
 )

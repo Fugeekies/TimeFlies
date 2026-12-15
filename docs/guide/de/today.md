@@ -5,6 +5,7 @@
 Der Startbildschirm: **die tägliche Erinnerung, wie die Zeit vergeht**.
 
 Während des Jahres kann an passenden Tagen ein bekannter internationaler Gedenktag neben den Jahrestagen angezeigt werden. Sein Aussehen folgt dem gewählten Stil: handgeschriebenes Polaroid-Papier, VHS-Etikett oder Abreißkalender-Seite. Die angepasste Bezeichnung erscheint auch im Android-Widget und in der Windows-Benachrichtigung.
+Wenn heute kein Ereignis ansteht, zeigt Heute eine eigene Ansicht statt eines späteren Ereignisses als Hauptblatt. Unter Einstellungen › Anzeige kann **Kommende Ereignisse einklappen** jedes spätere Datum zunächst mit seiner Ereignisanzahl zusammenfassen; du kannst jeden Tag jederzeit öffnen oder einklappen. Sein Aussehen folgt dem gewählten Stil: handgeschriebenes Polaroid-Papier, VHS-Etikett oder Abreißkalender-Seite. Die angepasste Bezeichnung erscheint auch im Android-Widget und in der Windows-Benachrichtigung.
 
 ## Das Blatt des Tages
 

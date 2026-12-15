@@ -76,7 +76,8 @@ class DataStoreSettingsRepositoryTest {
         val text = FileSystem.SYSTEM.read(file) { readUtf8() }
         assertTrue("\"birthYear\": 1991" in text, text)
         assertTrue("\"birthMonth\": 5" in text, text)
-        assertTrue("\"version\": 9" in text, text)
+        assertTrue("\"version\": 10" in text, text)
+        assertTrue("\"wrapUpcoming\": false" in text, text)
         // Version 7: the other ages are forgotten when the app closes, nothing of them is written.
         assertTrue("otherAge" !in text && "youngAge" !in text && "equivalencesReversed" !in text, text)
     }
@@ -125,6 +126,14 @@ class DataStoreSettingsRepositoryTest {
         assertEquals(DisplayStyle.POLAROID, open().settings.first().displayStyle)
         FileSystem.SYSTEM.write(file) { writeUtf8("""{"version": 6, "style": "betamax"}""") }
         assertEquals(DisplayStyle.POLAROID, open().settings.first().displayStyle)
+    }
+
+    @Test
+    fun keepsWrappingUpcomingEvents() = runBlocking {
+        assertEquals(false, open().settings.first().wrapUpcoming)
+        open().update { it.copy(wrapUpcoming = true) }
+        assertTrue("\"wrapUpcoming\": true" in FileSystem.SYSTEM.read(file) { readUtf8() })
+        assertEquals(true, open().settings.first().wrapUpcoming)
     }
 
     @Test

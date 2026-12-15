@@ -71,6 +71,7 @@ class ReleaseUpdatesTest {
         updates.checkIfDue()
         updates.dismiss("0.2.0")
         assertNull(updates.banner().first())
+        assertEquals("0.2.0", updates.available().first()?.version, "About still shows that an update exists")
         published = AppRelease("0.3.0", "https://github.com/Fugeekies/TimeFlies/releases/tag/v0.3.0")
         day = LocalDate(2026, 11, 17)
         updates.checkIfDue()
@@ -86,6 +87,7 @@ class ReleaseUpdatesTest {
         updates.checkIfDue()
         assertEquals(0, calls)
         assertNull(updates.banner().first())
+        assertNull(updates.available().first())
     }
 
     @Test

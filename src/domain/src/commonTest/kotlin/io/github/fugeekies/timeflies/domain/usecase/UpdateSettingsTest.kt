@@ -96,6 +96,13 @@ class UpdateSettingsTest {
     }
 
     @Test
+    fun savesWrappingUpcomingEvents() = runTest {
+        assertEquals(false, repository.state.value.wrapUpcoming)
+        update.setWrapUpcoming(true)
+        assertEquals(true, repository.state.value.wrapUpcoming)
+    }
+
+    @Test
     fun savesTheLanguage() = runTest {
         assertEquals(null, repository.state.value.language, "the system language by default")
         update.setLanguage(AppLanguage.GERMAN)

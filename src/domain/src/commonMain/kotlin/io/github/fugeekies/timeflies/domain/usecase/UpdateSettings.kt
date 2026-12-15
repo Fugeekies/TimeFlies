@@ -63,6 +63,11 @@ class UpdateSettings(
         settings.update { it.copy(displayStyle = style) }
     }
 
+    /** Settings › Affichage: fold upcoming anniversaries by default. */
+    suspend fun setWrapUpcoming(enabled: Boolean) {
+        settings.update { it.copy(wrapUpcoming = enabled) }
+    }
+
     /** Settings › Affichage › Langue: the language of the interface, applied at once (milestone 17). */
     suspend fun setLanguage(language: AppLanguage) {
         settings.update { it.copy(language = language) }

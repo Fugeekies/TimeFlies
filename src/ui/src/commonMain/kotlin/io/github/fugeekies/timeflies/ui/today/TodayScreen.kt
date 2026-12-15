@@ -17,9 +17,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,12 +53,16 @@ import io.github.fugeekies.timeflies.ui.resources.a11y_anniversary
 import io.github.fugeekies.timeflies.ui.resources.also_today
 import io.github.fugeekies.timeflies.ui.resources.app_name
 import io.github.fugeekies.timeflies.ui.resources.day_and_delay
+import io.github.fugeekies.timeflies.ui.resources.event_count
 import io.github.fugeekies.timeflies.ui.resources.in_days
 import io.github.fugeekies.timeflies.ui.resources.kind_and_date
 import io.github.fugeekies.timeflies.ui.resources.kind_and_year
 import io.github.fugeekies.timeflies.ui.resources.load_error
 import io.github.fugeekies.timeflies.ui.resources.loading
 import io.github.fugeekies.timeflies.ui.resources.nothing_soon
+import io.github.fugeekies.timeflies.ui.resources.nothing_today
+import io.github.fugeekies.timeflies.ui.resources.upcoming_close
+import io.github.fugeekies.timeflies.ui.resources.upcoming_open
 import io.github.fugeekies.timeflies.ui.resources.upcoming
 import io.github.fugeekies.timeflies.ui.resources.vhs_play
 import io.github.fugeekies.timeflies.ui.resources.will_turn
@@ -104,7 +112,7 @@ fun TodayScreen(viewModel: TodayViewModel, onOpenEvent: (Event) -> Unit = {}, mo
             val day = current.shock.today
             val develop = Develop(reducedMotion == false && viewModel.shouldDevelop(day)) { viewModel.onDeveloped(day) }
             CompositionLocalProvider(LocalOpenEvent provides onOpenEvent, LocalDevelop provides develop) {
-                TodayContent(current.shock, modifier)
+                TodayContent(current.shock, current.wrapUpcoming, modifier)
             }
         }
     }
@@ -112,8 +120,9 @@ fun TodayScreen(viewModel: TodayViewModel, onOpenEvent: (Event) -> Unit = {}, mo
 
 
 @Composable
-fun TodayContent(shock: DailyShock, modifier: Modifier = Modifier) {
+fun TodayContent(shock: DailyShock, wrapUpcoming: Boolean = false, modifier: Modifier = Modifier) {
     val dates = rememberDateTexts()
+    var expandedUpcoming by remember(shock.today, wrapUpcoming) { mutableStateOf(if (wrapUpcoming) emptySet() else shock.upcoming.map { it.date }.toSet()) }
     BoxWithConstraints(modifier.fillMaxSize()) {
         val twoColumns = maxWidth >= 840.dp
         Column(
@@ -125,11 +134,17 @@ fun TodayContent(shock: DailyShock, modifier: Modifier = Modifier) {
             if (twoColumns) {
                 Row(horizontalArrangement = Arrangement.spacedBy(40.dp)) {
                     Box(Modifier.weight(1f)) { MainSheet(shock, dates) }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) { Lists(shock, dates) }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Lists(shock, dates, expandedUpcoming) { date, expanded ->
+                            expandedUpcoming = if (expanded) expandedUpcoming - date else expandedUpcoming + date
+                        }
+                    }
                 }
             } else {
                 MainSheet(shock, dates)
-                Lists(shock, dates)
+                Lists(shock, dates, expandedUpcoming) { date, expanded ->
+                    expandedUpcoming = if (expanded) expandedUpcoming - date else expandedUpcoming + date
+                }
             }
         }
     }
@@ -216,6 +231,16 @@ private fun SpecialDayBanner(specialDays: List<SpecialDay>) {
 
 @Composable
 private fun MainSheet(shock: DailyShock, dates: DateTexts) {
+    if (shock.todayHasNoEvent) {
+        Text(
+            stringResource(Res.string.nothing_today),
+            fontFamily = LocalStyle.current.handwriting,
+            fontSize = 28.sp,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.padding(vertical = 24.dp),
+        )
+        return
+    }
     val main = shock.main
     if (main == null) {
         Text(
@@ -278,14 +303,22 @@ private fun Polaroid(anniversary: Anniversary, isToday: Boolean, dates: DateText
 }
 
 @Composable
-private fun Lists(shock: DailyShock, dates: DateTexts) {
+private fun Lists(
+    shock: DailyShock,
+    dates: DateTexts,
+    expandedUpcoming: Set<kotlinx.datetime.LocalDate>,
+    onToggleDay: (kotlinx.datetime.LocalDate, Boolean) -> Unit,
+) {
     if (shock.alsoToday.isNotEmpty()) {
         SectionTitle(stringResource(Res.string.also_today))
         shock.alsoToday.forEach { AnniversaryCard(it, dates) }
     }
     if (shock.upcoming.isNotEmpty()) {
         SectionTitle(stringResource(Res.string.upcoming))
-        shock.upcoming.forEach { UpcomingDaySection(it, dates) }
+        shock.upcoming.forEach { day ->
+            val expanded = day.date in expandedUpcoming
+            UpcomingDaySection(day, dates, expanded) { onToggleDay(day.date, expanded) }
+        }
     }
 }
 
@@ -319,14 +352,33 @@ private fun SectionTitle(text: String) {
 }
 
 @Composable
-private fun UpcomingDaySection(day: UpcomingDay, dates: DateTexts) {
+private fun UpcomingDaySection(day: UpcomingDay, dates: DateTexts, expanded: Boolean, onToggle: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            stringResource(Res.string.day_and_delay, dates.dayAndMonth(day.date).capitalized(), pluralStringResource(Res.plurals.in_days, day.inDays, day.inDays)),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onBackground,
-        )
-        day.anniversaries.forEach { AnniversaryCard(it, dates) }
+        val count = pluralStringResource(Res.plurals.event_count, day.anniversaries.size, day.anniversaries.size)
+        val openLabel = stringResource(Res.string.upcoming_open)
+        val closeLabel = stringResource(Res.string.upcoming_close)
+        TextButton(onClick = onToggle) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(if (expanded) "▼" else "▶", modifier = Modifier.clearAndSetSemantics {})
+                Text(
+                    stringResource(
+                        Res.string.day_and_delay,
+                        dates.dayAndMonth(day.date).capitalized(),
+                        count,
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.semantics {
+                        onClick {
+                            onToggle()
+                            true
+                        }
+                        contentDescription = if (expanded) closeLabel else openLabel
+                    },
+                )
+            }
+        }
+        if (expanded) day.anniversaries.forEach { AnniversaryCard(it, dates) }
     }
 }
 

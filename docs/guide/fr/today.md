@@ -5,6 +5,7 @@
 L'écran d'ouverture : le **coup de vieux du jour**.
 
 Tout au long de l'année, une journée internationale connue peut être affichée avec les anniversaires du jour. Son apparence suit le style choisi : papier manuscrit Polaroïd, étiquette VHS ou page d'Éphéméride. Le libellé adapté apparaît aussi dans le widget Android et dans la notification Windows.
+Quand aucun événement n'est prévu aujourd'hui, l'écran affiche une présentation dédiée au lieu de montrer en premier un événement des jours suivants. Dans Réglages › Affichage, l'option « Regrouper les événements des jours suivants » peut garder chaque date repliée au départ, avec son nombre d'événements ; tu peux ouvrir ou refermer chaque jour à tout moment. Son apparence suit le style choisi : papier manuscrit Polaroïd, étiquette VHS ou page d'Éphéméride. Le libellé adapté apparaît aussi dans le widget Android et dans la notification Windows.
 
 ## La feuille du jour
 

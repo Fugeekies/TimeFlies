@@ -39,6 +39,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.fugeekies.timeflies.domain.model.AppLanguage
+import io.github.fugeekies.timeflies.domain.model.AppRelease
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.Region
 import io.github.fugeekies.timeflies.domain.model.WindowsSettings
@@ -58,6 +59,7 @@ import io.github.fugeekies.timeflies.ui.resources.about_inspired_before
 import io.github.fugeekies.timeflies.ui.resources.about_inspired_episode
 import io.github.fugeekies.timeflies.ui.resources.about_license
 import io.github.fugeekies.timeflies.ui.resources.about_privacy
+import io.github.fugeekies.timeflies.ui.resources.about_releases
 import io.github.fugeekies.timeflies.ui.resources.about_report
 import io.github.fugeekies.timeflies.ui.resources.about_source
 import io.github.fugeekies.timeflies.ui.resources.about_third_party
@@ -87,6 +89,8 @@ import io.github.fugeekies.timeflies.ui.resources.settings_release_check_help
 import io.github.fugeekies.timeflies.ui.resources.settings_style
 import io.github.fugeekies.timeflies.ui.resources.settings_style_help
 import io.github.fugeekies.timeflies.ui.resources.settings_title
+import io.github.fugeekies.timeflies.ui.resources.settings_wrap_upcoming
+import io.github.fugeekies.timeflies.ui.resources.update_available
 import io.github.fugeekies.timeflies.ui.resources.settings_widget
 import io.github.fugeekies.timeflies.ui.resources.settings_widget_add
 import io.github.fugeekies.timeflies.ui.resources.settings_widget_manual
@@ -101,6 +105,7 @@ import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val REPOSITORY_URL = "https://github.com/Fugeekies/TimeFlies"
+private const val RELEASES_URL = "$REPOSITORY_URL/releases"
 private const val ISSUES_URL = "$REPOSITORY_URL/issues"
 private const val LICENSE_URL = "$REPOSITORY_URL/blob/main/LICENSE"
 private const val THIRD_PARTY_LICENSES_URL = "$REPOSITORY_URL/tree/main/licenses"
@@ -137,7 +142,7 @@ fun SettingsScreen(
             Eyebrow(stringResource(Res.string.settings_generations))
             Panel { GenerationsPanel(current, viewModel) }
             Eyebrow(stringResource(Res.string.settings_display))
-            Panel { DisplayPanel(current.displayStyle, viewModel::onDisplayStyle, current.region, current.language, viewModel::onLanguage) }
+            Panel { DisplayPanel(current.displayStyle, viewModel::onDisplayStyle, current.wrapUpcoming, viewModel::onWrapUpcoming, current.region, current.language, viewModel::onLanguage) }
             // The user's own events, kept on the device, exported to change phones (decision of 19/11/2026).
             if (personalEvents != null) {
                 Eyebrow(stringResource(Res.string.settings_personal))
@@ -160,7 +165,7 @@ fun SettingsScreen(
                 Panel { WindowsPanel(current.windows, viewModel) }
             }
             Eyebrow(stringResource(Res.string.settings_about))
-            Panel { AboutPanel(appVersion, current.eventCount, current.releaseCheck, viewModel::onReleaseCheck) }
+            Panel { AboutPanel(appVersion, current.eventCount, current.availableRelease, current.releaseCheck, viewModel::onReleaseCheck) }
         }
     }
 }
@@ -195,6 +200,8 @@ private fun ColumnScope.GenerationsPanel(state: SettingsUiState, viewModel: Sett
 private fun ColumnScope.DisplayPanel(
     style: DisplayStyle,
     onStyle: (DisplayStyle) -> Unit,
+    wrapUpcoming: Boolean,
+    onWrapUpcoming: (Boolean) -> Unit,
     region: Region,
     language: AppLanguage,
     onLanguage: (AppLanguage) -> Unit,
@@ -203,6 +210,7 @@ private fun ColumnScope.DisplayPanel(
     Text(stringResource(Res.string.settings_style), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
     Text(stringResource(Res.string.settings_style_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     StylePicker(style, onStyle)
+    CheckRow(stringResource(Res.string.settings_wrap_upcoming), wrapUpcoming, onWrapUpcoming)
     // France only for now (decision of 15/11/2026): shown, not editable. Other regions come with the translations.
     val regionName = if (region == Region.FRANCE) stringResource(Res.string.region_fr) else region.code
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -295,7 +303,13 @@ private fun CheckRow(label: String, checked: Boolean, onChange: (Boolean) -> Uni
 }
 
 @Composable
-private fun AboutPanel(appVersion: String?, eventCount: Int?, releaseCheck: Boolean, onReleaseCheck: (Boolean) -> Unit) {
+private fun AboutPanel(
+    appVersion: String?,
+    eventCount: Int?,
+    availableRelease: AppRelease?,
+    releaseCheck: Boolean,
+    onReleaseCheck: (Boolean) -> Unit,
+) {
     val colors = MaterialTheme.colorScheme
     val uriHandler = LocalUriHandler.current
     Text(
@@ -318,9 +332,15 @@ private fun AboutPanel(appVersion: String?, eventCount: Int?, releaseCheck: Bool
     if (eventCount != null) {
         Text(pluralStringResource(Res.plurals.about_event_count, eventCount, eventCount), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
     }
+    if (availableRelease != null) {
+        TextButton(onClick = { uriHandler.openUri(availableRelease.url) }) {
+            Text("${stringResource(Res.string.update_available, availableRelease.version)} ›", color = colors.error)
+        }
+    }
     Column {
         listOf(
             Res.string.about_source to REPOSITORY_URL,
+            Res.string.about_releases to RELEASES_URL,
             Res.string.about_report to ISSUES_URL,
             Res.string.about_license to LICENSE_URL,
             Res.string.about_third_party to THIRD_PARTY_LICENSES_URL,

@@ -46,6 +46,6 @@ Siehe [das Taskleistensymbol](windows-tray.md).
 
 ## Über
 
-Die Version, die Zahl der Ereignisse in der Datenbank und die Links **Quellcode**, **Falsches Datum melden**, **Lizenz GPL v3** und **Lizenzen der Schriften und Bibliotheken**.
+Die Version, die Zahl der Ereignisse in der Datenbank und die Links **Quellcode**, **Versionen** (auf GitHub), **Falsches Datum melden**, **Lizenz GPL v3** und **Lizenzen der Schriften und Bibliotheken**. Wenn eine neuere Version bekannt ist, öffnet ein Hinweis direkt deren Release.
 
 **Beim Start nach neuen Versionen suchen**: höchstens einmal am Tag fragt TimeFlies GitHub nach der neuesten veröffentlichten Version. Sonst wird nichts gesendet. Entferne den Haken, um das abzuschalten.
