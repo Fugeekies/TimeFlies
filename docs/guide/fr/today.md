@@ -4,6 +4,8 @@
 
 L'écran d'ouverture : le **coup de vieux du jour**.
 
+Tout au long de l'année, une journée internationale connue peut être affichée avec les anniversaires du jour. Son apparence suit le style choisi : papier manuscrit Polaroïd, étiquette VHS ou page d'Éphéméride. Le libellé adapté apparaît aussi dans le widget Android et dans la notification Windows.
+
 ## La feuille du jour
 
 En haut, l'anniversaire du jour le plus marquant : le nombre d'années en grand, le titre de l'événement, sa nature et sa date (« Sortie au cinéma · 2 novembre 2011 »), et **Tu avais 20 ans.**

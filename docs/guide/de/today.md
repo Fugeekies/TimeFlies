@@ -4,6 +4,8 @@
 
 Der Startbildschirm: **die tägliche Erinnerung, wie die Zeit vergeht**.
 
+Während des Jahres kann an passenden Tagen ein bekannter internationaler Gedenktag neben den Jahrestagen angezeigt werden. Sein Aussehen folgt dem gewählten Stil: handgeschriebenes Polaroid-Papier, VHS-Etikett oder Abreißkalender-Seite. Die angepasste Bezeichnung erscheint auch im Android-Widget und in der Windows-Benachrichtigung.
+
 ## Das Blatt des Tages
 
 Oben der eindrucksvollste Jahrestag des Tages: die Zahl der Jahre groß, der Titel des Ereignisses, seine Art und sein Datum („Kinostart · 2. November 2011“) und **Du warst 20.**

@@ -7,6 +7,10 @@
 
 ### Spécifications fonctionnelles
 
+#### Journées internationales
+* 52 journées internationales connues sont proposées, une pour chaque semaine environ, au-dessus de la feuille aux dates correspondantes.
+* Le même libellé est repris dans le widget Android et la notification Windows.
+
 #### Feuille du jour (coup de vieux principal)
 * Événement choisi : le premier anniversaire du jour selon l'ordre de `EVENTS_DATA.md` (multiples de 10, puis de 5, puis les autres ; puis `importance` ; puis le plus récent).
 * Contenu, de haut en bas :

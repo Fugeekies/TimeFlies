@@ -24,6 +24,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -38,6 +39,7 @@ import io.github.fugeekies.timeflies.domain.model.Anniversary
 import io.github.fugeekies.timeflies.domain.model.DailyShock
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.Event
+import io.github.fugeekies.timeflies.domain.model.SpecialDay
 import io.github.fugeekies.timeflies.domain.model.UpcomingDay
 import io.github.fugeekies.timeflies.ui.components.CenteredText
 import io.github.fugeekies.timeflies.ui.ephemeris.EphemerisSheet
@@ -64,10 +66,13 @@ import io.github.fugeekies.timeflies.ui.text.rememberDateTexts
 import io.github.fugeekies.timeflies.ui.text.shownTitle
 import io.github.fugeekies.timeflies.ui.text.userAgeText
 import io.github.fugeekies.timeflies.ui.theme.LocalStyle
+import io.github.fugeekies.timeflies.ui.text.SpecialDayTexts
 import io.github.fugeekies.timeflies.ui.theme.accent
 import io.github.fugeekies.timeflies.ui.theme.rememberReducedMotion
 import io.github.fugeekies.timeflies.ui.vhs.VhsTape
 import io.github.fugeekies.timeflies.ui.vhs.VhsYellow
+import io.github.fugeekies.timeflies.ui.theme.VhsLabel
+import io.github.fugeekies.timeflies.ui.theme.VhsLabelInk
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.minus
 import org.jetbrains.compose.resources.pluralStringResource
@@ -116,6 +121,7 @@ fun TodayContent(shock: DailyShock, modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Header(dates.withDayName(shock.today).capitalized())
+            SpecialDayBanner(shock.specialDays)
             if (twoColumns) {
                 Row(horizontalArrangement = Arrangement.spacedBy(40.dp)) {
                     Box(Modifier.weight(1f)) { MainSheet(shock, dates) }
@@ -145,6 +151,65 @@ private fun Header(today: String) {
             // The date is at the top of the calendar page.
             DisplayStyle.EPHEMERIS -> Unit
             DisplayStyle.POLAROID -> Text(today, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun SpecialDayBanner(specialDays: List<SpecialDay>) {
+    if (specialDays.isEmpty()) return
+    val label = SpecialDayTexts.name(specialDays.first())
+    val style = LocalStyle.current
+    val colors = MaterialTheme.colorScheme
+    when (style.displayStyle) {
+        DisplayStyle.POLAROID -> Surface(
+            modifier = Modifier.fillMaxWidth().shadow(4.dp, RoundedCornerShape(3.dp)),
+            color = Color(0xFFF0E2B4).copy(alpha = 0.72f),
+            shape = RoundedCornerShape(3.dp),
+        ) {
+            Text(
+                label,
+                modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp),
+                fontFamily = style.handwriting,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                fontSize = 20.sp,
+                color = Color(0xFF2B2420),
+            )
+        }
+        DisplayStyle.VHS -> Surface(
+            modifier = Modifier.fillMaxWidth(),
+            color = VhsLabel,
+            shape = RoundedCornerShape(4.dp),
+            border = BorderStroke(2.dp, VhsYellow),
+        ) {
+            Text(
+                "● ${label.uppercase()}",
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
+                fontFamily = style.section,
+                fontSize = 18.sp,
+                color = VhsLabelInk,
+            )
+        }
+        DisplayStyle.EPHEMERIS -> Surface(
+            modifier = Modifier.fillMaxWidth(),
+            color = colors.surface,
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, colors.outline),
+        ) {
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(
+                    "08 · 03",
+                    style = MaterialTheme.typography.labelSmall,
+                    letterSpacing = 2.sp,
+                    color = colors.primary,
+                )
+                Text(
+                    label.uppercase(),
+                    style = MaterialTheme.typography.titleSmall,
+                    letterSpacing = 1.sp,
+                    color = colors.onSurface,
+                )
+            }
         }
     }
 }

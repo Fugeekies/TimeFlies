@@ -4,6 +4,8 @@
 
 The opening screen: **today's reminder that time flies**.
 
+Throughout the year, a well-known international day may be shown alongside the day's anniversaries. Its appearance follows the selected style: handwritten Polaroid paper, a VHS label or an Ephemeris page. The adapted label also appears in the Android widget and Windows notification.
+
 ## Today's sheet
 
 At the top, the most striking anniversary of the day: the number of years in large type, the title of the event, its kind and date ("Cinema release · 2 November 2011"), and **You were 20.**

@@ -21,6 +21,60 @@
     <string name="also_today">Aussi aujourd'hui</string>
     <string name="upcoming">Bientôt…</string>
     <string name="nothing_soon">Rien aujourd'hui. Profite, tu ne vieillis pas.</string>
+    <string-array name="special_days_names">
+        <item>Journée mondiale du braille</item>
+        <item>Journée internationale de l'éducation</item>
+        <item>Journée internationale dédiée à la mémoire des victimes de l'Holocauste</item>
+        <item>Journée mondiale des zones humides</item>
+        <item>Journée internationale des femmes et des filles de science</item>
+        <item>Journée mondiale de la justice sociale</item>
+        <item>Journée mondiale de la vie sauvage</item>
+        <item>Journée internationale des femmes</item>
+        <item>Journée internationale du bonheur</item>
+        <item>Journée mondiale de l'eau</item>
+        <item>Journée mondiale de la tuberculose</item>
+        <item>Journée mondiale de sensibilisation à l'autisme</item>
+        <item>Journée mondiale de la santé</item>
+        <item>Journée internationale de la Terre nourricière</item>
+        <item>Journée mondiale du livre et du droit d'auteur</item>
+        <item>Journée internationale du jazz</item>
+        <item>Journée mondiale de la liberté de la presse</item>
+        <item>Journée internationale des familles</item>
+        <item>Journée mondiale des abeilles</item>
+        <item>Journée internationale pour la diversité biologique</item>
+        <item>Journée mondiale sans tabac</item>
+        <item>Journée mondiale des parents</item>
+        <item>Journée mondiale de l'environnement</item>
+        <item>Journée mondiale des océans</item>
+        <item>Journée mondiale des donneurs de sang</item>
+        <item>Journée mondiale des réfugiés</item>
+        <item>Journée internationale du yoga</item>
+        <item>Journée internationale contre le trafic de drogues</item>
+        <item>Journée mondiale de la population</item>
+        <item>Journée internationale Nelson Mandela</item>
+        <item>Journée internationale des peuples autochtones</item>
+        <item>Journée internationale de la jeunesse</item>
+        <item>Journée mondiale de l'action humanitaire</item>
+        <item>Journée internationale contre les essais nucléaires</item>
+        <item>Journée internationale de l'alphabétisation</item>
+        <item>Journée internationale de la démocratie</item>
+        <item>Journée internationale de la paix</item>
+        <item>Journée mondiale du tourisme</item>
+        <item>Journée internationale des personnes âgées</item>
+        <item>Journée internationale de la non-violence</item>
+        <item>Journée mondiale des enseignants</item>
+        <item>Journée mondiale de la santé mentale</item>
+        <item>Journée internationale des filles</item>
+        <item>Journée mondiale de l'alimentation</item>
+        <item>Journée des Nations unies</item>
+        <item>Journée internationale pour la tolérance</item>
+        <item>Journée mondiale des enfants</item>
+        <item>Journée internationale pour l'élimination de la violence à l’égard des femmes</item>
+        <item>Journée mondiale de lutte contre le sida</item>
+        <item>Journée internationale des personnes handicapées</item>
+        <item>Journée internationale des volontaires</item>
+        <item>Journée des droits de l'homme</item>
+    </string-array>
     <string name="kind_and_date">%1$s · %2$s</string>
     <string name="kind_and_year">%1$s · %2$d</string>
     <string name="family_and_year">%1$s · %2$d</string>

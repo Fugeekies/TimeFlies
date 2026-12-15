@@ -46,6 +46,7 @@ import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import androidx.compose.ui.graphics.Color
 import co.touchlab.kermit.Logger
 import io.github.fugeekies.timeflies.android.MainActivity
 import io.github.fugeekies.timeflies.android.TimeFliesApplication
@@ -122,13 +123,29 @@ class TimeFliesWidget : GlanceAppWidget() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) modifier = modifier.cornerRadius(android.R.dimen.system_app_widget_background_radius)
         Box(modifier) {
             val content = loaded?.content
-            when {
-                content == null -> Unit
-                content.sheets.isEmpty() -> Text(content.message.orEmpty(), style = TextStyle(color = colors.onBackground, fontSize = 14.sp))
-                else -> {
-                    val index = sheetIndex.mod(content.sheets.size)
-                    Sheet(content.sheets[index], loaded.numbers[index], loaded.style, colors)
-                    if (content.sheets.size > 1) NextButton(content.nextLabel, colors)
+            Column(GlanceModifier.fillMaxSize()) {
+                content?.specialDay?.let {
+                    val specialStyle = when (loaded.style) {
+                        DisplayStyle.POLAROID -> TextStyle(color = FixedColorProvider(Color(0xFF2B2420)), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        DisplayStyle.VHS -> TextStyle(color = FixedColorProvider(Color(0xFF1E1828)), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        DisplayStyle.EPHEMERIS -> TextStyle(color = colors.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+                    val specialModifier = when (loaded.style) {
+                        DisplayStyle.POLAROID -> GlanceModifier.fillMaxWidth().background(FixedColorProvider(Color(0xFFF0E2B4))).padding(horizontal = 10.dp, vertical = 6.dp)
+                        DisplayStyle.VHS -> GlanceModifier.fillMaxWidth().background(FixedColorProvider(Color(0xFFFFFDF6))).padding(horizontal = 10.dp, vertical = 6.dp)
+                        DisplayStyle.EPHEMERIS -> GlanceModifier.fillMaxWidth().background(colors.background).padding(horizontal = 10.dp, vertical = 6.dp)
+                    }
+                    Text(it, maxLines = 1, modifier = specialModifier, style = specialStyle)
+                    Spacer(GlanceModifier.height(6.dp))
+                }
+                when {
+                    content == null -> Unit
+                    content.sheets.isEmpty() -> Text(content.message.orEmpty(), style = TextStyle(color = colors.onBackground, fontSize = 14.sp))
+                    else -> {
+                        val index = sheetIndex.mod(content.sheets.size)
+                        Sheet(content.sheets[index], loaded.numbers[index], loaded.style, colors)
+                        if (content.sheets.size > 1) NextButton(content.nextLabel, colors)
+                    }
                 }
             }
         }

@@ -52,4 +52,16 @@ class GetDailyShockTest {
         val shock = GetDailyShock(repository, Clock { LocalDate(2026, 11, 2) })(birth = LocalDate(1991, 5, 1))
         assertEquals(UserAge.Years(20), shock.main?.userAge)
     }
+
+    @Test
+    fun includesInternationalWomensDayOnMarch8() = runTest {
+        val repository = FakeRepository(emptyList())
+        val shock = GetDailyShock(repository, Clock { LocalDate(2026, 3, 8) })()
+        assertEquals(listOf(io.github.fugeekies.timeflies.domain.model.SpecialDay.INTERNATIONAL_WOMENS_DAY), shock.specialDays)
+    }
+
+    @Test
+    fun providesOneSpecialDayPerWeekAcrossTheYear() {
+        assertEquals(52, io.github.fugeekies.timeflies.domain.model.SpecialDay.entries.size)
+    }
 }

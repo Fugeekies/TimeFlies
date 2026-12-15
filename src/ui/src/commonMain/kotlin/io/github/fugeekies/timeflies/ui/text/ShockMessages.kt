@@ -2,6 +2,7 @@ package io.github.fugeekies.timeflies.ui.text
 
 import io.github.fugeekies.timeflies.domain.model.Anniversary
 import io.github.fugeekies.timeflies.domain.model.DailyShock
+import io.github.fugeekies.timeflies.domain.model.SpecialDay
 import io.github.fugeekies.timeflies.domain.model.UserAge
 import io.github.fugeekies.timeflies.ui.resources.Res
 import io.github.fugeekies.timeflies.ui.resources.app_name
@@ -40,13 +41,16 @@ data class TrayMenuTexts(val open: String, val dailyShock: String, val settings:
 object ShockMessages {
     /** "TimeFlies — Intouchables : 15 ans aujourd'hui", "TimeFlies — Dans 3 jours : … fêtera ses 25 ans", or "TimeFlies". */
     suspend fun tooltip(shock: DailyShock): String {
-        val main = shock.main ?: return getString(Res.string.app_name)
+        val specialDay = specialDayText(shock.specialDays)
+        val main = shock.main
+        if (main == null) return specialDay ?: getString(Res.string.app_name)
         val title = main.event.shownTitle
-        return if (shock.mainInDays == 0) {
+        val shockText = if (shock.mainInDays == 0) {
             getString(Res.string.tray_tooltip_today, title, getPluralString(Res.plurals.years_count, main.years, main.years))
         } else {
             getString(Res.string.tray_tooltip_upcoming, inDays(shock.mainInDays), title, willTurn(main))
         }
+        return if (specialDay == null) shockText else "$specialDay — $shockText"
     }
 
     /**
@@ -55,12 +59,15 @@ object ShockMessages {
      * and the line of the Today screen.
      */
     suspend fun notification(shock: DailyShock): ShockMessage {
-        val main = shock.main ?: return ShockMessage(getString(Res.string.app_name), getString(Res.string.nothing_soon))
-        val title = if (shock.mainInDays == 0) {
+        val specialDay = specialDayText(shock.specialDays)
+        val main = shock.main
+        if (main == null) return ShockMessage(specialDay ?: getString(Res.string.app_name), getString(Res.string.nothing_soon))
+        val shockTitle = if (shock.mainInDays == 0) {
             getString(Res.string.notification_title_today, getPluralString(Res.plurals.years_count, main.years, main.years))
         } else {
             inDays(shock.mainInDays)
         }
+        val title = specialDay ?: shockTitle
         val eventTitle = if (shock.mainInDays == 0) {
             main.event.shownTitle
         } else {
@@ -83,6 +90,9 @@ object ShockMessages {
 
     /** "Dans 3 jours", capitalised at the start of a title. */
     internal suspend fun inDays(days: Int) = getPluralString(Res.plurals.in_days, days, days).capitalized()
+
+    private suspend fun specialDayText(specialDays: List<SpecialDay>): String? =
+        if (specialDays.isEmpty()) null else SpecialDayTexts.nameOutsideCompose(specialDays.first())
 
     private suspend fun willTurn(anniversary: Anniversary) = getPluralString(Res.plurals.will_turn, anniversary.years, anniversary.years)
 
