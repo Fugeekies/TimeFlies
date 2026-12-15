@@ -4,6 +4,8 @@
 
 The opening screen: **today's reminder that time flies**.
 
+On March 8, a banner also shows **International Women's Day**. The same label appears in the Android widget and Windows notification.
+
 ## Today's sheet
 
 At the top, the most striking anniversary of the day: the number of years in large type, the title of the event, its kind and date ("Cinema release · 2 November 2011"), and **You were 20.**

@@ -4,6 +4,8 @@
 
 La schermata di apertura: **il promemoria del giorno che il tempo vola**.
 
+L'8 marzo un banner mostra anche **Giornata internazionale della donna**. La stessa etichetta appare nel widget Android e nella notifica Windows.
+
 ## Il foglio del giorno
 
 In alto, l'anniversario più sorprendente del giorno: il numero di anni in grande, il titolo dell'evento, il suo tipo e la sua data («Uscita al cinema · 2 novembre 2011») e **Avevi 20 anni.**

@@ -4,6 +4,8 @@
 
 L'écran d'ouverture : le **coup de vieux du jour**.
 
+Le 8 mars, un encart affiche aussi **Journée internationale des femmes**. Le même libellé apparaît dans le widget Android et dans la notification Windows.
+
 ## La feuille du jour
 
 En haut, l'anniversaire du jour le plus marquant : le nombre d'années en grand, le titre de l'événement, sa nature et sa date (« Sortie au cinéma · 2 novembre 2011 »), et **Tu avais 20 ans.**

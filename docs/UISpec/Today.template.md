@@ -7,6 +7,10 @@
 
 ### Spécifications fonctionnelles
 
+#### Journées internationales
+* Le 8 mars, un encart affiche **Journée internationale des femmes** au-dessus de la feuille.
+* Le même libellé est repris dans le widget Android et la notification Windows.
+
 #### Feuille du jour (coup de vieux principal)
 * Événement choisi : le premier anniversaire du jour selon l'ordre de `EVENTS_DATA.md` (multiples de 10, puis de 5, puis les autres ; puis `importance` ; puis le plus récent).
 * Contenu, de haut en bas :

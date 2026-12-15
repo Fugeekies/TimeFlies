@@ -2,12 +2,14 @@ package io.github.fugeekies.timeflies.ui.text
 
 import io.github.fugeekies.timeflies.domain.model.Anniversary
 import io.github.fugeekies.timeflies.domain.model.DailyShock
+import io.github.fugeekies.timeflies.domain.model.SpecialDay
 import io.github.fugeekies.timeflies.domain.rules.WidgetSheets
 import io.github.fugeekies.timeflies.ui.resources.Res
 import io.github.fugeekies.timeflies.ui.resources.days
 import io.github.fugeekies.timeflies.ui.resources.in_days
 import io.github.fugeekies.timeflies.ui.resources.kind_and_year
 import io.github.fugeekies.timeflies.ui.resources.nothing_soon
+import io.github.fugeekies.timeflies.ui.resources.special_day_womens
 import io.github.fugeekies.timeflies.ui.resources.widget_compact
 import io.github.fugeekies.timeflies.ui.resources.widget_next
 import io.github.fugeekies.timeflies.ui.resources.widget_open_app
@@ -44,15 +46,16 @@ data class WidgetSheet(
  *   when nothing comes in the next 7 days.
  * @property nextLabel spoken name of the "next" button.
  */
-data class WidgetContent(val sheets: List<WidgetSheet>, val message: String?, val nextLabel: String)
+data class WidgetContent(val sheets: List<WidgetSheet>, val message: String?, val nextLabel: String, val specialDay: String? = null)
 
 /** Texts of the Android widget, read outside of Compose: Glance has no access to the Compose resources. */
 object WidgetTexts {
     suspend fun of(shock: DailyShock, onboardingDone: Boolean): WidgetContent {
         val nextLabel = getString(Res.string.widget_next)
-        if (!onboardingDone) return WidgetContent(emptyList(), getString(Res.string.widget_open_app), nextLabel)
+        val specialDay = specialDayText(shock.specialDays)
+        if (!onboardingDone) return WidgetContent(emptyList(), getString(Res.string.widget_open_app), nextLabel, specialDay)
         val sheets = WidgetSheets.of(shock)
-        if (sheets.isEmpty()) return WidgetContent(emptyList(), getString(Res.string.nothing_soon), nextLabel)
+        if (sheets.isEmpty()) return WidgetContent(emptyList(), getString(Res.string.nothing_soon), nextLabel, specialDay)
         val dates = loadDateTexts()
         val eyebrow = if (shock.mainInDays == 0) dates.dayAndMonth(shock.today) else ShockMessages.inDays(shock.mainInDays)
         return WidgetContent(
@@ -69,8 +72,14 @@ object WidgetTexts {
             },
             message = null,
             nextLabel = nextLabel,
+            specialDay = specialDay,
         )
     }
+
+    private suspend fun specialDayText(specialDays: List<SpecialDay>): String? =
+        if (specialDays.isEmpty()) null else when (specialDays.first()) {
+            SpecialDay.INTERNATIONAL_WOMENS_DAY -> getString(Res.string.special_day_womens)
+        }
 
     private suspend fun years(anniversary: Anniversary) = getPluralString(Res.plurals.years_count, anniversary.years, anniversary.years)
 

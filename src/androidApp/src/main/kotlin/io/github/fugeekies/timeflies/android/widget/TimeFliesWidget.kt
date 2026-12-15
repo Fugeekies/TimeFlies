@@ -122,13 +122,19 @@ class TimeFliesWidget : GlanceAppWidget() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) modifier = modifier.cornerRadius(android.R.dimen.system_app_widget_background_radius)
         Box(modifier) {
             val content = loaded?.content
-            when {
-                content == null -> Unit
-                content.sheets.isEmpty() -> Text(content.message.orEmpty(), style = TextStyle(color = colors.onBackground, fontSize = 14.sp))
-                else -> {
-                    val index = sheetIndex.mod(content.sheets.size)
-                    Sheet(content.sheets[index], loaded.numbers[index], loaded.style, colors)
-                    if (content.sheets.size > 1) NextButton(content.nextLabel, colors)
+            Column(GlanceModifier.fillMaxSize()) {
+                content?.specialDay?.let {
+                    Text(it, maxLines = 1, style = TextStyle(color = colors.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold))
+                    Spacer(GlanceModifier.height(6.dp))
+                }
+                when {
+                    content == null -> Unit
+                    content.sheets.isEmpty() -> Text(content.message.orEmpty(), style = TextStyle(color = colors.onBackground, fontSize = 14.sp))
+                    else -> {
+                        val index = sheetIndex.mod(content.sheets.size)
+                        Sheet(content.sheets[index], loaded.numbers[index], loaded.style, colors)
+                        if (content.sheets.size > 1) NextButton(content.nextLabel, colors)
+                    }
                 }
             }
         }

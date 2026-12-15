@@ -38,6 +38,7 @@ import io.github.fugeekies.timeflies.domain.model.Anniversary
 import io.github.fugeekies.timeflies.domain.model.DailyShock
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.Event
+import io.github.fugeekies.timeflies.domain.model.SpecialDay
 import io.github.fugeekies.timeflies.domain.model.UpcomingDay
 import io.github.fugeekies.timeflies.ui.components.CenteredText
 import io.github.fugeekies.timeflies.ui.ephemeris.EphemerisSheet
@@ -53,6 +54,7 @@ import io.github.fugeekies.timeflies.ui.resources.kind_and_year
 import io.github.fugeekies.timeflies.ui.resources.load_error
 import io.github.fugeekies.timeflies.ui.resources.loading
 import io.github.fugeekies.timeflies.ui.resources.nothing_soon
+import io.github.fugeekies.timeflies.ui.resources.special_day_womens
 import io.github.fugeekies.timeflies.ui.resources.upcoming
 import io.github.fugeekies.timeflies.ui.resources.vhs_play
 import io.github.fugeekies.timeflies.ui.resources.will_turn
@@ -116,6 +118,7 @@ fun TodayContent(shock: DailyShock, modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Header(dates.withDayName(shock.today).capitalized())
+            SpecialDayBanner(shock.specialDays)
             if (twoColumns) {
                 Row(horizontalArrangement = Arrangement.spacedBy(40.dp)) {
                     Box(Modifier.weight(1f)) { MainSheet(shock, dates) }
@@ -146,6 +149,26 @@ private fun Header(today: String) {
             DisplayStyle.EPHEMERIS -> Unit
             DisplayStyle.POLAROID -> Text(today, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+    }
+}
+
+@Composable
+private fun SpecialDayBanner(specialDays: List<SpecialDay>) {
+    if (specialDays.isEmpty()) return
+    val label = when (specialDays.first()) {
+        SpecialDay.INTERNATIONAL_WOMENS_DAY -> stringResource(Res.string.special_day_womens)
+    }
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.primaryContainer,
+        shape = RoundedCornerShape(12.dp),
+    ) {
+        Text(
+            label,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
+        )
     }
 }
 

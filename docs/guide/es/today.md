@@ -4,6 +4,8 @@
 
 La pantalla de inicio: **el recordatorio del día de que el tiempo vuela**.
 
+El 8 de marzo, un aviso muestra también **Día Internacional de la Mujer**. La misma etiqueta aparece en el widget de Android y en la notificación de Windows.
+
 ## La hoja del día
 
 Arriba, el aniversario más llamativo del día: el número de años en grande, el título del acontecimiento, su tipo y su fecha («Estreno en cines · 2 de noviembre de 2011») y **Tenías 20 años.**

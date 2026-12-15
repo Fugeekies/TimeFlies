@@ -6,6 +6,7 @@ import io.github.fugeekies.timeflies.domain.model.Region
 import io.github.fugeekies.timeflies.domain.port.Clock
 import io.github.fugeekies.timeflies.domain.port.EventRepository
 import io.github.fugeekies.timeflies.domain.rules.Anniversaries
+import io.github.fugeekies.timeflies.domain.rules.SpecialDays
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
@@ -26,6 +27,7 @@ class GetDailyShock(
             val day = today.plus(offset, DateTimeUnit.DAY)
             candidates[day] = Anniversaries.celebratedOn(day).flatMap { events.onMonthDay(it, region) }
         }
-        return Anniversaries.dailyShock(today, { candidates[it].orEmpty() }, region, birth)
+        val shock = Anniversaries.dailyShock(today, { candidates[it].orEmpty() }, region, birth)
+        return shock.copy(specialDays = SpecialDays.on(today))
     }
 }
