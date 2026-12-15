@@ -4,7 +4,7 @@
 
 L'écran d'ouverture : le **coup de vieux du jour**.
 
-Le 8 mars, un encart affiche aussi **Journée internationale des femmes**. Le même libellé apparaît dans le widget Android et dans la notification Windows.
+Le 8 mars, un encart affiche aussi **Journée internationale des femmes**. Son apparence suit le style choisi : papier manuscrit Polaroïd, étiquette VHS ou page d'Éphéméride. Le libellé adapté apparaît aussi dans le widget Android et dans la notification Windows.
 
 ## La feuille du jour
 

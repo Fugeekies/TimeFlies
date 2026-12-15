@@ -4,7 +4,7 @@
 
 Der Startbildschirm: **die tägliche Erinnerung, wie die Zeit vergeht**.
 
-Am 8. März zeigt ein Banner zusätzlich **Internationaler Frauentag**. Dieselbe Bezeichnung erscheint im Android-Widget und in der Windows-Benachrichtigung.
+Am 8. März zeigt ein Banner zusätzlich **Internationaler Frauentag**. Sein Aussehen folgt dem gewählten Stil: handgeschriebenes Polaroid-Papier, VHS-Etikett oder Abreißkalender-Seite. Die angepasste Bezeichnung erscheint auch im Android-Widget und in der Windows-Benachrichtigung.
 
 ## Das Blatt des Tages
 

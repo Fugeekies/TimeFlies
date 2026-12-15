@@ -11,7 +11,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Added
 
-- Journées internationales : encart « Journée internationale des femmes » le 8 mars sur Aujourd'hui, dans le widget Android et dans la notification Windows, traduit en cinq langues.
+- Journées internationales : encart adapté au style Polaroïd, VHS ou Éphéméride « Journée internationale des femmes » le 8 mars sur Aujourd'hui, dans le widget Android et dans la notification Windows, traduit en cinq langues.
 
 - Consoles : Mega Drive, Sega Saturn, PSP, Xbox, Xbox 360, Xbox One et Xbox Series X/S, avec leurs dates de sortie vérifiées en Europe ou dans le monde.
 - Jeux vidéo & tech : type « Logiciel ou service numérique », objectif de 200 produits distincts (une entrée par produit, à sa première publication) ; ajout d'Angry Birds, VLC media player, Windows 1.0, Mac OS X, Internet Explorer, Safari, WordPress, Steam, Amazon Prime, Visual Studio Code, eBay, Yahoo! Mail, Android Market, Google Chrome, Google Maps, Google Traduction, Google Street View, Stack Overflow, ChatGPT, iTunes Store, Apple Pay, Google Photos, Ecosia et Qwant. Dates vérifiées dans les articles français et recoupées avec Wikidata. Instagram était déjà dans la base.

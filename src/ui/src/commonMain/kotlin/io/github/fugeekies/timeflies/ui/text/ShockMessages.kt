@@ -62,22 +62,20 @@ object ShockMessages {
     suspend fun notification(shock: DailyShock): ShockMessage {
         val specialDay = specialDayText(shock.specialDays)
         val main = shock.main
-        if (main == null) return ShockMessage(
-            specialDay ?: getString(Res.string.app_name),
-            specialDay?.let { getString(Res.string.nothing_soon) } ?: getString(Res.string.nothing_soon),
-        )
-        val title = if (shock.mainInDays == 0) {
+        if (main == null) return ShockMessage(specialDay ?: getString(Res.string.app_name), getString(Res.string.nothing_soon))
+        val shockTitle = if (shock.mainInDays == 0) {
             getString(Res.string.notification_title_today, getPluralString(Res.plurals.years_count, main.years, main.years))
         } else {
             inDays(shock.mainInDays)
         }
+        val title = specialDay ?: shockTitle
         val eventTitle = if (shock.mainInDays == 0) {
             main.event.shownTitle
         } else {
             getString(Res.string.notification_upcoming_title, main.event.shownTitle, willTurn(main))
         }
         val event = getString(Res.string.notification_event, eventTitle, getString(kindResource(main.event.kind)), longDate(main))
-        val text = listOfNotNull(specialDay, event, userAge(main.userAge)).joinToString(" ")
+        val text = listOfNotNull(event, userAge(main.userAge)).joinToString(" ")
         return ShockMessage(title, text)
     }
 

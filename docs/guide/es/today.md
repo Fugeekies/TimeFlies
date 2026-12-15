@@ -4,7 +4,7 @@
 
 La pantalla de inicio: **el recordatorio del día de que el tiempo vuela**.
 
-El 8 de marzo, un aviso muestra también **Día Internacional de la Mujer**. La misma etiqueta aparece en el widget de Android y en la notificación de Windows.
+El 8 de marzo, un aviso muestra también **Día Internacional de la Mujer**. Su aspecto sigue el estilo elegido: papel manuscrito Polaroid, etiqueta VHS o hoja de Calendario de taco. La misma etiqueta adaptada aparece también en el widget de Android y en la notificación de Windows.
 
 ## La hoja del día
 

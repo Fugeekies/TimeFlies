@@ -4,7 +4,7 @@
 
 La schermata di apertura: **il promemoria del giorno che il tempo vola**.
 
-L'8 marzo un banner mostra anche **Giornata internazionale della donna**. La stessa etichetta appare nel widget Android e nella notifica Windows.
+L'8 marzo un banner mostra anche **Giornata internazionale della donna**. Il suo aspetto segue lo stile scelto: carta manoscritta Polaroid, etichetta VHS o pagina del Calendario a strappo. La stessa etichetta adattata appare anche nel widget Android e nella notifica Windows.
 
 ## Il foglio del giorno
 
