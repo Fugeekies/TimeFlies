@@ -9,7 +9,6 @@ import io.github.fugeekies.timeflies.ui.resources.days
 import io.github.fugeekies.timeflies.ui.resources.in_days
 import io.github.fugeekies.timeflies.ui.resources.kind_and_year
 import io.github.fugeekies.timeflies.ui.resources.nothing_soon
-import io.github.fugeekies.timeflies.ui.resources.special_day_womens
 import io.github.fugeekies.timeflies.ui.resources.widget_compact
 import io.github.fugeekies.timeflies.ui.resources.widget_next
 import io.github.fugeekies.timeflies.ui.resources.widget_open_app
@@ -77,9 +76,7 @@ object WidgetTexts {
     }
 
     private suspend fun specialDayText(specialDays: List<SpecialDay>): String? =
-        if (specialDays.isEmpty()) null else when (specialDays.first()) {
-            SpecialDay.INTERNATIONAL_WOMENS_DAY -> getString(Res.string.special_day_womens)
-        }
+        if (specialDays.isEmpty()) null else SpecialDayTexts.nameOutsideCompose(specialDays.first())
 
     private suspend fun years(anniversary: Anniversary) = getPluralString(Res.plurals.years_count, anniversary.years, anniversary.years)
 

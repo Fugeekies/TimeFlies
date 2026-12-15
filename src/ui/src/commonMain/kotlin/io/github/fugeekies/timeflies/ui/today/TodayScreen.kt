@@ -55,7 +55,6 @@ import io.github.fugeekies.timeflies.ui.resources.kind_and_year
 import io.github.fugeekies.timeflies.ui.resources.load_error
 import io.github.fugeekies.timeflies.ui.resources.loading
 import io.github.fugeekies.timeflies.ui.resources.nothing_soon
-import io.github.fugeekies.timeflies.ui.resources.special_day_womens
 import io.github.fugeekies.timeflies.ui.resources.upcoming
 import io.github.fugeekies.timeflies.ui.resources.vhs_play
 import io.github.fugeekies.timeflies.ui.resources.will_turn
@@ -67,6 +66,7 @@ import io.github.fugeekies.timeflies.ui.text.rememberDateTexts
 import io.github.fugeekies.timeflies.ui.text.shownTitle
 import io.github.fugeekies.timeflies.ui.text.userAgeText
 import io.github.fugeekies.timeflies.ui.theme.LocalStyle
+import io.github.fugeekies.timeflies.ui.text.SpecialDayTexts
 import io.github.fugeekies.timeflies.ui.theme.accent
 import io.github.fugeekies.timeflies.ui.theme.rememberReducedMotion
 import io.github.fugeekies.timeflies.ui.vhs.VhsTape
@@ -158,9 +158,7 @@ private fun Header(today: String) {
 @Composable
 private fun SpecialDayBanner(specialDays: List<SpecialDay>) {
     if (specialDays.isEmpty()) return
-    val label = when (specialDays.first()) {
-        SpecialDay.INTERNATIONAL_WOMENS_DAY -> stringResource(Res.string.special_day_womens)
-    }
+    val label = SpecialDayTexts.name(specialDays.first())
     val style = LocalStyle.current
     val colors = MaterialTheme.colorScheme
     when (style.displayStyle) {

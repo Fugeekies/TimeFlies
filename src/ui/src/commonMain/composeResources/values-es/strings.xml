@@ -18,7 +18,6 @@
     <string name="also_today">También hoy</string>
     <string name="upcoming">Próximamente…</string>
     <string name="nothing_soon">Nada hoy. Disfruta, no te haces mayor.</string>
-    <string name="special_day_womens">Día Internacional de la Mujer</string>
     <string name="kind_and_date">%1$s · %2$s</string>
     <string name="kind_and_year">%1$s · %2$d</string>
     <string name="family_and_year">%1$s · %2$d</string>
@@ -436,4 +435,7 @@
         <item quantity="one">%1$d ilegible, omitido.</item>
         <item quantity="other">%1$d ilegibles, omitidos.</item>
     </plurals>
+    <string-array name="special_days_names">
+        <item>Día Mundial del Braille</item><item>Día Internacional de la Educación</item><item>Conmemoración del Holocausto</item><item>Día Mundial de los Humedales</item><item>Día Internacional de la Mujer y la Niña en la Ciencia</item><item>Día Mundial de la Justicia Social</item><item>Día Mundial de la Vida Silvestre</item><item>Día Internacional de la Mujer</item><item>Día Internacional de la Felicidad</item><item>Día Mundial del Agua</item><item>Día Mundial de la Tuberculosis</item><item>Día Mundial de Concienciación sobre el Autismo</item><item>Día Mundial de la Salud</item><item>Día Internacional de la Madre Tierra</item><item>Día Mundial del Libro y del Derecho de Autor</item><item>Día Internacional del Jazz</item><item>Día Mundial de la Libertad de Prensa</item><item>Día Internacional de las Familias</item><item>Día Mundial de las Abejas</item><item>Día Internacional de la Diversidad Biológica</item><item>Día Mundial Sin Tabaco</item><item>Día Mundial de los Padres</item><item>Día Mundial del Medio Ambiente</item><item>Día Mundial de los Océanos</item><item>Día Mundial del Donante de Sangre</item><item>Día Mundial del Refugiado</item><item>Día Internacional del Yoga</item><item>Día Internacional contra el Uso Indebido de Drogas</item><item>Día Mundial de la Población</item><item>Día Internacional Nelson Mandela</item><item>Día Internacional de los Pueblos Indígenas</item><item>Día Internacional de la Juventud</item><item>Día Mundial de la Asistencia Humanitaria</item><item>Día Internacional contra los Ensayos Nucleares</item><item>Día Internacional de la Alfabetización</item><item>Día Internacional de la Democracia</item><item>Día Internacional de la Paz</item><item>Día Mundial del Turismo</item><item>Día Internacional de las Personas de Edad</item><item>Día Internacional de la No Violencia</item><item>Día Mundial del Docente</item><item>Día Mundial de la Salud Mental</item><item>Día Internacional de la Niña</item><item>Día Mundial de la Alimentación</item><item>Día de las Naciones Unidas</item><item>Día Internacional de la Tolerancia</item><item>Día Mundial de la Infancia</item><item>Día Internacional para la Eliminación de la Violencia contra la Mujer</item><item>Día Mundial del Sida</item><item>Día Internacional de las Personas con Discapacidad</item><item>Día Internacional de los Voluntarios</item><item>Día de los Derechos Humanos</item>
+    </string-array>
 </resources>

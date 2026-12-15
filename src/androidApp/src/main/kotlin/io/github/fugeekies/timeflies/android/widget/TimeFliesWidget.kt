@@ -128,13 +128,11 @@ class TimeFliesWidget : GlanceAppWidget() {
                         DisplayStyle.POLAROID -> TextStyle(color = FixedColorProvider(android.graphics.Color.parseColor("#2B2420")), fontSize = 14.sp, fontWeight = FontWeight.Bold)
                         DisplayStyle.VHS -> TextStyle(color = FixedColorProvider(android.graphics.Color.parseColor("#1E1828")), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         DisplayStyle.EPHEMERIS -> TextStyle(color = colors.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                        null -> TextStyle(color = colors.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
                     val specialModifier = when (loaded.style) {
                         DisplayStyle.POLAROID -> GlanceModifier.fillMaxWidth().background(FixedColorProvider(android.graphics.Color.parseColor("#F0E2B4"))).padding(horizontal = 10.dp, vertical = 6.dp)
                         DisplayStyle.VHS -> GlanceModifier.fillMaxWidth().background(FixedColorProvider(android.graphics.Color.parseColor("#FFFDF6"))).padding(horizontal = 10.dp, vertical = 6.dp)
                         DisplayStyle.EPHEMERIS -> GlanceModifier.fillMaxWidth().background(colors.background).padding(horizontal = 10.dp, vertical = 6.dp)
-                        else -> GlanceModifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp)
                     }
                     Text(it, maxLines = 1, modifier = specialModifier, style = specialStyle)
                     Spacer(GlanceModifier.height(6.dp))

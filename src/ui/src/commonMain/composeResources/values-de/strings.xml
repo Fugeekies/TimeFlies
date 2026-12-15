@@ -18,7 +18,6 @@
     <string name="also_today">Auch heute</string>
     <string name="upcoming">Demnächst…</string>
     <string name="nothing_soon">Heute nichts. Genieß es, du wirst nicht älter.</string>
-    <string name="special_day_womens">Internationaler Frauentag</string>
     <string name="kind_and_date">%1$s · %2$s</string>
     <string name="kind_and_year">%1$s · %2$d</string>
     <string name="family_and_year">%1$s · %2$d</string>
@@ -436,4 +435,7 @@
         <item quantity="one">%1$d unlesbar, übersprungen.</item>
         <item quantity="other">%1$d unlesbar, übersprungen.</item>
     </plurals>
+    <string-array name="special_days_names">
+        <item>Welttag der Brailleschrift</item><item>Internationaler Tag der Bildung</item><item>Holocaust-Gedenktag</item><item>Welttag der Feuchtgebiete</item><item>Internationaler Tag der Frauen und Mädchen in der Wissenschaft</item><item>Welttag der sozialen Gerechtigkeit</item><item>Welttag der Wildtiere</item><item>Internationaler Frauentag</item><item>Internationaler Tag des Glücks</item><item>Weltwassertag</item><item>Welttuberkulosetag</item><item>Welttag des Bewusstseins für Autismus</item><item>Weltgesundheitstag</item><item>Internationaler Tag der Mutter Erde</item><item>Welttag des Buches und des Urheberrechts</item><item>Internationaler Tag des Jazz</item><item>Welttag der Pressefreiheit</item><item>Internationaler Tag der Familien</item><item>Welttag der Bienen</item><item>Internationaler Tag der biologischen Vielfalt</item><item>Weltnichtrauchertag</item><item>Weltelterntag</item><item>Weltumwelttag</item><item>Welttag der Ozeane</item><item>Welttag der Blutspender</item><item>Welttag der Flüchtlinge</item><item>Internationaler Tag des Yoga</item><item>Internationaler Tag gegen Drogenmissbrauch</item><item>Weltbevölkerungstag</item><item>Internationaler Nelson-Mandela-Tag</item><item>Internationaler Tag der indigenen Völker</item><item>Internationaler Jugendtag</item><item>Welttag der humanitären Hilfe</item><item>Internationaler Tag gegen Atomtests</item><item>Internationaler Tag der Alphabetisierung</item><item>Internationaler Tag der Demokratie</item><item>Internationaler Friedenstag</item><item>Welttourismustag</item><item>Internationaler Tag der älteren Menschen</item><item>Internationaler Tag der Gewaltlosigkeit</item><item>Welttag der Lehrkräfte</item><item>Weltgesundheitstag der Seele</item><item>Internationaler Tag des Mädchens</item><item>Welternährungstag</item><item>Tag der Vereinten Nationen</item><item>Internationaler Tag für Toleranz</item><item>Welttag der Kinder</item><item>Internationaler Tag zur Beseitigung von Gewalt gegen Frauen</item><item>Welttag gegen AIDS</item><item>Internationaler Tag der Menschen mit Behinderungen</item><item>Internationaler Tag der Freiwilligen</item><item>Tag der Menschenrechte</item>
+    </string-array>
 </resources>

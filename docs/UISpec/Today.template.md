@@ -8,7 +8,7 @@
 ### Spécifications fonctionnelles
 
 #### Journées internationales
-* Le 8 mars, un encart affiche **Journée internationale des femmes** au-dessus de la feuille.
+* 52 journées internationales connues sont proposées, une pour chaque semaine environ, au-dessus de la feuille aux dates correspondantes.
 * Le même libellé est repris dans le widget Android et la notification Windows.
 
 #### Feuille du jour (coup de vieux principal)

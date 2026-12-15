@@ -10,7 +10,6 @@ import io.github.fugeekies.timeflies.ui.resources.days
 import io.github.fugeekies.timeflies.ui.resources.in_days
 import io.github.fugeekies.timeflies.ui.resources.nav_settings
 import io.github.fugeekies.timeflies.ui.resources.nothing_soon
-import io.github.fugeekies.timeflies.ui.resources.special_day_womens
 import io.github.fugeekies.timeflies.ui.resources.notification_event
 import io.github.fugeekies.timeflies.ui.resources.notification_title_today
 import io.github.fugeekies.timeflies.ui.resources.notification_upcoming_title
@@ -93,9 +92,7 @@ object ShockMessages {
     internal suspend fun inDays(days: Int) = getPluralString(Res.plurals.in_days, days, days).capitalized()
 
     private suspend fun specialDayText(specialDays: List<SpecialDay>): String? =
-        if (specialDays.isEmpty()) null else when (specialDays.first()) {
-            SpecialDay.INTERNATIONAL_WOMENS_DAY -> getString(Res.string.special_day_womens)
-        }
+        if (specialDays.isEmpty()) null else SpecialDayTexts.nameOutsideCompose(specialDays.first())
 
     private suspend fun willTurn(anniversary: Anniversary) = getPluralString(Res.plurals.will_turn, anniversary.years, anniversary.years)
 

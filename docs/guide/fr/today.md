@@ -4,7 +4,7 @@
 
 L'écran d'ouverture : le **coup de vieux du jour**.
 
-Le 8 mars, un encart affiche aussi **Journée internationale des femmes**. Son apparence suit le style choisi : papier manuscrit Polaroïd, étiquette VHS ou page d'Éphéméride. Le libellé adapté apparaît aussi dans le widget Android et dans la notification Windows.
+Tout au long de l'année, une journée internationale connue peut être affichée avec les anniversaires du jour. Son apparence suit le style choisi : papier manuscrit Polaroïd, étiquette VHS ou page d'Éphéméride. Le libellé adapté apparaît aussi dans le widget Android et dans la notification Windows.
 
 ## La feuille du jour
 
