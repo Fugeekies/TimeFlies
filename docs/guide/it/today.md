@@ -5,7 +5,7 @@
 La schermata di apertura: **il promemoria del giorno che il tempo vola**.
 
 Durante l'anno, una giornata internazionale conosciuta può essere mostrata accanto agli anniversari del giorno. Il suo aspetto segue lo stile scelto: carta manoscritta Polaroid, etichetta VHS o pagina del Calendario a strappo. La stessa etichetta adattata appare anche nel widget Android e nella notifica Windows.
-Quando oggi non è previsto alcun evento, la schermata mostra una presentazione dedicata invece di anticipare un evento dei giorni successivi. In Impostazioni › Visualizzazione, l'opzione **Raggruppa gli eventi dei giorni successivi** può tenerli chiusi all'inizio; puoi aprirli o nasconderli in ogni momento. Il suo aspetto segue lo stile scelto: carta manoscritta Polaroid, etichetta VHS o pagina del Calendario a strappo. La stessa etichetta adattata appare anche nel widget Android e nella notifica Windows.
+Quando oggi non è previsto alcun evento, la schermata mostra una presentazione dedicata invece di anticipare un evento dei giorni successivi. In Impostazioni › Visualizzazione, l'opzione **Raggruppa gli eventi dei giorni successivi** può tenere ogni data successiva chiusa all'inizio, con il numero di eventi; puoi aprire o richiudere ogni giorno in ogni momento. Il suo aspetto segue lo stile scelto: carta manoscritta Polaroid, etichetta VHS o pagina del Calendario a strappo. La stessa etichetta adattata appare anche nel widget Android e nella notifica Windows.
 
 ## Il foglio del giorno
 

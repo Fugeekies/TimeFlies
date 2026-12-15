@@ -10,6 +10,7 @@ import io.github.fugeekies.timeflies.ui.resources.in_days
 import io.github.fugeekies.timeflies.ui.resources.kind_and_year
 import io.github.fugeekies.timeflies.ui.resources.nothing_soon
 import io.github.fugeekies.timeflies.ui.resources.nothing_today
+import io.github.fugeekies.timeflies.ui.resources.event_count
 import io.github.fugeekies.timeflies.ui.resources.widget_compact
 import io.github.fugeekies.timeflies.ui.resources.widget_next
 import io.github.fugeekies.timeflies.ui.resources.widget_open_app
@@ -70,7 +71,17 @@ object WidgetTexts {
                     detail = getString(Res.string.kind_and_year, getString(kindResource(anniversary.event.kind)), anniversary.eventDate.year),
                     userAge = ShockMessages.userAge(anniversary.userAge),
                     eventYear = anniversary.eventDate.year,
-                    compact = if (wrapUpcoming) emptyList() else WidgetSheets.following(shock, index).map { compact(it, shock, sheets.first()) },
+                    compact = if (wrapUpcoming) {
+                        shock.upcoming.map { day ->
+                            getString(
+                                Res.string.widget_compact,
+                                dates.dayAndMonth(day.date).uppercase(),
+                                getPluralString(Res.plurals.event_count, day.anniversaries.size, day.anniversaries.size),
+                            )
+                        }
+                    } else {
+                        WidgetSheets.following(shock, index).map { compact(it, shock, sheets.first()) }
+                    },
                 )
             },
             message = null,

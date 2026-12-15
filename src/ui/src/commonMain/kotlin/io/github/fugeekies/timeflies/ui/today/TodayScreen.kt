@@ -53,6 +53,7 @@ import io.github.fugeekies.timeflies.ui.resources.a11y_anniversary
 import io.github.fugeekies.timeflies.ui.resources.also_today
 import io.github.fugeekies.timeflies.ui.resources.app_name
 import io.github.fugeekies.timeflies.ui.resources.day_and_delay
+import io.github.fugeekies.timeflies.ui.resources.event_count
 import io.github.fugeekies.timeflies.ui.resources.in_days
 import io.github.fugeekies.timeflies.ui.resources.kind_and_date
 import io.github.fugeekies.timeflies.ui.resources.kind_and_year
@@ -121,7 +122,7 @@ fun TodayScreen(viewModel: TodayViewModel, onOpenEvent: (Event) -> Unit = {}, mo
 @Composable
 fun TodayContent(shock: DailyShock, wrapUpcoming: Boolean = false, modifier: Modifier = Modifier) {
     val dates = rememberDateTexts()
-    var upcomingExpanded by remember(shock.today, wrapUpcoming) { mutableStateOf(!wrapUpcoming) }
+    var expandedUpcoming by remember(shock.today, wrapUpcoming) { mutableStateOf(if (wrapUpcoming) emptySet() else shock.upcoming.map { it.date }.toSet()) }
     BoxWithConstraints(modifier.fillMaxSize()) {
         val twoColumns = maxWidth >= 840.dp
         Column(
@@ -134,12 +135,16 @@ fun TodayContent(shock: DailyShock, wrapUpcoming: Boolean = false, modifier: Mod
                 Row(horizontalArrangement = Arrangement.spacedBy(40.dp)) {
                     Box(Modifier.weight(1f)) { MainSheet(shock, dates) }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Lists(shock, dates, upcomingExpanded) { upcomingExpanded = !upcomingExpanded }
+                        Lists(shock, dates, expandedUpcoming) { date, expanded ->
+                            expandedUpcoming = if (expanded) expandedUpcoming - date else expandedUpcoming + date
+                        }
                     }
                 }
             } else {
                 MainSheet(shock, dates)
-                Lists(shock, dates, upcomingExpanded) { upcomingExpanded = !upcomingExpanded }
+                Lists(shock, dates, expandedUpcoming) { date, expanded ->
+                    expandedUpcoming = if (expanded) expandedUpcoming - date else expandedUpcoming + date
+                }
             }
         }
     }
@@ -298,18 +303,21 @@ private fun Polaroid(anniversary: Anniversary, isToday: Boolean, dates: DateText
 }
 
 @Composable
-private fun Lists(shock: DailyShock, dates: DateTexts, upcomingExpanded: Boolean, onToggleUpcoming: () -> Unit) {
+private fun Lists(
+    shock: DailyShock,
+    dates: DateTexts,
+    expandedUpcoming: Set<kotlinx.datetime.LocalDate>,
+    onToggleDay: (kotlinx.datetime.LocalDate, Boolean) -> Unit,
+) {
     if (shock.alsoToday.isNotEmpty()) {
         SectionTitle(stringResource(Res.string.also_today))
         shock.alsoToday.forEach { AnniversaryCard(it, dates) }
     }
     if (shock.upcoming.isNotEmpty()) {
         SectionTitle(stringResource(Res.string.upcoming))
-        TextButton(onClick = onToggleUpcoming) {
-            Text(stringResource(if (upcomingExpanded) Res.string.upcoming_close else Res.string.upcoming_open))
-        }
-        if (upcomingExpanded) {
-            shock.upcoming.forEach { UpcomingDaySection(it, dates) }
+        shock.upcoming.forEach { day ->
+            val expanded = day.date in expandedUpcoming
+            UpcomingDaySection(day, dates, expanded) { onToggleDay(day.date, expanded) }
         }
     }
 }
@@ -344,14 +352,21 @@ private fun SectionTitle(text: String) {
 }
 
 @Composable
-private fun UpcomingDaySection(day: UpcomingDay, dates: DateTexts) {
+private fun UpcomingDaySection(day: UpcomingDay, dates: DateTexts, expanded: Boolean, onToggle: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            stringResource(Res.string.day_and_delay, dates.dayAndMonth(day.date).capitalized(), pluralStringResource(Res.plurals.in_days, day.inDays, day.inDays)),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onBackground,
-        )
-        day.anniversaries.forEach { AnniversaryCard(it, dates) }
+        val count = pluralStringResource(Res.plurals.event_count, day.anniversaries.size, day.anniversaries.size)
+        TextButton(onClick = onToggle) {
+            Text(
+                stringResource(
+                    Res.string.day_and_delay,
+                    dates.dayAndMonth(day.date).capitalized(),
+                    "$count · ${stringResource(if (expanded) Res.string.upcoming_close else Res.string.upcoming_open)}",
+                ),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+        }
+        if (expanded) day.anniversaries.forEach { AnniversaryCard(it, dates) }
     }
 }
 
