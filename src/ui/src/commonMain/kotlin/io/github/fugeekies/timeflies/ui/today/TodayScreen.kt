@@ -355,16 +355,28 @@ private fun SectionTitle(text: String) {
 private fun UpcomingDaySection(day: UpcomingDay, dates: DateTexts, expanded: Boolean, onToggle: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val count = pluralStringResource(Res.plurals.event_count, day.anniversaries.size, day.anniversaries.size)
+        val openLabel = stringResource(Res.string.upcoming_open)
+        val closeLabel = stringResource(Res.string.upcoming_close)
         TextButton(onClick = onToggle) {
-            Text(
-                stringResource(
-                    Res.string.day_and_delay,
-                    dates.dayAndMonth(day.date).capitalized(),
-                    "$count · ${stringResource(if (expanded) Res.string.upcoming_close else Res.string.upcoming_open)}",
-                ),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(if (expanded) "▼" else "▶", modifier = Modifier.clearAndSetSemantics {})
+                Text(
+                    stringResource(
+                        Res.string.day_and_delay,
+                        dates.dayAndMonth(day.date).capitalized(),
+                        count,
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.semantics {
+                        onClick {
+                            onToggle()
+                            true
+                        }
+                        contentDescription = if (expanded) closeLabel else openLabel
+                    },
+                )
+            }
         }
         if (expanded) day.anniversaries.forEach { AnniversaryCard(it, dates) }
     }
