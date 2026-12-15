@@ -255,6 +255,7 @@
         <item quantity="other">%1$d événements</item>
     </plurals>
     <string name="about_source">Code source</string>
+    <string name="about_releases">Versions</string>
     <string name="about_report">Signaler une erreur de date</string>
     <string name="about_license">Licence GPL v3</string>
     <string name="about_third_party">Licences des polices et bibliothèques</string>

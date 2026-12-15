@@ -11,6 +11,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Added
 
+- Réglages › À propos : lien vers les releases GitHub et indicateur cliquable quand une version plus récente est connue.
+
 - Aujourd'hui et widget Android : jour sans événement avec une présentation dédiée, sans décaler un événement des jours suivants ; chaque jour suivant devient une ligne pliable avec son nombre d'événements et un simple triangle, pilotée par « Regrouper les événements des jours suivants » dans Réglages › Affichage.
 
 - 52 journées internationales : encarts adaptés aux styles Polaroïd, VHS ou Éphéméride sur Aujourd'hui, dans le widget Android et dans la notification Windows, traduits en cinq langues.

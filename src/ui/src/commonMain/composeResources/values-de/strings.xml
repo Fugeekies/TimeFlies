@@ -185,6 +185,7 @@
         <item quantity="other">%1$d Ereignisse</item>
     </plurals>
     <string name="about_source">Quellcode</string>
+    <string name="about_releases">Versionen</string>
     <string name="about_report">Falsches Datum melden</string>
     <string name="about_license">Lizenz GPL v3</string>
     <string name="about_third_party">Lizenzen der Schriften und Bibliotheken</string>

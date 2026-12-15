@@ -46,6 +46,6 @@ See [the taskbar icon](windows-tray.md).
 
 ## About
 
-The version, the number of events in the base, and the links **Source code**, **Report a wrong date**, **GPL v3 licence** and **Font and library licences**.
+The version, the number of events in the base, and the links **Source code**, **Releases** (on GitHub), **Report a wrong date**, **GPL v3 licence** and **Font and library licences**. When a newer version is known, an indicator opens its release directly.
 
 **Check for new versions at startup**: once a day at most, TimeFlies asks GitHub for the latest published version. Nothing else is sent. Untick the box to stop it.

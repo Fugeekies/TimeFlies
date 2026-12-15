@@ -6,6 +6,7 @@ import io.github.fugeekies.timeflies.domain.port.ReleaseSource
 import io.github.fugeekies.timeflies.domain.port.SettingsRepository
 import io.github.fugeekies.timeflies.domain.rules.Versions
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -33,15 +34,19 @@ class ReleaseUpdates(
         settings.update { it.copy(releaseCheck = it.releaseCheck.copy(lastCheck = today, latest = latest ?: it.releaseCheck.latest)) }
     }
 
-    /** The version to offer on the banner, or null. */
-    fun banner(): Flow<AppRelease?> = settings.settings.map { it.releaseCheck }.map { check ->
+    /** The latest published version when it is newer than the running version, regardless of banner dismissal. */
+    fun available(): Flow<AppRelease?> = settings.settings.map { it.releaseCheck }.map { check ->
         val latest = check.latest
         when {
             currentVersion == null || !check.enabled || latest == null -> null
             !Versions.isNewer(latest.version, currentVersion) -> null
-            latest.version == check.dismissedVersion -> null
             else -> latest
         }
+    }.distinctUntilChanged()
+
+    /** The version to offer on the banner, or null. */
+    fun banner(): Flow<AppRelease?> = available().combine(settings.settings) { latest, current ->
+        latest?.takeUnless { it.version == current.releaseCheck.dismissedVersion }
     }.distinctUntilChanged()
 
     /** "Plus tard": the banner of [version] does not come back; the next version will show one. */

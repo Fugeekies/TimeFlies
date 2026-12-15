@@ -54,6 +54,7 @@ Valeurs par défaut décidées le 13/11/2026.
 * « Inspiré de l'épisode *Bloqués #108 - On est les vieux des jeunes*. »
 * Nombre d'événements de la base (« 412 événements »).
 * Liens : code source (GitHub), signaler une erreur de date (page des issues GitHub), licence GPL v3, licences des polices et bibliothèques.
+* Lien **« Versions »** vers les releases GitHub ; quand une version plus récente est connue, afficher un indicateur cliquable vers sa release, même si le bandeau Aujourd'hui a été écarté.
 * Case « Chercher les nouvelles versions au démarrage » (cochée par défaut), avec « Une fois par jour au plus, TimeFlies demande à GitHub la dernière version publiée. Rien d'autre n'est envoyé. » (décision du 16/11/2026).
 * « Aucune donnée personnelle ne quitte cet appareil. »
 
