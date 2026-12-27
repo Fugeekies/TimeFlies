@@ -62,6 +62,7 @@ import io.github.fugeekies.timeflies.ui.resources.type_olympics_in_france
 import io.github.fugeekies.timeflies.ui.resources.type_phone_launch
 import io.github.fugeekies.timeflies.ui.resources.type_playstation_console
 import io.github.fugeekies.timeflies.ui.resources.type_pop_album_hit
+import io.github.fugeekies.timeflies.ui.resources.type_public_figure_death
 import io.github.fugeekies.timeflies.ui.resources.type_rap_album_hit
 import io.github.fugeekies.timeflies.ui.resources.type_reality_tv
 import io.github.fugeekies.timeflies.ui.resources.type_royal_event
@@ -272,6 +273,7 @@ fun typeLabel(type: EventType): String = stringResource(
         EventType.US_PRESIDENT_ELECTED -> Res.string.type_us_president_elected
         EventType.ACTOR_TURNED_POLITICIAN -> Res.string.type_actor_turned_politician
         EventType.WORLD_EVENT -> Res.string.type_world_event
+        EventType.PUBLIC_FIGURE_DEATH -> Res.string.type_public_figure_death
         EventType.ROYAL_EVENT -> Res.string.type_royal_event
         // Never on an equivalence card; the same words as its kind.
         EventType.PERSONAL -> Res.string.kind_personal

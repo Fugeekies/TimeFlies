@@ -53,6 +53,7 @@ enum class EventType(val id: String, val family: Family) {
     US_PRESIDENT_ELECTED("us-president-elected", Family.HISTORY),
     ACTOR_TURNED_POLITICIAN("actor-turned-politician", Family.HISTORY),
     WORLD_EVENT("world-event", Family.HISTORY),
+    PUBLIC_FIGURE_DEATH("public-figure-death", Family.HISTORY),
     ROYAL_EVENT("royal-event", Family.HISTORY),
 
     // The user's own events (decision of 19/11/2026): never paired, no event of the base has this type.

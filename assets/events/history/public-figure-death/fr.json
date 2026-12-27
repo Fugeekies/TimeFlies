@@ -1,0 +1,92 @@
+[
+  {
+    "id": "history-mort-de-charles-de-gaulle-1970",
+    "date": "1970-11-09",
+    "title": {
+      "fr": "Mort de Charles de Gaulle",
+      "en": "Death of Charles de Gaulle",
+      "de": "Tod von Charles de Gaulle",
+      "it": "Morte di Charles de Gaulle",
+      "es": "Muerte de Charles de Gaulle"
+    },
+    "kind": "history",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Charles_de_Gaulle",
+    "note": "Date de décès selon l'infobox et le texte de l'article. Wikidata Q2042 : même date."
+  },
+  {
+    "id": "history-mort-de-georges-pompidou-1974",
+    "date": "1974-04-02",
+    "title": {
+      "fr": "Mort de Georges Pompidou",
+      "en": "Death of Georges Pompidou",
+      "de": "Tod von Georges Pompidou",
+      "it": "Morte di Georges Pompidou",
+      "es": "Muerte de Georges Pompidou"
+    },
+    "kind": "history",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Georges_Pompidou",
+    "note": "Date de décès selon l'infobox et le texte de l'article. Wikidata Q2185 : même date."
+  },
+  {
+    "id": "history-mort-de-francois-mitterrand-1996",
+    "date": "1996-01-08",
+    "title": {
+      "fr": "Mort de François Mitterrand",
+      "en": "Death of François Mitterrand",
+      "de": "Tod von François Mitterrand",
+      "it": "Morte di François Mitterrand",
+      "es": "Muerte de François Mitterrand"
+    },
+    "kind": "history",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/François_Mitterrand",
+    "note": "Date de décès selon le texte de l'article. Wikidata Q2038 : même date."
+  },
+  {
+    "id": "history-mort-de-jacques-yves-cousteau-1997",
+    "date": "1997-06-25",
+    "title": {
+      "fr": "Mort de Jacques-Yves Cousteau",
+      "en": "Death of Jacques Cousteau",
+      "de": "Tod von Jacques-Yves Cousteau",
+      "it": "Morte di Jacques-Yves Cousteau",
+      "es": "Muerte de Jacques Cousteau"
+    },
+    "kind": "history",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Jacques-Yves_Cousteau",
+    "note": "Date de décès selon l'infobox et le texte de l'article. Wikidata Q83233 : même date."
+  },
+  {
+    "id": "history-mort-de-simone-veil-2017",
+    "date": "2017-06-30",
+    "title": {
+      "fr": "Mort de Simone Veil",
+      "en": "Death of Simone Veil",
+      "de": "Tod von Simone Veil",
+      "it": "Morte di Simone Veil",
+      "es": "Muerte de Simone Veil"
+    },
+    "kind": "history",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Simone_Veil",
+    "note": "Date de décès selon l'infobox et le texte de l'article. Wikidata Q298180 : même date."
+  },
+  {
+    "id": "history-mort-de-jacques-chirac-2019",
+    "date": "2019-09-26",
+    "title": {
+      "fr": "Mort de Jacques Chirac",
+      "en": "Death of Jacques Chirac",
+      "de": "Tod von Jacques Chirac",
+      "it": "Morte di Jacques Chirac",
+      "es": "Muerte de Jacques Chirac"
+    },
+    "kind": "history",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Jacques_Chirac",
+    "note": "Date de décès selon le texte de l'article. Wikidata Q2105 : même date."
+  }
+]

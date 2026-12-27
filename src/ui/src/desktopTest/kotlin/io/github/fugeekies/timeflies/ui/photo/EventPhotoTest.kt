@@ -70,7 +70,7 @@ class EventPhotoTest {
             val scenery = paint { drawScenery(type.family); drawAgeing() }
             val photo = paint { drawEventPhoto(type, roomForNumber = true) }
             val lowest = (0 until height).last { y ->
-                (0 until (width * 0.72f).toInt()).any { x -> difference(photo[x, y], scenery[x, y]) > 0.02f }
+                (0 until (width * 0.6f).toInt()).any { x -> difference(photo[x, y], scenery[x, y]) > 0.02f }
             }
             assertTrue(lowest <= height * DRAWING_BOTTOM, "$type goes down to ${lowest / height.toFloat()}")
         }

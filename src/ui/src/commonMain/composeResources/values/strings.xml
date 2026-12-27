@@ -625,6 +625,7 @@
     <string name="type_us_president_elected">Élection présidentielle américaine</string>
     <string name="type_actor_turned_politician">Acteur devenu politicien</string>
     <string name="type_world_event">Grand événement mondial</string>
+    <string name="type_public_figure_death">Mort d'une personnalité</string>
     <string name="type_royal_event">Événement royal</string>
 
     <!-- Dates -->
