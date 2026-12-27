@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Foreground of the adaptive icon: the winged hourglass (assets/icon/timeflies-icon.svg), scaled to 0.66
-     around the centre so it stays inside the 66 x 66 safe zone. -->
+<!-- Foreground of the adaptive icon: the winged hourglass (assets/icon/timeflies-icon.svg), scaled to 0.57
+     around the centre so that even the wing tips stay inside the safe zone, a circle 66 across. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -9,25 +9,52 @@
     <group
         android:pivotX="54"
         android:pivotY="54"
-        android:scaleX="0.66"
-        android:scaleY="0.66">
+        android:scaleX="0.57"
+        android:scaleY="0.57">
         <path
             android:fillColor="#EEEDFE"
-            android:pathData="M30,50 C14,44 8,32 10,22 C20,31 28,34 37,36 Z M30,61 C15,61 7,53 7,43 C17,50 26,51 35,50 Z" />
+            android:pathData="M46,40C31,38 19,30 12,18C7,18 5,24 6,30C7,37 11,42 16,45C11,45 9,49 11,53C14,58 19,60 24,60C21,62 21,65 24,67C31,71 40,69 46,65Z" />
         <path
-            android:fillColor="#EEEDFE"
-            android:pathData="M78,50 C94,44 100,32 98,22 C88,31 80,34 71,36 Z M78,61 C93,61 101,53 101,43 C91,50 82,51 73,50 Z" />
+            android:fillColor="#C4BFF5"
+            android:pathData="M46,54C36,56 26,52 16,45C11,45 9,49 11,53C14,58 19,60 24,60C32,62 40,61 46,58Z" />
         <path
-            android:fillColor="#E3A83A"
-            android:pathData="M38,17 H70 A3,3 0 0 1 73,20 V23 A3,3 0 0 1 70,26 H38 A3,3 0 0 1 35,23 V20 A3,3 0 0 1 38,17 Z" />
-        <path
-            android:fillColor="#E3A83A"
-            android:pathData="M38,82 H70 A3,3 0 0 1 73,85 V88 A3,3 0 0 1 70,91 H38 A3,3 0 0 1 35,88 V85 A3,3 0 0 1 38,82 Z" />
+            android:fillColor="#A39CE6"
+            android:pathData="M46,62C38,64 31,63 24,60C21,62 21,65 24,67C31,71 40,69 46,65Z" />
+        <group
+            android:pivotX="54"
+            android:scaleX="-1">
+            <path
+                android:fillColor="#EEEDFE"
+                android:pathData="M46,40C31,38 19,30 12,18C7,18 5,24 6,30C7,37 11,42 16,45C11,45 9,49 11,53C14,58 19,60 24,60C21,62 21,65 24,67C31,71 40,69 46,65Z" />
+            <path
+                android:fillColor="#C4BFF5"
+                android:pathData="M46,54C36,56 26,52 16,45C11,45 9,49 11,53C14,58 19,60 24,60C32,62 40,61 46,58Z" />
+            <path
+                android:fillColor="#A39CE6"
+                android:pathData="M46,62C38,64 31,63 24,60C21,62 21,65 24,67C31,71 40,69 46,65Z" />
+        </group>
         <path
             android:fillColor="#FBFAF7"
-            android:pathData="M40,25 H68 C68,42 58,48 58,54 C58,60 68,66 68,83 H40 C40,66 50,60 50,54 C50,48 40,42 40,25 Z" />
+            android:pathData="M38,22H70C70,42 59,47 59,54C59,61 70,66 70,86H38C38,66 49,61 49,54C49,47 38,42 38,22Z" />
+        <path
+            android:fillColor="#D9D6F2"
+            android:pathData="M54,22H70C70,42 59,47 59,54C59,61 70,66 70,86H54Z" />
         <path
             android:fillColor="#E3A83A"
-            android:pathData="M45,32 H63 C61,40 56,44 54,46 C52,44 47,40 45,32 Z M43,81 C44,72 50,68 54,66 C58,68 64,72 65,81 Z" />
+            android:pathData="M44.5,36H63.5C62,43 56,47 54,50C52,47 46,43 44.5,36ZM43,84C43,76 49,71 54,69C59,71 65,76 65,84Z" />
+        <path
+            android:strokeColor="#E3A83A"
+            android:strokeWidth="2.6"
+            android:strokeLineJoin="round"
+            android:pathData="M54,49V72" />
+        <path
+            android:fillColor="#C27F1C"
+            android:pathData="M54,36H63.5C62,43 56,47 54,50ZM54,69C59,71 65,76 65,84H54Z" />
+        <path
+            android:fillColor="#E3A83A"
+            android:pathData="M36.5,14H71.5A4.5,4.5 0 0 1 76,18.5V19.5A4.5,4.5 0 0 1 71.5,24H36.5A4.5,4.5 0 0 1 32,19.5V18.5A4.5,4.5 0 0 1 36.5,14ZM36.5,84H71.5A4.5,4.5 0 0 1 76,88.5V89.5A4.5,4.5 0 0 1 71.5,94H36.5A4.5,4.5 0 0 1 32,89.5V88.5A4.5,4.5 0 0 1 36.5,84Z" />
+        <path
+            android:fillColor="#B87614"
+            android:pathData="M32,19.5H76A4.5,4.5 0 0 1 71.5,24H36.5A4.5,4.5 0 0 1 32,19.5ZM32,89.5H76A4.5,4.5 0 0 1 71.5,94H36.5A4.5,4.5 0 0 1 32,89.5Z" />
     </group>
 </vector>

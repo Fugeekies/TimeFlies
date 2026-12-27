@@ -11,6 +11,15 @@ La **V1** = les jalons de code 1 à 10 et le palier 1 de chaque thème de donné
 
 ## À faire : le code
 
+### Jalon 18 — Nouvelle icône « le relief »
+Le sablier ailé, mieux dessiné (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 6). Indépendant des autres jalons.
+- [x] Dessin maître `assets/icon/timeflies-icon.svg` repris de la maquette, puis PNG et `.ico` régénérés ([`assets/icon/README.md`](../assets/icon/README.md)).
+- [x] Icône adaptative Android : fond en dégradé, premier plan, couche monochrome à plat.
+- [x] Petites tailles (16 à 24 px) : avec les ombres, plus lisibles qu'à plat (27/12/2026).
+- [x] Site : favicons, logo et image d'aperçu.
+- [x] § 6 de `UI_DESIGN_SPEC.md` et `assets/icon/README.md` : la nouvelle version remplace l'ancienne description.
+- [ ] À la main : téléverser la nouvelle image d'aperçu (`site/social-preview.png`) dans les réglages du dépôt GitHub, et voir l'icône sur un téléphone et dans la barre des tâches de Windows.
+
 ### Jalon — Restes des jalons terminés
 Points laissés ouverts par des jalons livrés, regroupés ici pour ne pas garder ces jalons ouverts.
 - [ ] (CI) Rendre le job « Tests et compilation » obligatoire avant fusion dans la règle de protection de `main`.
