@@ -75,7 +75,7 @@ Jetons de la maquette (clair) : fond `#E8DFD2`, cartes `#FBFAF7`, encre `#2B2420
 - Tout est dessiné par l'application (vectoriel) : aucune image, aucun droit, aucun poids ajouté.
 
 #### Règles communes à tous les styles
-- Contraste AA dans les trois, en clair et en sombre (VHS peut ne proposer que le sombre).
+- Contraste AA dans tous, en clair et en sombre (VHS peut ne proposer que le sombre).
 - Les couleurs des familles (§ 3) et la puce « Chiffre rond » (§ 4) gardent leur sens dans tous les styles.
 - Aucune image photographique d'une œuvre réelle (affiche, pochette) : les styles n'utilisent que des formes dessinées et du texte.
 
