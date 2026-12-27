@@ -75,6 +75,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Fixed
 
+- Widget Android : il n'affiche que les anniversaires du jour, sans la liste des jours suivants avec leur nombre d'événements ni la feuille « Dans 3 jours » ; s'il n'y en a aucun aujourd'hui, « Rien aujourd'hui. Profite, tu ne vieillis pas. » (#51).
 - Maman, j'ai raté l'avion ! : correction de la date de sortie en France, passée du 11 au 19 décembre 1990.
 - « Quel âge ? » et Équivalences : un âge ajouté naît le même jour de l'année que toi, l'écart est donc la différence des âges affichés. Né en février 1995 (31 ans), un âge « 32 » affichait « Moins d'un an d'écart » au lieu de « 1 an d'écart ».
 - Premier lancement : quand l'écran revenait dans la même session (« Revoir le premier lancement » du panneau de débogage), « C'est parti » et « Plus tard » restaient désactivés.

@@ -9,7 +9,7 @@ Widget de l'écran d'accueil qui affiche le **coup de vieux du jour**, le même 
 
 #### Contenu
 * Même événement que la feuille d'Aujourd'hui (même calcul `Anniversaries`) : nombre d'années en grand (`primary`), titre, année et nature, « Tu avais N ans ».
-* Aucun anniversaire aujourd'hui : le premier des 7 prochains jours, précédé de « Dans 3 jours ».
+* **Seulement les anniversaires du jour** (décision du 27/12/2026, issue #51) : jamais ceux des jours suivants, que « Regrouper les événements des jours suivants » soit activé ou non. Aucun anniversaire aujourd'hui : « Rien aujourd'hui. Profite, tu ne vieillis pas. »
 * Premier lancement pas encore fait : « Ouvre TimeFlies pour commencer. »
 * Sans mois et année de naissance (premier lancement passé) : l'anniversaire s'affiche sans « Tu avais N ans ».
 * Le widget suit le style d'affichage de l'application : âge écrit à la main sur un petit Polaroïd, en Bungee magenta sur l'étiquette du VHS (jalon 14), ou en Big Shoulders Display rouge sur une petite page blanche, sombre dans le thème sombre, en Éphéméride (jalon 15). Les maquettes ci-dessous sont dessinées en Éphéméride.
@@ -19,7 +19,7 @@ Widget de l'écran d'accueil qui affiche le **coup de vieux du jour**, le même 
 |---|---|
 | **2 × 2** (petit) | nombre d'années + titre (2 lignes au plus, coupé par « … ») |
 | **4 × 2** (par défaut) | eyebrow de la date, nombre d'années, titre, nature · année, « Tu avais N ans » |
-| **4 × 3 et plus** | idem, plus les deux anniversaires suivants du jour ou des prochains jours en lignes compactes |
+| **4 × 3 et plus** | idem, plus les deux anniversaires suivants du jour en lignes compactes |
 
 * Le widget se redimensionne librement ; la mise en page la plus riche qui tient est choisie (`SizeMode.Responsive`).
 * Couleurs du thème de l'application, clair ou sombre selon le système. Sur Android 12 et plus, coins arrondis du système.
@@ -35,9 +35,9 @@ Widget de l'écran d'accueil qui affiche le **coup de vieux du jour**, le même 
 
 #### Choix d'implémentation (jalon 11, 16/11/2026)
 * Un widget ne peut pas employer les polices de l'application dans ses textes : le nombre d'années est dessiné en image avec Caveat (le même fichier de police), en 30 sp. Les autres textes sont dans la police du système.
-* Eyebrow : la date du jour en capitales (« LUNDI 2 NOVEMBRE ») ou « DANS 3 JOURS » quand l'anniversaire affiché est à venir.
-* Lignes compactes en 4 × 3 : « 20 ans · Matrix », précédées de « dans 2 jours · » pour un autre jour que celui de la feuille.
-* Rien dans les 7 prochains jours : la phrase d'Aujourd'hui, « Rien aujourd'hui. Profite, tu ne vieillis pas. »
+* Eyebrow : la date du jour en capitales (« LUNDI 2 NOVEMBRE »).
+* Lignes compactes en 4 × 3 : « 20 ans · Matrix », les anniversaires du jour qui suivent la feuille affichée.
+* Rien aujourd'hui : la phrase d'Aujourd'hui, « Rien aujourd'hui. Profite, tu ne vieillis pas. »
 * Ordre du bouton « suivant » : le coup de vieux principal, puis les autres anniversaires du même jour (règle `WidgetSheets` de `domain`).
 
 ### Wireframe ASCII

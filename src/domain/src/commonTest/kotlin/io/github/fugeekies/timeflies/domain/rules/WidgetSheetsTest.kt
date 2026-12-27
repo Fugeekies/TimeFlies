@@ -25,10 +25,11 @@ class WidgetSheetsTest {
     }
 
     @Test
-    fun takesTheUpcomingDayWhenNothingIsToday() {
+    fun isEmptyWhenNothingIsToday() {
         val shock = shock(testEvent("a", "2001-11-05"), testEvent("b", "2003-11-05"), testEvent("later", "2002-11-07"))
         assertEquals(3, shock.mainInDays)
-        assertEquals(listOf("a", "b"), ids(WidgetSheets.of(shock)))
+        assertTrue(WidgetSheets.of(shock).isEmpty(), "only today's anniversaries, never those of the next days")
+        assertTrue(WidgetSheets.following(shock, 0).isEmpty())
     }
 
     @Test
@@ -45,8 +46,8 @@ class WidgetSheetsTest {
             testEvent("soon", "2001-11-04"),
             testEvent("later", "2002-11-06"),
         )
-        assertEquals(listOf("other", "soon"), ids(WidgetSheets.following(shock, 0)))
-        assertEquals(listOf("soon", "later"), ids(WidgetSheets.following(shock, 1)), "after the last of the day, the next days")
+        assertEquals(listOf("other"), ids(WidgetSheets.following(shock, 0)), "the others of the day, not the next days")
+        assertTrue(WidgetSheets.following(shock, 1).isEmpty(), "nothing after the last of the day")
     }
 
     @Test
