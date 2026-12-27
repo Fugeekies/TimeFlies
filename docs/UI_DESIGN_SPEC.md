@@ -156,6 +156,30 @@ Les polices sont **embarquées** dans l'application (ressources Compose, licence
   | `assets/icon/timeflies-512.png` | README, documentation, site |
   | `src/androidApp/src/main/res/` | Icône adaptative Android : fond de couleur, premier plan à l'échelle 0,66 dans la zone sûre, couche monochrome où le verre n'est qu'un contour |
 
+#### Nouvelle version : « le relief » (décision du 27/12/2026, jalon 18, pas encore appliquée)
+
+<img src="maquettes/icone/LogoRelief.svg" alt="Nouvelle icône TimeFlies : le sablier ailé, avec des ailes à plumes arrondies et des ombres" width="128">
+
+Le sablier ailé est gardé, avec ses couleurs, mais redessiné. Maquette : [`maquettes/icone/LogoRelief.svg`](maquettes/icone/LogoRelief.svg) (dessin) et [`LogoRelief.png`](maquettes/icone/LogoRelief.png) (de 16 à 248 px, et ronde comme sur Android).
+
+- **Indépendant des styles d'affichage** : ni Polaroïd, ni album, ni cassette, ni feuille de calendrier dans l'icône.
+- **Dessin** : ailes à plumes arrondies qui touchent le sablier, filet de sable qui coule, montures plus épaisses. Le dessin remplit mieux le cadre (échelle 0,88 au lieu de 0,82).
+- **Relief en aplats**, la lumière venant de la gauche :
+
+| Partie | Clair | Ombre |
+|---|---|---|
+| Fond (dégradé, de haut en bas) | `#5A4FC0` | `#2C2570` |
+| Ailes (trois tons) | `#EEEDFE`, `#C4BFF5` | `#A39CE6` |
+| Verre | `#FBFAF7` | `#D9D6F2` |
+| Sable | `#E3A83A` | `#C27F1C` |
+| Montures | `#E3A83A` | `#B87614` |
+
+- **Android** : le fond devient un dégradé (un `drawable`, et non plus une couleur) ; le premier plan reste dans la zone sûre. La **couche monochrome** est une version à plat, sans ombre ni dégradé, car le système n'y prend qu'une couleur.
+- **À valider au codage** : en 16, 20 et 24 px, garder les ombres ou passer à une version à plat, à juger sur la vraie barre des tâches.
+- Le tableau des fichiers ci-dessus reste valable. S'y ajoutent les copies du site : `site/favicon.svg`, `site/favicon.ico`, `site/assets/logo.png` et `site/social-preview.png`.
+
+#### Modifier l'icône
+
 - Pour modifier l'icône : changer le SVG maître, reporter les tracés dans les deux vecteurs Android, puis régénérer les PNG et le `.ico` (rendu du SVG en 512 px, puis réduction ; méthode dans `assets/icon/README.md`).
 
 ---
