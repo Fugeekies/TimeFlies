@@ -4,8 +4,8 @@
 
 The opening screen: **today's reminder that time flies**.
 
-Throughout the year, a well-known international day may be shown alongside the day's anniversaries. Its appearance follows the selected style: handwritten Polaroid paper, a VHS label or an Ephemeris page. The adapted label also appears in the Android widget and Windows notification.
-When no event is scheduled today, Today shows a dedicated presentation instead of showing an upcoming event as today's main card. In Settings › Display, **Wrap upcoming events** can keep each later date folded at first, with its event count; you can open or fold each day at any time. Its appearance follows the selected style: handwritten Polaroid paper, a VHS label or an Ephemeris page. The adapted label also appears in the Android widget and Windows notification.
+Throughout the year, a well-known international day may be shown alongside the day's anniversaries. Its appearance follows the selected style: handwritten Polaroid paper, a VHS label, a Tear-off calendar page or a slip of paper stuck in the Album. The adapted label also appears in the Android widget and Windows notification.
+When no event is scheduled today, Today shows a dedicated presentation instead of showing an upcoming event as today's main card. In Settings › Display, **Wrap upcoming events** can keep each later date folded at first, with its event count; you can open or fold each day at any time. Its appearance follows the selected style: handwritten Polaroid paper, a VHS label, a Tear-off calendar page or a slip of paper stuck in the Album. The adapted label also appears in the Android widget and Windows notification.
 
 ## Today's sheet
 
@@ -14,7 +14,7 @@ At the top, the most striking anniversary of the day: the number of years in lar
 - **Round numbers** come first (10, 15, 20, 25 years…) and carry the **Round number** chip.
 - For an event before your birth, your age is negative: "You were −3."
 - **No anniversary today**: the sheet shows the first one of the next 7 days ("In 3 days") with "turns 25".
-- The sheet takes the shape of the style chosen in [Settings › Display](settings.md#display): a **Polaroid** photo, a **VHS** tape or a **Tear-off calendar** page. The first time you open it each day, a short animation brings it in (the photo develops, the tape counter runs or yesterday's page is torn off), unless your device asks for fewer animations.
+- The sheet takes the shape of the style chosen in [Settings › Display](settings.md#display): a **Polaroid** photo, a **VHS** tape, a **Tear-off calendar** page or an **Album** page. The first time you open it each day, a short animation brings it in (the photo develops, the tape counter runs, yesterday's page is torn off or the photo slides into its corners), unless your device asks for fewer animations.
 
 ## Below
 

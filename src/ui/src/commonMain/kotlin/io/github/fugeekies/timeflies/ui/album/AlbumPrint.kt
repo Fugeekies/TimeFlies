@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.fugeekies.timeflies.domain.model.EventType
+import io.github.fugeekies.timeflies.ui.photo.EventPhoto
 import io.github.fugeekies.timeflies.ui.theme.AlbumPaper
 import io.github.fugeekies.timeflies.ui.theme.PhotoPaper
 import kotlin.math.roundToInt
@@ -55,7 +56,7 @@ internal fun AlbumPrint(type: EventType?, tilt: Float, modifier: Modifier = Modi
                 },
             ) {
                 Box(Modifier.fillMaxSize().padding(TOOTH).shadow(5.dp, RectangleShape))
-                Box(Modifier.fillMaxSize().deckledEdge().padding(border)) { AlbumPhoto(type, Modifier.fillMaxSize()) }
+                Box(Modifier.fillMaxSize().deckledEdge().padding(border)) { EventPhoto(type, Modifier.fillMaxSize()) }
             }
         }
         Canvas(Modifier.fillMaxSize()) {

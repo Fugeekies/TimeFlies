@@ -70,6 +70,7 @@ fun main(args: Array<String>) {
     }
     session(output, phone, DisplayStyle.VHS) { capture("today-vhs.png") }
     session(output, phone, DisplayStyle.EPHEMERIS) { capture("today-ephemeris.png") }
+    session(output, phone, DisplayStyle.ALBUM) { capture("today-album.png") }
     session(output, window, DisplayStyle.POLAROID) { capture("windows.png") }
 }
 

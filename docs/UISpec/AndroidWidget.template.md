@@ -12,7 +12,7 @@ Widget de l'écran d'accueil qui affiche le **coup de vieux du jour**, le même 
 * **Seulement les anniversaires du jour** (décision du 27/12/2026, issue #51) : jamais ceux des jours suivants, que « Regrouper les événements des jours suivants » soit activé ou non. Aucun anniversaire aujourd'hui : « Rien aujourd'hui. Profite, tu ne vieillis pas. »
 * Premier lancement pas encore fait : « Ouvre TimeFlies pour commencer. »
 * Sans mois et année de naissance (premier lancement passé) : l'anniversaire s'affiche sans « Tu avais N ans ».
-* Le widget suit le style d'affichage de l'application : âge écrit à la main sur un petit Polaroïd, en Bungee magenta sur l'étiquette du VHS (jalon 14), ou en Big Shoulders Display rouge sur une petite page blanche, sombre dans le thème sombre, en Éphéméride (jalon 15). Les maquettes ci-dessous sont dessinées en Éphéméride.
+* Le widget suit le style d'affichage de l'application : âge écrit à la main sur un petit Polaroïd, en Bungee magenta sur l'étiquette du VHS (jalon 14), ou en Big Shoulders Display rouge sur une petite page blanche, sombre dans le thème sombre, en Éphéméride (jalon 15), ou au crayon rouge sur un petit tirage dentelé tenu par ses coins, sur une page noire ou vert sauge, en Album (jalon 20). Les maquettes ci-dessous sont dessinées en Éphéméride.
 
 #### Tailles (décision du 13/11/2026)
 | Taille | Contenu |

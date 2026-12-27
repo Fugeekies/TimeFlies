@@ -33,4 +33,4 @@ Clic destro sulla sua icona nella barra delle applicazioni › **Esci**. Chiuder
 Il programma di installazione non è firmato da un editore riconosciuto. Fai clic su **Ulteriori informazioni**, poi su **Esegui comunque**.
 
 **Come ottengo il tema scuro?**
-Polaroid e Calendario a strappo seguono il tema del dispositivo; il VHS è sempre scuro. Lo stile si sceglie in [Impostazioni › Visualizzazione](settings.md#visualizzazione).
+Polaroid, Calendario a strappo e Album seguono il tema del dispositivo; il VHS è sempre scuro. Lo stile si sceglie in [Impostazioni › Visualizzazione](settings.md#visualizzazione).

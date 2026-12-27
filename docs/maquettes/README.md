@@ -31,7 +31,7 @@ Les écrans ci-dessous sont dessinés en Éphéméride. Leur **mise en page** va
 
 ### Album (décision du 27/12/2026, jalon 20)
 
-Nouveau style, à coder après le beau tirage du Polaroïd. Journée du samedi 5 décembre 2026, avec de vrais événements de la base.
+Style codé au jalon 20. Journée du samedi 5 décembre 2026, avec de vrais événements de la base.
 
 | Aujourd'hui | Quel âge ? | Équivalences | Aujourd'hui, thème clair |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Nouveau style, à coder après le beau tirage du Polaroïd. Journée du samedi 5
 |---|---|---|---|---|
 | ![Premier lancement](android/Onboarding.png) | ![Équivalences](android/Equivalences.png) | ![Mon équivalent](android/MyEquivalent.png) | ![Réglages](android/Settings.png) | ![Widget](android/Widget.png) |
 
-La maquette Réglages montre le choix des trois styles : depuis le jalon 14, il propose le Polaroïd et le VHS, et l'Éphéméride depuis le jalon 15 (voir [`Settings.template.md`](../UISpec/Settings.template.md)).
+La maquette Réglages montre le choix des trois styles : depuis le jalon 14, il propose le Polaroïd et le VHS, l'Éphéméride depuis le jalon 15 et l'Album depuis le jalon 20 (voir [`Settings.template.md`](../UISpec/Settings.template.md)).
 
 ## Windows (mise en page, dessinée en Éphéméride)
 

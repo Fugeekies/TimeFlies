@@ -40,7 +40,7 @@ Règles du style VHS dans toute l'application :
 - Cartes des listes : fond `#1B1824`, bordure fine `#2E2940`, coins de 10 dp, sans ombre.
 - Les ornements (« ● REC », « ▶ PLAY », chevrons) ne sont pas lus par TalkBack et le Narrateur.
 
-#### Album (jalon 20, décision du 27/12/2026, pas encore codé)
+#### Album (jalon 20, décision du 27/12/2026)
 Une page d'album de famille : de vieux tirages collés sur du papier épais et annotés au crayon. Maquettes : [`TodayAlbum.png`](maquettes/android/TodayAlbum.png), [`TodayAlbumLight.png`](maquettes/android/TodayAlbumLight.png), [`EventAgesAlbum.png`](maquettes/android/EventAgesAlbum.png) et [`EquivalencesAlbum.png`](maquettes/android/EquivalencesAlbum.png).
 
 - **Un style à part**, qui ne remplace pas le Polaroïd (toujours par défaut).
@@ -51,12 +51,10 @@ Une page d'album de famille : de vieux tirages collés sur du papier épais et a
 - **La feuille du jour** : le nombre d'années en très grand au-dessus de la photo, avec une flèche au crayon vers elle.
 - **Exception à la mise en page commune** (décision du 27/12/2026) : le nombre d'années est hors de la photo, et « Aussi aujourd'hui » est en **deux colonnes**.
 - La flèche et les coins photo sont des ornements, non lus par TalkBack et le Narrateur.
-
-**À valider avant de coder** :
-1. Aux grandes tailles de police : proposition, repasser « Aussi aujourd'hui » et Équivalences sur une colonne.
-2. Équivalences avec deux ou trois âges ajoutés : la maquette n'en montre qu'un.
-3. L'animation d'ouverture. Aucune n'est dessinée.
-4. Réglages, premier lancement, widget, fenêtre et notification Windows, encart des journées internationales, bouton « i » des sources : pas de maquette.
+- **Sans maquette** (décision du 27/12/2026 : étendre le même style, jugé sur captures) : les jours suivants sont aussi en deux colonnes ; la journée internationale est un papier blanc collé, écrit au crayon foncé ; les panneaux de Réglages sont des cartes `surface` à bordure fine, sous des étiquettes rouges ; le premier lancement a la même page et les mêmes étiquettes. Une personne sans équivalent garde quatre coins vides et « — ».
+- **Grandes tailles de police** (décision du 27/12/2026) : à partir de 130 %, une seule colonne, la photo à gauche et le texte à droite, sur Aujourd'hui comme dans Équivalences.
+- **Équivalences avec 2 ou 3 âges ajoutés** (décision du 27/12/2026) : 3 ou 4 petites photos sur une seule ligne.
+- **Animation** (décision du 27/12/2026) : voir « Animation ».
 
 #### Polaroïd (V1, maquette validée le 13/11/2026)
 La feuille du jour devient un **Polaroïd** : cadre blanc cassé (`#FBFAF7`, comme sur la maquette) avec bande épaisse en bas, où le titre et la légende (« sorti le 2 novembre 2011, tu avais 20 ans ») sont écrits à la main ; à la place de la photo, un aplat de la couleur de la famille de l'événement, légèrement passé, qui porte le nombre d'années en grand et en blanc. La photo est inclinée, un ruban adhésif la tient en haut. Ambiance claire et chaude.
@@ -164,7 +162,7 @@ Contrastes vérifiés par `ContrastTest`. Sur le widget, le nombre est dessiné 
 
 #### Album (jalon 20, clair et sombre selon le système)
 
-Couleurs des maquettes du 27/12/2026, à vérifier par `ContrastTest` au codage.
+Couleurs des maquettes du 27/12/2026, vérifiées par `ContrastTest` au centre et au bord de la page (4,5:1).
 
 | Jeton | Clair | Sombre | Usage |
 |---|---|---|---|
@@ -175,7 +173,8 @@ Couleurs des maquettes du 27/12/2026, à vérifier par `ContrastTest` au codage.
 | `primary` | `#8A2C12` crayon rouge | `#FFD66B` crayon jaune | nombres d'années, flèches, onglet actif |
 | `secondaryContainer` | `#D3D9C1` | `#443623` | onglet actif |
 | `outline` | `#A9B094` | `#40372F` | séparateurs |
-| silhouettes : toi, puis le premier âge ajouté | `#8E3A10`, `#0B5A59` | `#F59A68`, `#5FCFCC` | « Quel âge ? », Équivalences ; les deux dernières couleurs restent à choisir |
+| silhouettes des personnes (toi, puis les 3 âges ajoutés) | `#8E3A10` rouille, `#0B5A59` canard, `#6A3A8C` prune, `#45560F` olive | `#F59A68`, `#5FCFCC`, `#CDB0FA`, `#B9D66E` | « Quel âge ? », Équivalences |
+| bordure du champ de recherche | `#7A8168` | `#8A7C6E` | « Quel âge ? » |
 | étiquettes | `#C7362B` → `#A9241B`, texte blanc | idem | titres de section, « Chiffre rond » |
 | coins photo | `#2B2E22` | `#0F0C0A` | ornement |
 | bord du tirage | `#FBFAF7` | idem | ornement |
@@ -270,6 +269,7 @@ Une seule animation marquante, à l'ouverture de l'écran Aujourd'hui, une fois 
 * **Polaroïd (V1)** : la photo du jour **se développe** en 1,6 s : l'aplat de couleur apparaît peu à peu sur le blanc, puis l'écriture (décision du 15/11/2026, codée au jalon 9, à juger à l'écran). Une fois par jour et par lancement de l'application.
 * **VHS (jalon 14)** : le compteur de bande défile de `00:00:00` jusqu'au nombre d'années en 1,6 s, aux mêmes conditions que la photo du Polaroïd.
 * **Éphéméride (jalon 15)** : la feuille de la veille (avec sa date) s'arrache vers le haut depuis la ligne de perforation, en tournant un peu et en s'effaçant, et laisse apparaître celle du jour : 0,3 s d'attente puis 1,3 s, aux mêmes conditions que la photo du Polaroïd.
+* **Album (jalon 20, décision du 27/12/2026)** : la photo du jour **glisse** depuis la droite et se cale dans ses coins, déjà collés sur la page : 0,3 s d'attente puis 1,1 s, aux mêmes conditions que la photo du Polaroïd.
 
 Le reste se limite aux transitions standard de Material 3.
 

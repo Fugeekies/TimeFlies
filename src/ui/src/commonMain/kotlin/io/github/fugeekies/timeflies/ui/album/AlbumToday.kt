@@ -206,7 +206,7 @@ internal fun AlbumAnniversary(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Column(Modifier.widthIn(min = 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     PencilNumber(anniversary.years.toString(), TextStyle(fontSize = 42.sp), line = 0.75f)
-                    PencilNumber(pluralStringResource(Res.plurals.years_unit, anniversary.years), TextStyle(fontSize = 20.sp), line = 0.6f)
+                    PencilNumber(pluralStringResource(Res.plurals.years_unit, anniversary.years), TextStyle(fontSize = 20.sp), Modifier.offset(y = (-9).dp), line = 0.6f)
                 }
                 Column(Modifier.weight(1f)) { AnniversaryTexts(anniversary, detail, userAge) }
             }

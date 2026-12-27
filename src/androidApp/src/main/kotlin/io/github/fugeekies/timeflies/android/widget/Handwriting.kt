@@ -4,6 +4,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
 import android.graphics.Typeface
 import android.util.TypedValue
 import androidx.compose.ui.graphics.Color
@@ -12,11 +14,12 @@ import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.ui.readResourceFile
 import java.io.File
 import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 /**
  * The number of years on the widget's sheet. A widget cannot use the app's fonts in its texts, so the number is
  * drawn into an image with the font of the chosen style, from the same font file as the app: Caveat written by hand
- * on the Polaroïd, Bungee on the VHS label, Big Shoulders Display on the Éphéméride page.
+ * on the Polaroïd and the Album, Bungee on the VHS label, Big Shoulders Display on the Éphéméride page.
  */
 internal object Handwriting {
     /** Loaded fonts, by resource file name. */
@@ -26,7 +29,7 @@ internal object Handwriting {
     suspend fun bitmap(context: Context, text: String, sizeSp: Float, color: Color, style: DisplayStyle = DisplayStyle.POLAROID): Bitmap {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             typeface = when (style) {
-                DisplayStyle.POLAROID -> font(context, "caveat.ttf", Typeface.BOLD)
+                DisplayStyle.POLAROID, DisplayStyle.ALBUM -> font(context, "caveat.ttf", Typeface.BOLD)
                 DisplayStyle.VHS -> font(context, "bungee.ttf", Typeface.NORMAL)
                 DisplayStyle.EPHEMERIS -> font(context, "big_shoulders_display.ttf", Typeface.NORMAL, variation = "'wght' 900")
             }
@@ -38,6 +41,44 @@ internal object Handwriting {
         val height = ceil(metrics.descent - metrics.ascent).toInt().coerceAtLeast(1)
         return Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also {
             Canvas(it).drawText(text, 0f, -metrics.ascent, paint)
+        }
+    }
+
+    /**
+     * [number] in pencil on the back of a little print of the Album: white paper with a deckled edge in [paper], held by
+     * four photo corners in [corner] (docs/UISpec/AndroidWidget.template.md).
+     */
+    fun onAlbumPrint(context: Context, number: Bitmap, paper: Color, corner: Color): Bitmap {
+        val dp = context.resources.displayMetrics.density
+        val out = 2 * dp
+        val tooth = 2 * dp
+        val side = 11 * dp
+        val width = number.width + 2 * (out + 9 * dp)
+        val height = number.height + 2 * (out + 3 * dp)
+        return Bitmap.createBitmap(ceil(width).toInt(), ceil(height).toInt(), Bitmap.Config.ARGB_8888).also { bitmap ->
+            val canvas = Canvas(bitmap)
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = paper.toArgb() }
+            val sheet = RectF(out + tooth, out + tooth, width - out - tooth, height - out - tooth)
+            canvas.drawRect(sheet, paint)
+            val columns = (sheet.width() / (tooth * 7 / 3)).roundToInt()
+            for (i in 0..columns) {
+                val x = sheet.left + sheet.width() * i / columns
+                canvas.drawCircle(x, sheet.top, tooth, paint)
+                canvas.drawCircle(x, sheet.bottom, tooth, paint)
+            }
+            val rows = (sheet.height() / (tooth * 7 / 3)).roundToInt()
+            for (i in 0..rows) {
+                val y = sheet.top + sheet.height() * i / rows
+                canvas.drawCircle(sheet.left, y, tooth, paint)
+                canvas.drawCircle(sheet.right, y, tooth, paint)
+            }
+            canvas.drawBitmap(number, (width - number.width) / 2, (height - number.height) / 2, null)
+            paint.color = corner.toArgb()
+            for ((x, toRight) in listOf(0f to side, width to -side)) {
+                for ((y, toBottom) in listOf(0f to side, height to -side)) {
+                    canvas.drawPath(Path().apply { moveTo(x, y); lineTo(x + toRight, y); lineTo(x, y + toBottom); close() }, paint)
+                }
+            }
         }
     }
 

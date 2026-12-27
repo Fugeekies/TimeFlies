@@ -33,4 +33,4 @@ Right click on its icon in the taskbar › **Quit**. Closing the window only hid
 The installer is not signed by a known publisher. Click **More info**, then **Run anyway**.
 
 **How do I get the dark theme?**
-Polaroid and Tear-off calendar follow your device's theme; VHS is always dark. The style is chosen in [Settings › Display](settings.md#display).
+Polaroid, Tear-off calendar and Album follow your device's theme; VHS is always dark. The style is chosen in [Settings › Display](settings.md#display).

@@ -35,7 +35,8 @@ Le principe de l'épisode : pour une autre personne de l'âge choisi, quels év�
 #### En style Album (décision du 27/12/2026, jalon 20)
 * Maquette : [`EquivalencesAlbum.png`](../maquettes/android/EquivalencesAlbum.png), avec un seul âge ajouté.
 * Le nom du type est une étiquette rouge ; en dessous, **un tirage par personne**, puis son âge au crayon, le titre et la date. Deux flèches au crayon relient les colonnes.
-* **À valider** : la mise en page avec deux ou trois âges ajoutés.
+* Avec deux ou trois âges ajoutés, tout tient **sur une seule ligne** : 3 ou 4 petites photos côte à côte, titre plus petit et date courte, sans les flèches (décision du 27/12/2026). Une personne sans équivalent garde quatre coins vides et « — ».
+* À partir de 130 % de taille de police, une personne par ligne, la photo à gauche du texte.
 
 #### Liste des cartes
 * **Sans âge ajouté** : à la place de la liste, « Ajoute un âge avec « + » pour voir tes équivalences. »
@@ -54,7 +55,7 @@ Le principe de l'épisode : pour une autre personne de l'âge choisi, quels év�
 * Maquette : [`EquivalencesPolaroidTirage.png`](../maquettes/android/EquivalencesPolaroidTirage.png), avec un seul âge ajouté.
 * Plus de carte : sous le nom du type, écrit à la main, **un Polaroïd par personne**, légèrement incliné. L'âge est écrit en blanc sur la photo ; sous la photo, le pictogramme de couleur, le titre et la date. Une pastille ⇄ relie les deux tirages.
 * Bandeau plus compact : les âges et un bouton rond « + » sur une ligne, l'écart et « Thèmes : 6 sur 6 » sur la suivante. Le bouton « + » se lit « Ajouter un âge ».
-* **À valider** : la mise en page avec deux ou trois âges ajoutés, et la place des avertissements du bandeau (« Âges temporaires », « Revenir à mes réglages »).
+* Avec deux ou trois âges ajoutés, voir plus haut. Les avertissements du bandeau (« Âges temporaires », « Revenir à mes réglages ») restent sous les âges, comme dans les autres styles (décision du 27/12/2026).
 
 ### Wireframe ASCII (téléphone, trois âges ajoutés)
 ```text

@@ -83,12 +83,12 @@ Consoles, jeux phénomènes, téléphones, réseaux sociaux, formats de musique.
 
 ### Jalon 20 — Style Album
 Quatrième style d'affichage (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 1, « Album »). À mener après le jalon 19 (Polaroïd : le beau tirage), dont il reprend les décors de photo.
-- [ ] Trancher les quatre points « À valider » de la spec, et dessiner les écrans sans maquette.
-- [ ] `domain` et `data` : style `ALBUM`, gardé dans `settings.json`.
-- [ ] Jetons clair et sombre, tirage dentelé, coins photo, étiquettes en relief ; `ContrastTest`.
-- [ ] Aujourd'hui, « Quel âge ? », Équivalences, Réglages (quatrième aperçu) et premier lancement.
-- [ ] Widget Android et fenêtre Windows.
-- [ ] Textes et guide d'utilisation dans les cinq langues, capture du site.
+- [x] Trancher les quatre points « À valider » de la spec (décisions du 27/12/2026) ; écrans sans maquette codés directement, à juger sur captures.
+- [x] `domain` et `data` : style `ALBUM`, gardé dans `settings.json`.
+- [x] Jetons clair et sombre, tirage dentelé, coins photo, étiquettes en relief ; `ContrastTest`.
+- [x] Aujourd'hui, « Quel âge ? », Équivalences, Réglages (quatrième aperçu) et premier lancement.
+- [x] Widget Android et fenêtre Windows.
+- [x] Textes et guide d'utilisation dans les cinq langues, capture du site.
 
 ### Jalon — Traductions et régions
 - [x] Interface en anglais, en plus du français de référence : fait au jalon 17, avec l'allemand, l'italien et l'espagnol.
