@@ -38,6 +38,17 @@ Le test `RealEventFilesTest` lit les vrais fichiers de `assets/events/` (chemins
 
 Au lancement de la version PC, Skiko (le moteur de rendu de Compose) peut afficher « Failed to choose DirectX12 adapter » puis « Fallback to next API » : il bascule simplement vers un autre moteur graphique, sans conséquence.
 
+## Hooks Git
+
+`.githooks/` contient deux hooks copiés depuis [CI-Tools](https://github.com/Fugeekies/CI-Tools#hooks), à modifier là-bas. `pre-commit` arrête un commit qui contient un secret, un conflit de fusion oublié ou un fichier de plus de 5 Mo. `commit-msg` vérifie que le message suit [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/), par exemple `fix: corrige la date`. La CI applique la même norme au titre des PR.
+
+À activer sur chaque PC :
+
+1. Une fois par PC : `winget install -e --id Gitleaks.Gitleaks`
+2. Après chaque clone, à la racine du dépôt : `git config core.hooksPath .githooks`
+
+En cas de fausse alerte : `git commit --no-verify`.
+
 ## Déboguer
 
 ### 1. La boucle rapide : la version PC

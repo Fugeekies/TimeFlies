@@ -51,6 +51,7 @@ La branche [`code-graph`](https://github.com/Fugeekies/TimeFlies/tree/code-graph
 ## Règles Git & PR
 
 - **Jamais de commit direct sur `main`** : branche dédiée (`feature/…`, `fix/…`), puis PR.
+- **Commits et titres de PR selon [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/)** : type en anglais, description en français (`fix: corrige la date`). Hooks à activer après chaque clone : `git config core.hooksPath .githooks` (`docs/DEVELOPMENT.md`, « Hooks Git »).
 - **PR créées en brouillon** (`gh pr create --draft`) : la CI ignore les brouillons. Les passer en « Ready for review » (`gh pr ready`) quand elles sont terminées, ce qui lance la CI, et attendre qu'elle soit verte avant d'annoncer la PR prête.
 - Toute PR qui modifie le chargement des données (`data/events`) ou le calcul d'une page committe un rapport de benchmark à jour dans `docs/benchmarks/` (`./gradlew :benchmarks:benchmark`, rapport dans `src/benchmarks/build/reports/benchmarks/`).
 - Toute PR touchant le code, la configuration ou les fonctionnalités met à jour `CHANGELOG.md` sous `## [Unreleased]`, catégories Keep a Changelog : `Added`, `Changed`, `Fixed`, `Performance`, `Security`. Entrées en français, concises.
