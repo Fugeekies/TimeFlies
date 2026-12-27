@@ -442,6 +442,146 @@
         <item quantity="other">%1$d unreadable, skipped.</item>
     </plurals>
     <string-array name="special_days_names">
-        <item>World Braille Day</item><item>International Day of Education</item><item>Holocaust Remembrance</item><item>World Wetlands Day</item><item>International Day of Women and Girls in Science</item><item>World Day of Social Justice</item><item>World Wildlife Day</item><item>International Women's Day</item><item>International Day of Happiness</item><item>World Water Day</item><item>World Tuberculosis Day</item><item>World Autism Awareness Day</item><item>World Health Day</item><item>International Mother Earth Day</item><item>World Book and Copyright Day</item><item>International Jazz Day</item><item>World Press Freedom Day</item><item>International Day of Families</item><item>World Bee Day</item><item>International Day for Biological Diversity</item><item>World No Tobacco Day</item><item>Global Day of Parents</item><item>World Environment Day</item><item>World Oceans Day</item><item>World Blood Donor Day</item><item>World Refugee Day</item><item>International Yoga Day</item><item>International Day against Drug Abuse and Illicit Trafficking</item><item>World Population Day</item><item>Nelson Mandela International Day</item><item>International Day of the World's Indigenous Peoples</item><item>International Youth Day</item><item>World Humanitarian Day</item><item>International Day against Nuclear Tests</item><item>International Literacy Day</item><item>International Day of Democracy</item><item>International Day of Peace</item><item>World Tourism Day</item><item>International Day of Older Persons</item><item>International Day of Non-Violence</item><item>World Teachers' Day</item><item>World Mental Health Day</item><item>International Day of the Girl</item><item>World Food Day</item><item>United Nations Day</item><item>International Day for Tolerance</item><item>World Children's Day</item><item>International Day for the Elimination of Violence against Women</item><item>World AIDS Day</item><item>International Day of Persons with Disabilities</item><item>International Volunteer Day</item><item>Human Rights Day</item>
+        <item>World Braille Day</item>
+        <item>World Logic Day</item>
+        <item>International Day of Education</item>
+        <item>International Day of Clean Energy</item>
+        <item>Holocaust Remembrance</item>
+        <item>European Data Protection Day</item>
+        <item>World Wetlands Day</item>
+        <item>International Day of Human Fraternity</item>
+        <item>International Day of Zero Tolerance for Female Genital Mutilation</item>
+        <item>World Pulses Day</item>
+        <item>International Day of Women and Girls in Science</item>
+        <item>International Day for the Prevention of Violent Extremism</item>
+        <item>World Radio Day</item>
+        <item>Global Tourism Resilience Day</item>
+        <item>World Day of Social Justice</item>
+        <item>International Mother Language Day</item>
+        <item>World Seagrass Day</item>
+        <item>World Wildlife Day</item>
+        <item>World Engineering Day for Sustainable Development</item>
+        <item>International Day for Disarmament and Non-Proliferation Awareness</item>
+        <item>International Women's Day</item>
+        <item>International Day of Women Judges</item>
+        <item>International Day of Mathematics</item>
+        <item>International Day to Combat Islamophobia</item>
+        <item>International Day of Happiness</item>
+        <item>International Day for the Elimination of Racial Discrimination</item>
+        <item>World Water Day</item>
+        <item>World Meteorological Day</item>
+        <item>World Tuberculosis Day</item>
+        <item>International Day of Remembrance of the Victims of Slavery and the Transatlantic Slave Trade</item>
+        <item>International Day of Zero Waste</item>
+        <item>World Autism Awareness Day</item>
+        <item>International Day of Sport for Development and Peace</item>
+        <item>World Health Day</item>
+        <item>International Day of Human Space Flight</item>
+        <item>World Chagas Disease Day</item>
+        <item>World Art Day</item>
+        <item>International Day for Monuments and Sites</item>
+        <item>International Mother Earth Day</item>
+        <item>World Book and Copyright Day</item>
+        <item>International Day of Multilateralism and Diplomacy for Peace</item>
+        <item>World Malaria Day</item>
+        <item>World Intellectual Property Day</item>
+        <item>World Day for Safety and Health at Work</item>
+        <item>International Jazz Day</item>
+        <item>World Tuna Day</item>
+        <item>World Press Freedom Day</item>
+        <item>Europe Day</item>
+        <item>International Day of Argania</item>
+        <item>International Day of Plant Health</item>
+        <item>International Day of Families</item>
+        <item>International Day of Living Together in Peace</item>
+        <item>World Telecommunication and Information Society Day</item>
+        <item>World Bee Day</item>
+        <item>World Day for Cultural Diversity for Dialogue and Development</item>
+        <item>International Day for Biological Diversity</item>
+        <item>International Day of United Nations Peacekeepers</item>
+        <item>International Day of Potato</item>
+        <item>World No Tobacco Day</item>
+        <item>Global Day of Parents</item>
+        <item>World Bicycle Day</item>
+        <item>International Day of Innocent Children Victims of Aggression</item>
+        <item>World Environment Day</item>
+        <item>World Food Safety Day</item>
+        <item>World Oceans Day</item>
+        <item>World Blood Donor Day</item>
+        <item>World Day to Combat Desertification and Drought</item>
+        <item>World Refugee Day</item>
+        <item>International Yoga Day</item>
+        <item>International Widows' Day</item>
+        <item>Day of the Seafarer</item>
+        <item>International Day against Drug Abuse and Illicit Trafficking</item>
+        <item>International Asteroid Day</item>
+        <item>World Population Day</item>
+        <item>Nelson Mandela International Day</item>
+        <item>International Moon Day</item>
+        <item>World Drowning Prevention Day</item>
+        <item>World Hepatitis Day</item>
+        <item>World Day against Trafficking in Persons</item>
+        <item>International Day of the World's Indigenous Peoples</item>
+        <item>International Youth Day</item>
+        <item>World Humanitarian Day</item>
+        <item>International Day of Remembrance and Tribute to the Victims of Terrorism</item>
+        <item>International Day Commemorating the Victims of Acts of Violence Based on Religion or Belief</item>
+        <item>International Day for the Remembrance of the Slave Trade and its Abolition</item>
+        <item>International Day against Nuclear Tests</item>
+        <item>International Day of the Victims of Enforced Disappearances</item>
+        <item>International Day for People of African Descent</item>
+        <item>International Day of Clean Air for Blue Skies</item>
+        <item>International Literacy Day</item>
+        <item>International Day to Protect Education from Attack</item>
+        <item>United Nations Day for South-South Cooperation</item>
+        <item>International Day of Democracy</item>
+        <item>International Day for the Preservation of the Ozone Layer</item>
+        <item>World Patient Safety Day</item>
+        <item>International Equal Pay Day</item>
+        <item>International University Sports Day</item>
+        <item>International Day of Peace</item>
+        <item>International Day of Sign Languages</item>
+        <item>European Day of Languages</item>
+        <item>World Tourism Day</item>
+        <item>International Day for Universal Access to Information</item>
+        <item>International Day of Awareness of Food Loss and Waste</item>
+        <item>International Translation Day</item>
+        <item>International Day of Older Persons</item>
+        <item>International Day of Non-Violence</item>
+        <item>World Teachers' Day</item>
+        <item>World Cotton Day</item>
+        <item>World Post Day</item>
+        <item>World Mental Health Day</item>
+        <item>International Day of the Girl</item>
+        <item>International Day for Disaster Risk Reduction</item>
+        <item>International Day of Rural Women</item>
+        <item>World Food Day</item>
+        <item>International Day for the Eradication of Poverty</item>
+        <item>United Nations Day</item>
+        <item>World Day for Audiovisual Heritage</item>
+        <item>International Day of Care and Support</item>
+        <item>International Day to End Impunity for Crimes against Journalists</item>
+        <item>International Day for Preventing the Exploitation of the Environment in War and Armed Conflict</item>
+        <item>World Science Day for Peace and Development</item>
+        <item>World Diabetes Day</item>
+        <item>International Day for the Prevention of and Fight against All Forms of Transnational Organized Crime</item>
+        <item>International Day for Tolerance</item>
+        <item>European Antibiotic Awareness Day</item>
+        <item>World Toilet Day</item>
+        <item>World Children's Day</item>
+        <item>World Television Day</item>
+        <item>International Day for the Elimination of Violence against Women</item>
+        <item>World Sustainable Transport Day</item>
+        <item>International Day of Solidarity with the Palestinian People</item>
+        <item>World AIDS Day</item>
+        <item>International Day for the Abolition of Slavery</item>
+        <item>International Day of Persons with Disabilities</item>
+        <item>International Volunteer Day</item>
+        <item>International Anti-Corruption Day</item>
+        <item>Human Rights Day</item>
+        <item>International Day of Neutrality</item>
+        <item>International Migrants Day</item>
+        <item>International Human Solidarity Day</item>
+        <item>International Day of Epidemic Preparedness</item>
     </string-array>
 </resources>

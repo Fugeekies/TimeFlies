@@ -26,57 +26,146 @@
     <string name="upcoming_close">Masquer les événements du jour</string>
     <string-array name="special_days_names">
         <item>Journée mondiale du braille</item>
+        <item>Journée mondiale de la logique</item>
         <item>Journée internationale de l'éducation</item>
+        <item>Journée internationale des énergies propres</item>
         <item>Journée internationale dédiée à la mémoire des victimes de l'Holocauste</item>
+        <item>Journée européenne de la protection des données</item>
         <item>Journée mondiale des zones humides</item>
+        <item>Journée internationale de la fraternité humaine</item>
+        <item>Journée internationale de la tolérance zéro à l'égard des mutilations génitales féminines</item>
+        <item>Journée mondiale des légumineuses</item>
         <item>Journée internationale des femmes et des filles de science</item>
+        <item>Journée internationale pour la prévention de l'extrémisme violent</item>
+        <item>Journée mondiale de la radio</item>
+        <item>Journée mondiale de la résilience du tourisme</item>
         <item>Journée mondiale de la justice sociale</item>
+        <item>Journée internationale de la langue maternelle</item>
+        <item>Journée mondiale des herbiers marins</item>
         <item>Journée mondiale de la vie sauvage</item>
+        <item>Journée mondiale de l'ingénierie pour le développement durable</item>
+        <item>Journée internationale de sensibilisation au désarmement et à la non-prolifération</item>
         <item>Journée internationale des femmes</item>
+        <item>Journée internationale des femmes juges</item>
+        <item>Journée internationale des mathématiques</item>
+        <item>Journée internationale de lutte contre l'islamophobie</item>
         <item>Journée internationale du bonheur</item>
+        <item>Journée internationale pour l'élimination de la discrimination raciale</item>
         <item>Journée mondiale de l'eau</item>
+        <item>Journée météorologique mondiale</item>
         <item>Journée mondiale de la tuberculose</item>
+        <item>Journée internationale de commémoration des victimes de l'esclavage et de la traite transatlantique des esclaves</item>
+        <item>Journée internationale du zéro déchet</item>
         <item>Journée mondiale de sensibilisation à l'autisme</item>
+        <item>Journée internationale du sport au service du développement et de la paix</item>
         <item>Journée mondiale de la santé</item>
+        <item>Journée internationale du vol spatial habité</item>
+        <item>Journée mondiale de la maladie de Chagas</item>
+        <item>Journée mondiale de l'art</item>
+        <item>Journée internationale des monuments et des sites</item>
         <item>Journée internationale de la Terre nourricière</item>
         <item>Journée mondiale du livre et du droit d'auteur</item>
+        <item>Journée internationale du multilatéralisme et de la diplomatie au service de la paix</item>
+        <item>Journée mondiale contre le paludisme</item>
+        <item>Journée mondiale de la propriété intellectuelle</item>
+        <item>Journée mondiale pour la sécurité et la santé au travail</item>
         <item>Journée internationale du jazz</item>
+        <item>Journée mondiale du thon</item>
         <item>Journée mondiale de la liberté de la presse</item>
+        <item>Journée de l'Europe</item>
+        <item>Journée internationale de l'arganier</item>
+        <item>Journée internationale de la santé des végétaux</item>
         <item>Journée internationale des familles</item>
+        <item>Journée internationale du vivre-ensemble en paix</item>
+        <item>Journée mondiale de la société de l'information</item>
         <item>Journée mondiale des abeilles</item>
+        <item>Journée mondiale de la diversité culturelle pour le dialogue et le développement</item>
         <item>Journée internationale pour la diversité biologique</item>
+        <item>Journée internationale des Casques bleus des Nations unies</item>
+        <item>Journée internationale de la pomme de terre</item>
         <item>Journée mondiale sans tabac</item>
         <item>Journée mondiale des parents</item>
+        <item>Journée mondiale de la bicyclette</item>
+        <item>Journée internationale des enfants victimes innocentes de l'agression</item>
         <item>Journée mondiale de l'environnement</item>
+        <item>Journée mondiale de la sécurité sanitaire des aliments</item>
         <item>Journée mondiale des océans</item>
         <item>Journée mondiale des donneurs de sang</item>
+        <item>Journée mondiale de lutte contre la désertification et la sécheresse</item>
         <item>Journée mondiale des réfugiés</item>
         <item>Journée internationale du yoga</item>
+        <item>Journée internationale des veuves</item>
+        <item>Journée internationale des gens de mer</item>
         <item>Journée internationale contre le trafic de drogues</item>
+        <item>Journée internationale des astéroïdes</item>
         <item>Journée mondiale de la population</item>
         <item>Journée internationale Nelson Mandela</item>
+        <item>Journée internationale de la Lune</item>
+        <item>Journée mondiale de prévention de la noyade</item>
+        <item>Journée mondiale contre l'hépatite</item>
+        <item>Journée mondiale de la lutte contre la traite d'êtres humains</item>
         <item>Journée internationale des peuples autochtones</item>
         <item>Journée internationale de la jeunesse</item>
         <item>Journée mondiale de l'action humanitaire</item>
+        <item>Journée internationale du souvenir en hommage aux victimes du terrorisme</item>
+        <item>Journée internationale de commémoration des personnes victimes de violence en raison de leur religion ou de leurs convictions</item>
+        <item>Journée internationale du souvenir de la traite négrière et de son abolition</item>
         <item>Journée internationale contre les essais nucléaires</item>
+        <item>Journée internationale des victimes de disparition forcée</item>
+        <item>Journée internationale des personnes d'ascendance africaine</item>
+        <item>Journée internationale de l'air pur pour des ciels bleus</item>
         <item>Journée internationale de l'alphabétisation</item>
+        <item>Journée internationale pour la protection de l'éducation contre les attaques</item>
+        <item>Journée des Nations unies pour la coopération Sud-Sud</item>
         <item>Journée internationale de la démocratie</item>
+        <item>Journée internationale pour la préservation de la couche d'ozone</item>
+        <item>Journée mondiale de la sécurité des patients</item>
+        <item>Journée internationale de l'égalité de rémunération</item>
+        <item>Journée internationale du sport universitaire</item>
         <item>Journée internationale de la paix</item>
+        <item>Journée internationale des langues des signes</item>
+        <item>Journée européenne des langues</item>
         <item>Journée mondiale du tourisme</item>
+        <item>Journée internationale de l'accès universel à l'information</item>
+        <item>Journée internationale de sensibilisation aux pertes et gaspillages de nourriture</item>
+        <item>Journée mondiale de la traduction</item>
         <item>Journée internationale des personnes âgées</item>
         <item>Journée internationale de la non-violence</item>
         <item>Journée mondiale des enseignants</item>
+        <item>Journée mondiale du coton</item>
+        <item>Journée mondiale de la poste</item>
         <item>Journée mondiale de la santé mentale</item>
         <item>Journée internationale des filles</item>
+        <item>Journée internationale pour la réduction des risques de catastrophe</item>
+        <item>Journée internationale de la femme rurale</item>
         <item>Journée mondiale de l'alimentation</item>
+        <item>Journée internationale pour l'élimination de la pauvreté</item>
         <item>Journée des Nations unies</item>
+        <item>Journée mondiale du patrimoine audiovisuel</item>
+        <item>Journée internationale des soins et de l'assistance</item>
+        <item>Journée internationale de la fin de l'impunité pour les crimes commis contre des journalistes</item>
+        <item>Journée internationale pour la prévention de l'exploitation de l'environnement en temps de guerre et de conflit armé</item>
+        <item>Journée mondiale de la science au service de la paix et du développement</item>
+        <item>Journée mondiale du diabète</item>
+        <item>Journée internationale de la lutte contre la criminalité transnationale organisée</item>
         <item>Journée internationale pour la tolérance</item>
+        <item>Journée européenne d'information sur les antibiotiques</item>
+        <item>Journée mondiale des toilettes</item>
         <item>Journée mondiale des enfants</item>
+        <item>Journée mondiale de la télévision</item>
         <item>Journée internationale pour l'élimination de la violence à l’égard des femmes</item>
+        <item>Journée mondiale des transports durables</item>
+        <item>Journée internationale de solidarité avec le peuple palestinien</item>
         <item>Journée mondiale de lutte contre le sida</item>
+        <item>Journée internationale pour l'abolition de l'esclavage</item>
         <item>Journée internationale des personnes handicapées</item>
         <item>Journée internationale des volontaires</item>
+        <item>Journée internationale de lutte contre la corruption</item>
         <item>Journée des droits de l'homme</item>
+        <item>Journée internationale de la neutralité</item>
+        <item>Journée internationale des migrants</item>
+        <item>Journée internationale de la solidarité humaine</item>
+        <item>Journée internationale de la préparation aux épidémies</item>
     </string-array>
     <string name="kind_and_date">%1$s · %2$s</string>
     <string name="kind_and_year">%1$s · %2$d</string>

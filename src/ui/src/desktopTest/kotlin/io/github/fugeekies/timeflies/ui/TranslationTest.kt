@@ -1,6 +1,7 @@
 package io.github.fugeekies.timeflies.ui
 
 import io.github.fugeekies.timeflies.domain.model.AppLanguage
+import io.github.fugeekies.timeflies.domain.model.SpecialDay
 import org.w3c.dom.Element
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
@@ -68,5 +69,11 @@ class TranslationTest {
                 assertEquals(expected - "%1\$d", actual - "%1\$d", "${language.tag}/$name: placeholders")
             }
         }
+    }
+
+    @Test
+    fun everyInternationalDayHasItsName() {
+        // Read by ordinal (SpecialDayTexts): one name per entry of the enum, in the same order.
+        assertEquals(SpecialDay.entries.size, reference.getValue("special_days_names").values.size)
     }
 }

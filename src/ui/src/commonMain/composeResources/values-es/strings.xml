@@ -442,6 +442,146 @@
         <item quantity="other">%1$d ilegibles, omitidos.</item>
     </plurals>
     <string-array name="special_days_names">
-        <item>Día Mundial del Braille</item><item>Día Internacional de la Educación</item><item>Conmemoración del Holocausto</item><item>Día Mundial de los Humedales</item><item>Día Internacional de la Mujer y la Niña en la Ciencia</item><item>Día Mundial de la Justicia Social</item><item>Día Mundial de la Vida Silvestre</item><item>Día Internacional de la Mujer</item><item>Día Internacional de la Felicidad</item><item>Día Mundial del Agua</item><item>Día Mundial de la Tuberculosis</item><item>Día Mundial de Concienciación sobre el Autismo</item><item>Día Mundial de la Salud</item><item>Día Internacional de la Madre Tierra</item><item>Día Mundial del Libro y del Derecho de Autor</item><item>Día Internacional del Jazz</item><item>Día Mundial de la Libertad de Prensa</item><item>Día Internacional de las Familias</item><item>Día Mundial de las Abejas</item><item>Día Internacional de la Diversidad Biológica</item><item>Día Mundial Sin Tabaco</item><item>Día Mundial de los Padres</item><item>Día Mundial del Medio Ambiente</item><item>Día Mundial de los Océanos</item><item>Día Mundial del Donante de Sangre</item><item>Día Mundial del Refugiado</item><item>Día Internacional del Yoga</item><item>Día Internacional contra el Uso Indebido de Drogas</item><item>Día Mundial de la Población</item><item>Día Internacional Nelson Mandela</item><item>Día Internacional de los Pueblos Indígenas</item><item>Día Internacional de la Juventud</item><item>Día Mundial de la Asistencia Humanitaria</item><item>Día Internacional contra los Ensayos Nucleares</item><item>Día Internacional de la Alfabetización</item><item>Día Internacional de la Democracia</item><item>Día Internacional de la Paz</item><item>Día Mundial del Turismo</item><item>Día Internacional de las Personas de Edad</item><item>Día Internacional de la No Violencia</item><item>Día Mundial del Docente</item><item>Día Mundial de la Salud Mental</item><item>Día Internacional de la Niña</item><item>Día Mundial de la Alimentación</item><item>Día de las Naciones Unidas</item><item>Día Internacional de la Tolerancia</item><item>Día Mundial de la Infancia</item><item>Día Internacional para la Eliminación de la Violencia contra la Mujer</item><item>Día Mundial del Sida</item><item>Día Internacional de las Personas con Discapacidad</item><item>Día Internacional de los Voluntarios</item><item>Día de los Derechos Humanos</item>
+        <item>Día Mundial del Braille</item>
+        <item>Día Mundial de la Lógica</item>
+        <item>Día Internacional de la Educación</item>
+        <item>Día Internacional de la Energía Limpia</item>
+        <item>Conmemoración del Holocausto</item>
+        <item>Día Europeo de la Protección de Datos</item>
+        <item>Día Mundial de los Humedales</item>
+        <item>Día Internacional de la Fraternidad Humana</item>
+        <item>Día Internacional de Tolerancia Cero con la Mutilación Genital Femenina</item>
+        <item>Día Mundial de las Legumbres</item>
+        <item>Día Internacional de la Mujer y la Niña en la Ciencia</item>
+        <item>Día Internacional para la Prevención del Extremismo Violento</item>
+        <item>Día Mundial de la Radio</item>
+        <item>Día Mundial de la Resiliencia del Turismo</item>
+        <item>Día Mundial de la Justicia Social</item>
+        <item>Día Internacional de la Lengua Materna</item>
+        <item>Día Mundial de los Pastos Marinos</item>
+        <item>Día Mundial de la Vida Silvestre</item>
+        <item>Día Mundial de la Ingeniería para el Desarrollo Sostenible</item>
+        <item>Día Internacional para Concienciar sobre el Desarme y la No Proliferación</item>
+        <item>Día Internacional de la Mujer</item>
+        <item>Día Internacional de las Juezas</item>
+        <item>Día Internacional de las Matemáticas</item>
+        <item>Día Internacional de la Lucha contra la Islamofobia</item>
+        <item>Día Internacional de la Felicidad</item>
+        <item>Día Internacional de la Eliminación de la Discriminación Racial</item>
+        <item>Día Mundial del Agua</item>
+        <item>Día Meteorológico Mundial</item>
+        <item>Día Mundial de la Tuberculosis</item>
+        <item>Día Internacional de Recuerdo de las Víctimas de la Esclavitud y la Trata Transatlántica de Esclavos</item>
+        <item>Día Internacional de Cero Desechos</item>
+        <item>Día Mundial de Concienciación sobre el Autismo</item>
+        <item>Día Internacional del Deporte para el Desarrollo y la Paz</item>
+        <item>Día Mundial de la Salud</item>
+        <item>Día Internacional de los Vuelos Espaciales Tripulados</item>
+        <item>Día Mundial de la Enfermedad de Chagas</item>
+        <item>Día Mundial del Arte</item>
+        <item>Día Internacional de los Monumentos y Sitios</item>
+        <item>Día Internacional de la Madre Tierra</item>
+        <item>Día Mundial del Libro y del Derecho de Autor</item>
+        <item>Día Internacional del Multilateralismo y la Diplomacia para la Paz</item>
+        <item>Día Mundial del Paludismo</item>
+        <item>Día Mundial de la Propiedad Intelectual</item>
+        <item>Día Mundial de la Seguridad y la Salud en el Trabajo</item>
+        <item>Día Internacional del Jazz</item>
+        <item>Día Mundial del Atún</item>
+        <item>Día Mundial de la Libertad de Prensa</item>
+        <item>Día de Europa</item>
+        <item>Día Internacional del Argán</item>
+        <item>Día Internacional de la Sanidad Vegetal</item>
+        <item>Día Internacional de las Familias</item>
+        <item>Día Internacional de la Convivencia en Paz</item>
+        <item>Día Mundial de las Telecomunicaciones y la Sociedad de la Información</item>
+        <item>Día Mundial de las Abejas</item>
+        <item>Día Mundial de la Diversidad Cultural para el Diálogo y el Desarrollo</item>
+        <item>Día Internacional de la Diversidad Biológica</item>
+        <item>Día Internacional del Personal de Paz de las Naciones Unidas</item>
+        <item>Día Internacional de la Papa</item>
+        <item>Día Mundial Sin Tabaco</item>
+        <item>Día Mundial de los Padres</item>
+        <item>Día Mundial de la Bicicleta</item>
+        <item>Día Internacional de los Niños Víctimas Inocentes de Agresión</item>
+        <item>Día Mundial del Medio Ambiente</item>
+        <item>Día Mundial de la Inocuidad de los Alimentos</item>
+        <item>Día Mundial de los Océanos</item>
+        <item>Día Mundial del Donante de Sangre</item>
+        <item>Día Mundial de la Lucha contra la Desertificación y la Sequía</item>
+        <item>Día Mundial del Refugiado</item>
+        <item>Día Internacional del Yoga</item>
+        <item>Día Internacional de las Viudas</item>
+        <item>Día de la Gente de Mar</item>
+        <item>Día Internacional contra el Uso Indebido de Drogas</item>
+        <item>Día Internacional de los Asteroides</item>
+        <item>Día Mundial de la Población</item>
+        <item>Día Internacional Nelson Mandela</item>
+        <item>Día Internacional de la Luna</item>
+        <item>Día Mundial para la Prevención de los Ahogamientos</item>
+        <item>Día Mundial contra la Hepatitis</item>
+        <item>Día Mundial contra la Trata de Personas</item>
+        <item>Día Internacional de los Pueblos Indígenas</item>
+        <item>Día Internacional de la Juventud</item>
+        <item>Día Mundial de la Asistencia Humanitaria</item>
+        <item>Día Internacional de Conmemoración y Homenaje a las Víctimas del Terrorismo</item>
+        <item>Día Internacional de Conmemoración de las Víctimas de Actos de Violencia Basados en la Religión o las Creencias</item>
+        <item>Día Internacional del Recuerdo de la Trata de Esclavos y de su Abolición</item>
+        <item>Día Internacional contra los Ensayos Nucleares</item>
+        <item>Día Internacional de las Víctimas de Desapariciones Forzadas</item>
+        <item>Día Internacional de los Afrodescendientes</item>
+        <item>Día Internacional del Aire Limpio por un Cielo Azul</item>
+        <item>Día Internacional de la Alfabetización</item>
+        <item>Día Internacional para Proteger la Educación de los Ataques</item>
+        <item>Día de las Naciones Unidas para la Cooperación Sur-Sur</item>
+        <item>Día Internacional de la Democracia</item>
+        <item>Día Internacional de la Preservación de la Capa de Ozono</item>
+        <item>Día Mundial de la Seguridad del Paciente</item>
+        <item>Día Internacional de la Igualdad Salarial</item>
+        <item>Día Internacional del Deporte Universitario</item>
+        <item>Día Internacional de la Paz</item>
+        <item>Día Internacional de las Lenguas de Signos</item>
+        <item>Día Europeo de las Lenguas</item>
+        <item>Día Mundial del Turismo</item>
+        <item>Día Internacional del Acceso Universal a la Información</item>
+        <item>Día Internacional de Concienciación sobre la Pérdida y el Desperdicio de Alimentos</item>
+        <item>Día Internacional de la Traducción</item>
+        <item>Día Internacional de las Personas de Edad</item>
+        <item>Día Internacional de la No Violencia</item>
+        <item>Día Mundial del Docente</item>
+        <item>Día Mundial del Algodón</item>
+        <item>Día Mundial del Correo</item>
+        <item>Día Mundial de la Salud Mental</item>
+        <item>Día Internacional de la Niña</item>
+        <item>Día Internacional para la Reducción del Riesgo de Desastres</item>
+        <item>Día Internacional de las Mujeres Rurales</item>
+        <item>Día Mundial de la Alimentación</item>
+        <item>Día Internacional para la Erradicación de la Pobreza</item>
+        <item>Día de las Naciones Unidas</item>
+        <item>Día Mundial del Patrimonio Audiovisual</item>
+        <item>Día Internacional de los Cuidados y el Apoyo</item>
+        <item>Día Internacional para Poner Fin a la Impunidad de los Crímenes contra Periodistas</item>
+        <item>Día Internacional para la Prevención de la Explotación del Medio Ambiente en la Guerra y los Conflictos Armados</item>
+        <item>Día Mundial de la Ciencia para la Paz y el Desarrollo</item>
+        <item>Día Mundial de la Diabetes</item>
+        <item>Día Internacional para Prevenir y Combatir Todas las Formas de Delincuencia Organizada Transnacional</item>
+        <item>Día Internacional de la Tolerancia</item>
+        <item>Día Europeo para el Uso Prudente de los Antibióticos</item>
+        <item>Día Mundial del Retrete</item>
+        <item>Día Mundial de la Infancia</item>
+        <item>Día Mundial de la Televisión</item>
+        <item>Día Internacional para la Eliminación de la Violencia contra la Mujer</item>
+        <item>Día Mundial del Transporte Sostenible</item>
+        <item>Día Internacional de Solidaridad con el Pueblo Palestino</item>
+        <item>Día Mundial del Sida</item>
+        <item>Día Internacional para la Abolición de la Esclavitud</item>
+        <item>Día Internacional de las Personas con Discapacidad</item>
+        <item>Día Internacional de los Voluntarios</item>
+        <item>Día Internacional contra la Corrupción</item>
+        <item>Día de los Derechos Humanos</item>
+        <item>Día Internacional de la Neutralidad</item>
+        <item>Día Internacional del Migrante</item>
+        <item>Día Internacional de la Solidaridad Humana</item>
+        <item>Día Internacional de la Preparación ante las Epidemias</item>
     </string-array>
 </resources>

@@ -8,7 +8,7 @@
 ### Spécifications fonctionnelles
 
 #### Journées internationales
-* 52 journées internationales connues sont proposées, une pour chaque semaine environ, au-dessus de la feuille aux dates correspondantes.
+* 141 journées internationales à date fixe (décision du 27/12/2026), **une par jour au plus**, au-dessus de la feuille aux dates correspondantes ; un jour sans journée n'a pas d'encart. Seules les journées proclamées par l'ONU ou ses agences (UNESCO, OMS, FAO, OIT, OMI, OMPI…) sont retenues ; une journée européenne (Conseil de l'Europe, Union européenne) ne prend qu'un jour resté libre. Ni journée à date variable (« troisième jeudi de novembre »), ni journée informelle. Quand plusieurs tombent le même jour, une seule est gardée. Chaque date est lue dans Wikidata (propriété P837) ou dans l'article « Journée internationale » de Wikipédia, avec l'organisme qui la proclame. La Journée internationale des familles passe du 12 au 15 mai.
 * Le même libellé est repris dans le widget Android et la notification Windows.
 
 #### Feuille du jour (coup de vieux principal)

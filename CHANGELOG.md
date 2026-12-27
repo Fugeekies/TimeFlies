@@ -11,6 +11,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Added
 
+- 89 journées internationales de plus (141 en tout), une par jour au plus, proclamées par l'ONU ou ses agences, et quelques journées européennes les jours restés libres ; dates lues dans Wikidata ou Wikipédia, noms dans les cinq langues.
 - Panneau de débogage dans une version publiée : toucher 7 fois la version dans Réglages › À propos l'affiche, avec tous ses outils, jusqu'à la fermeture de l'application (#52).
 - Hooks Git communs (`.githooks/`, copiés depuis CI-Tools) : secrets, conflits de fusion, gros fichiers et norme Conventional Commits des messages. La CI vérifie aussi le titre des PR.
 - Graphe du code (modules, dossiers, dépendances entre fichiers) publié automatiquement sur la branche `code-graph` à chaque changement de `main`, et signalé aux agents IA dans `AGENTS.md`.
@@ -76,6 +77,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Fixed
 
+- Journée internationale des familles : le 15 mai, et non le 12 mai.
 - Widget Android : il n'affiche que les anniversaires du jour, sans la liste des jours suivants avec leur nombre d'événements ni la feuille « Dans 3 jours » ; s'il n'y en a aucun aujourd'hui, « Rien aujourd'hui. Profite, tu ne vieillis pas. » (#51).
 - Maman, j'ai raté l'avion ! : correction de la date de sortie en France, passée du 11 au 19 décembre 1990.
 - « Quel âge ? » et Équivalences : un âge ajouté naît le même jour de l'année que toi, l'écart est donc la différence des âges affichés. Né en février 1995 (31 ans), un âge « 32 » affichait « Moins d'un an d'écart » au lieu de « 1 an d'écart ».
@@ -94,6 +96,7 @@ Première version publiée : [v0.1.0](https://github.com/Fugeekies/TimeFlies/rel
 
 ### Added
 
+- 89 journées internationales de plus (141 en tout), une par jour au plus, proclamées par l'ONU ou ses agences, et quelques journées européennes les jours restés libres ; dates lues dans Wikidata ou Wikipédia, noms dans les cinq langues.
 - Releases : workflow « Release » lancé à la main (Majeur, Mineur, Patch), qui publie l'APK Android signée et l'installeur Windows `TimeFlies-X.Y.Z-Setup.exe` (Inno Setup, sans WiX, installation sans droits administrateur), avec les notes des PR fusionnées. Essai possible sans publier.
 - Le numéro de version s'affiche dans Réglages › À propos des versions publiées ; l'APK prend un `versionCode` toujours croissant pour s'installer par-dessus la précédente.
 - README : section Installation (APK, installeur Windows, avertissement SmartScreen, mise à jour par-dessus).
