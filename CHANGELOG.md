@@ -52,6 +52,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 - Polaroïd, le beau tirage : la photo a un décor par thème et un dessin en trait plein, sans ruban adhésif ; gommette rouge « chiffre rond ! » ; un petit Polaroïd par événement sur Aujourd'hui, « Quel âge ? » et au premier lancement ; Équivalences en photos côte à côte, jusqu'à quatre sur une ligne ; fond kraft éclairé au centre, en clair et en sombre. L'aperçu de Réglages et le widget Android suivent.
 - Grands événements : une une de journal remplace le globe ; les morts de personnalités ont un buste au bandeau de deuil.
+- Icône redessinée, « le relief » : toujours le sablier ailé, avec des ailes à plumes arrondies, des ombres et un fond en dégradé, sur Android (icône à thème comprise), Windows et le site.
 - Contrôle croisé des dates : un écart inférieur à 20 jours entre l'article et Wikidata est maintenant accepté (au lieu d'une semaine) ; au-delà, l'événement reste écarté.
 - « Quel âge ? » : la nature de l'événement est désormais suivie de sa date complète, au lieu de sa seule année.
 - Les thèmes cochés dans Équivalences et « Quel âge ? » restent partagés pendant la session, puis reviennent à « Tout cocher » à la fermeture de l'application. Les filtres détaillés de Réglages › Événements ne changent pas.
