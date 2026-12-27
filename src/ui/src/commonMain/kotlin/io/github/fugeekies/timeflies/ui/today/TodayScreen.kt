@@ -136,7 +136,7 @@ fun TodayContent(shock: DailyShock, wrapUpcoming: Boolean = false, modifier: Mod
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Header(dates.withDayName(shock.today).capitalized())
-            SpecialDayBanner(shock.specialDays)
+            SpecialDayBanner(shock.specialDays, dates.dayAndMonthInFigures(shock.today))
             if (twoColumns) {
                 Row(horizontalArrangement = Arrangement.spacedBy(40.dp)) {
                     Box(Modifier.weight(1f)) { MainSheet(shock, dates) }
@@ -177,7 +177,7 @@ private fun Header(today: String) {
 }
 
 @Composable
-private fun SpecialDayBanner(specialDays: List<SpecialDay>) {
+private fun SpecialDayBanner(specialDays: List<SpecialDay>, dayAndMonth: String) {
     if (specialDays.isEmpty()) return
     val label = SpecialDayTexts.name(specialDays.first())
     val style = LocalStyle.current
@@ -220,7 +220,7 @@ private fun SpecialDayBanner(specialDays: List<SpecialDay>) {
         ) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
-                    "08 · 03",
+                    dayAndMonth,
                     style = MaterialTheme.typography.labelSmall,
                     letterSpacing = 2.sp,
                     color = colors.primary,

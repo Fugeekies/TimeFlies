@@ -78,6 +78,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Fixed
 
+- Éphéméride : l'encart de la journée internationale affiche la date du jour, et non plus toujours « 08 · 03 ».
 - Journée internationale des familles : le 15 mai, et non le 12 mai.
 - Widget Android : il n'affiche que les anniversaires du jour, sans la liste des jours suivants avec leur nombre d'événements ni la feuille « Dans 3 jours » ; s'il n'y en a aucun aujourd'hui, « Rien aujourd'hui. Profite, tu ne vieillis pas. » (#51).
 - Maman, j'ai raté l'avion ! : correction de la date de sortie en France, passée du 11 au 19 décembre 1990.
