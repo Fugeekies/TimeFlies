@@ -175,6 +175,7 @@
     <string name="style_polaroid">Polaroid</string>
     <string name="style_vhs">VHS</string>
     <string name="style_ephemeris">Calendario a strappo</string>
+    <string name="style_album">Album</string>
     <string name="settings_region">Regione</string>
     <string name="settings_language">Lingua</string>
     <string name="region_fr">Francia</string>

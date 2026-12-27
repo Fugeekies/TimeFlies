@@ -32,6 +32,12 @@ Le principe de l'épisode : pour une autre personne de l'âge choisi, quels év�
 * Le résumé du filtre s'affiche sous le bandeau (« 4 thèmes sur 6 »).
 * Le choix est **partagé avec « Quel âge ? »**, qui a le même bouton. Il revient à tous les thèmes à la fermeture de l'application (décision du 11/12/2026) ; le filtre détaillé de Réglages › Événements reste mémorisé.
 
+#### En style Album (décision du 27/12/2026, jalon 20)
+* Maquette : [`EquivalencesAlbum.png`](../maquettes/android/EquivalencesAlbum.png), avec un seul âge ajouté.
+* Le nom du type est une étiquette rouge ; en dessous, **un tirage par personne**, puis son âge au crayon, le titre et la date. Deux flèches au crayon relient les colonnes.
+* Avec deux ou trois âges ajoutés, tout tient **sur une seule ligne** : 3 ou 4 petites photos côte à côte, titre plus petit et date courte, sans les flèches (décision du 27/12/2026). Une personne sans équivalent garde quatre coins vides et « — ».
+* À partir de 130 % de taille de police, une personne par ligne, la photo à gauche du texte.
+
 #### Liste des cartes
 * **Sans âge ajouté** : à la place de la liste, « Ajoute un âge avec « + » pour voir tes équivalences. »
 * Une carte par **événement de l'utilisateur** qui a un équivalent pour **au moins un** des âges ajoutés ; les colonnes sont côte à côte, dans l'ordre du bandeau. Une personne sans équivalent pour cet événement a son pictogramme suivi de « — ».

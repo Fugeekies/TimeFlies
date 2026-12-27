@@ -4,8 +4,8 @@
 
 Der Startbildschirm: **die tägliche Erinnerung, wie die Zeit vergeht**.
 
-Während des Jahres kann an passenden Tagen ein bekannter internationaler Gedenktag neben den Jahrestagen angezeigt werden. Sein Aussehen folgt dem gewählten Stil: handgeschriebenes Polaroid-Papier, VHS-Etikett oder Abreißkalender-Seite. Die angepasste Bezeichnung erscheint auch im Android-Widget und in der Windows-Benachrichtigung.
-Wenn heute kein Ereignis ansteht, zeigt Heute eine eigene Ansicht statt eines späteren Ereignisses als Hauptblatt. Unter Einstellungen › Anzeige kann **Kommende Ereignisse einklappen** jedes spätere Datum zunächst mit seiner Ereignisanzahl zusammenfassen; du kannst jeden Tag jederzeit öffnen oder einklappen. Sein Aussehen folgt dem gewählten Stil: handgeschriebenes Polaroid-Papier, VHS-Etikett oder Abreißkalender-Seite. Die angepasste Bezeichnung erscheint auch im Android-Widget und in der Windows-Benachrichtigung.
+Während des Jahres kann an passenden Tagen ein bekannter internationaler Gedenktag neben den Jahrestagen angezeigt werden. Sein Aussehen folgt dem gewählten Stil: handgeschriebenes Polaroid-Papier, VHS-Etikett, Abreißkalender-Seite oder ins Album geklebter Zettel. Die angepasste Bezeichnung erscheint auch im Android-Widget und in der Windows-Benachrichtigung.
+Wenn heute kein Ereignis ansteht, zeigt Heute eine eigene Ansicht statt eines späteren Ereignisses als Hauptblatt. Unter Einstellungen › Anzeige kann **Kommende Ereignisse einklappen** jedes spätere Datum zunächst mit seiner Ereignisanzahl zusammenfassen; du kannst jeden Tag jederzeit öffnen oder einklappen. Sein Aussehen folgt dem gewählten Stil: handgeschriebenes Polaroid-Papier, VHS-Etikett, Abreißkalender-Seite oder ins Album geklebter Zettel. Die angepasste Bezeichnung erscheint auch im Android-Widget und in der Windows-Benachrichtigung.
 
 ## Das Blatt des Tages
 
@@ -14,8 +14,8 @@ Oben der eindrucksvollste Jahrestag des Tages: die Zahl der Jahre groß, der Tit
 - **Runde Zahlen** kommen zuerst (10, 15, 20, 25 Jahre…) und tragen den Chip **Runde Zahl**, im Polaroid einen roten Aufkleber „runde Zahl!“.
 - Bei einem Ereignis vor deiner Geburt ist dein Alter negativ: „Du warst −3.“
 - **Kein Jahrestag heute**: Das Blatt zeigt den ersten der nächsten 7 Tage („In 3 Tagen“) mit „wird 25“.
-- Das Blatt hat die Form des Stils, den du unter [Einstellungen › Anzeige](settings.md#anzeige) gewählt hast: ein **Polaroid**-Foto, eine **VHS**-Kassette oder ein **Abreißkalender**-Blatt. Beim ersten Öffnen des Tages erscheint es mit einer kleinen Animation (das Foto entwickelt sich, das Bandzählwerk läuft oder das Blatt von gestern wird abgerissen), außer dein Gerät verlangt weniger Animationen.
-- Im Stil **Polaroid** hat das Foto eine Kulisse in der Farbe des Themas und eine Zeichnung für den Typ des Ereignisses. Die Art steht nicht auf dem Blatt; TalkBack und die Sprachausgabe lesen sie vor.
+- Das Blatt hat die Form des Stils, den du unter [Einstellungen › Anzeige](settings.md#anzeige) gewählt hast: ein **Polaroid**-Foto, eine **VHS**-Kassette, ein **Abreißkalender**-Blatt oder eine **Album**-Seite. Beim ersten Öffnen des Tages erscheint es mit einer kleinen Animation (das Foto entwickelt sich, das Bandzählwerk läuft, das Blatt von gestern wird abgerissen oder das Foto gleitet in seine Ecken), außer dein Gerät verlangt weniger Animationen.
+- In den Stilen **Polaroid** und **Album** hat das Foto eine Kulisse in der Farbe des Themas und eine Zeichnung für den Typ des Ereignisses. Die Art steht nicht auf dem Blatt; TalkBack und die Sprachausgabe lesen sie vor.
 
 ## Darunter
 

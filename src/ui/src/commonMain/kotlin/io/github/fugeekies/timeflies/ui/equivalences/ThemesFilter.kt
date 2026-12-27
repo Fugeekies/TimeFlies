@@ -28,6 +28,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.Family
+import io.github.fugeekies.timeflies.ui.album.AlbumThemesLink
+import io.github.fugeekies.timeflies.ui.album.isAlbum
 import io.github.fugeekies.timeflies.ui.resources.Res
 import io.github.fugeekies.timeflies.ui.resources.equivalences_check_all
 import io.github.fugeekies.timeflies.ui.resources.equivalences_themes
@@ -52,7 +54,9 @@ internal fun ThemesFilter(
     modifier: Modifier = Modifier,
 ) {
     var open by remember { mutableStateOf(false) }
-    if (LocalStyle.current.displayStyle == DisplayStyle.POLAROID) {
+    if (isAlbum) {
+        AlbumThemesLink(checked.size, Family.THEMES.size, onClick = { open = true }, modifier)
+    } else if (LocalStyle.current.displayStyle == DisplayStyle.POLAROID) {
         // A plain underlined line, as on the mock-up (27/12/2026).
         TextButton(onClick = { open = true }, modifier = modifier, contentPadding = PaddingValues(horizontal = 2.dp)) {
             Text(

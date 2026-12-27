@@ -14,7 +14,8 @@ Ogni impostazione viene salvata appena cambia, senza pulsante di conferma.
   - **Polaroid** (predefinito): una foto con la cornice bianca, con uno sfondo del colore del tema e un disegno per ogni tipo di evento, le età scritte a mano.
   - **VHS**: una cassetta con la sua etichetta, sempre scura.
   - **Calendario a strappo**: un foglio di calendario, con il numero di anni in una grande cifra rossa.
-  - Polaroid e Calendario a strappo seguono il tema chiaro o scuro del dispositivo.
+  - **Album**: una pagina di album di famiglia, vecchie stampe tenute da angolini e annotate a matita; carta nera nel tema scuro, verde salvia in quello chiaro.
+  - Polaroid, Calendario a strappo e Album seguono il tema chiaro o scuro del dispositivo.
 - **Regione**: per ora la Francia; sceglie le date di uscita usate.
 - **Lingua**: Français, English, Deutsch, Italiano o Español, ognuna scritta nella sua lingua. Per impostazione predefinita, quella del dispositivo se è disponibile, altrimenti il francese. Cambia subito tutta l'app, il widget e, su Windows, l'icona e la notifica. Anche i titoli dei film e degli eventi sportivi seguono la lingua; canzoni e artisti mantengono il loro nome.
 

@@ -36,6 +36,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.EventType
 import io.github.fugeekies.timeflies.domain.model.Family
+import io.github.fugeekies.timeflies.ui.album.EmbossedLabel
+import io.github.fugeekies.timeflies.ui.album.isAlbum
 import io.github.fugeekies.timeflies.ui.components.BirthFields
 import io.github.fugeekies.timeflies.ui.polaroid.MiniPrint
 import io.github.fugeekies.timeflies.ui.polaroid.printTilt
@@ -84,7 +86,7 @@ fun OnboardingScreen(viewModel: OnboardingViewModel, modifier: Modifier = Modifi
             )
             Intro()
 
-            Text(
+            if (isAlbum) EmbossedLabel(stringResource(Res.string.onboarding_birth), Modifier.padding(top = 8.dp)) else Text(
                 stringResource(Res.string.onboarding_birth),
                 style = MaterialTheme.typography.labelSmall,
                 color = colors.onSurfaceVariant,
@@ -145,14 +147,14 @@ private fun ThemeChoices(state: OnboardingUiState, viewModel: OnboardingViewMode
     val colors = MaterialTheme.colorScheme
     val counts = state.familyCounts
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
+        if (isAlbum) EmbossedLabel(stringResource(Res.string.onboarding_events), Modifier.padding(top = 8.dp, bottom = 6.dp)) else Text(
             stringResource(Res.string.onboarding_events),
             style = MaterialTheme.typography.labelSmall,
             color = colors.onSurfaceVariant,
             modifier = Modifier.padding(top = 8.dp).semantics { heading() },
         )
         Text(stringResource(Res.string.onboarding_events_help), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-        Surface(color = colors.surface, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+        Surface(color = colors.surface, shape = RoundedCornerShape(if (isAlbum) 3.dp else 12.dp), modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
             Column {
                 state.families.forEachIndexed { index, family ->
                     if (index > 0) HorizontalDivider(color = colors.outlineVariant, modifier = Modifier.padding(start = 36.dp, end = 14.dp))

@@ -25,6 +25,8 @@ class DateTextsTest {
         assertEquals("lundi 2 novembre 2026", french.withDayName(day))
         assertEquals("lundi 2 novembre", french.dayAndMonth(day))
         assertEquals("02/11/2026", french.short(day))
+        assertEquals("02 · 11", french.dayAndMonthInFigures(day))
+        assertEquals("01 · 05", french.dayAndMonthInFigures(first))
     }
 
     @Test

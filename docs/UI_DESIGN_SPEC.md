@@ -9,13 +9,14 @@ Ce document définit l'identité visuelle, la charte graphique et l'ergonomie de
 ## 🎨 Identité & charte graphique
 
 ### 1. Styles d'affichage (décisions du 13/11/2026)
-Trois styles sont prévus. Chaque style a son propre jeu de jetons (couleurs, polices, ornements) ; la mise en page des écrans, elle, est la même dans tous. Maquettes : [`maquettes/`](maquettes/README.md).
+Quatre styles sont prévus. Chaque style a son propre jeu de jetons (couleurs, polices, ornements) ; la mise en page des écrans, elle, est la même dans tous. Maquettes : [`maquettes/`](maquettes/README.md).
 
 | Style | Version | Pourquoi |
 |---|---|---|
 | **Polaroïd** | **V1**, seul style livré (décision du 13/11/2026, qui remplace celle donnant l'Éphéméride en V1) | Le plus beau pour la feuille du jour ; les âges écrits à la main sur les bandeaux. |
 | **Éphéméride** | Jalon 15, après le VHS | Le plus clair pour les menus et les listes. |
 | **VHS** | Jalon 14, avancé avant l'Éphéméride (décision du 17/11/2026) | L'ambiance cassette des années 80-90, comme sur la maquette. |
+| **Album** | Jalon 20, après le beau tirage du Polaroïd (décision du 27/12/2026) | De vieilles photos collées dans un album, annotées au crayon. |
 
 Depuis le VHS (jalon 14), l'utilisateur choisit dans **Réglages › Affichage** (Polaroïd par défaut), et le style s'applique aussitôt à toute l'application et au widget. Chaque style est un jeu de jetons (`StyleTokens`, `ColorScheme`) : l'ajout de l'Éphéméride (jalon 15) n'a pas touché à la mise en page des écrans.
 
@@ -38,6 +39,22 @@ Règles du style VHS dans toute l'application :
 - Nombres d'années, écarts et titres d'écran en **Bungee** (environ 0,72 fois la taille du Caveat, pour la même place) ; titres de section en **VT323** cyan, en capitales, précédés de « » » (« » BIENTÔT… ») ; titre de l'étiquette en **Permanent Marker**.
 - Cartes des listes : fond `#1B1824`, bordure fine `#2E2940`, coins de 10 dp, sans ombre.
 - Les ornements (« ● REC », « ▶ PLAY », chevrons) ne sont pas lus par TalkBack et le Narrateur.
+
+#### Album (jalon 20, décision du 27/12/2026)
+Une page d'album de famille : de vieux tirages collés sur du papier épais et annotés au crayon. Maquettes : [`TodayAlbum.png`](maquettes/android/TodayAlbum.png), [`TodayAlbumLight.png`](maquettes/android/TodayAlbumLight.png), [`EventAgesAlbum.png`](maquettes/android/EventAgesAlbum.png) et [`EquivalencesAlbum.png`](maquettes/android/EquivalencesAlbum.png).
+
+- **Un style à part**, qui ne remplace pas le Polaroïd (toujours par défaut).
+- **La page** : papier noir en sombre, vert sauge en clair, selon le thème du système. **Pas de reliure** ni de spirale.
+- **Les photos** : tirages à **bord blanc dentelé**, sans la bande épaisse du Polaroïd, tenus par quatre **coins photo** noirs, à peine inclinés. Le décor par famille et le dessin du type sont ceux du beau tirage du Polaroïd (jalon 19).
+- **L'écriture** : tout est écrit sur la page, jamais sur la photo. Nombres d'années, titres d'écran et légende du jour au crayon (`Caveat`) ; titres et détails des listes en `Atkinson Hyperlegible`.
+- **Les étiquettes** : titres de section et « Chiffre rond » sur une bande rouge en relief, comme sortie d'une étiqueteuse (capitales blanches espacées, `Atkinson Hyperlegible` gras).
+- **La feuille du jour** : le nombre d'années en très grand au-dessus de la photo, avec une flèche au crayon vers elle.
+- **Exception à la mise en page commune** (décision du 27/12/2026) : le nombre d'années est hors de la photo, et « Aussi aujourd'hui » est en **deux colonnes**.
+- La flèche et les coins photo sont des ornements, non lus par TalkBack et le Narrateur.
+- **Sans maquette** (décision du 27/12/2026 : étendre le même style, jugé sur captures) : les jours suivants sont aussi en deux colonnes ; la journée internationale est un papier blanc collé, écrit au crayon foncé ; les panneaux de Réglages sont des cartes `surface` à bordure fine, sous des étiquettes rouges ; le premier lancement a la même page et les mêmes étiquettes. Une personne sans équivalent garde quatre coins vides et « — ».
+- **Grandes tailles de police** (décision du 27/12/2026) : à partir de 130 %, une seule colonne, la photo à gauche et le texte à droite, sur Aujourd'hui comme dans Équivalences.
+- **Équivalences avec 2 ou 3 âges ajoutés** (décision du 27/12/2026) : 3 ou 4 petites photos sur une seule ligne.
+- **Animation** (décision du 27/12/2026) : voir « Animation ».
 
 #### Polaroïd (V1, maquette validée le 13/11/2026)
 La feuille du jour devient un **Polaroïd** : cadre blanc cassé (`#FBFAF7`, comme sur la maquette) avec bande épaisse en bas, où le titre et la légende (« sorti le 2 novembre 2011, tu avais 20 ans ») sont écrits à la main ; à la place de la photo, un aplat de la couleur de la famille de l'événement, légèrement passé, qui porte le nombre d'années en grand et en blanc. La photo est inclinée, un ruban adhésif la tient en haut. Ambiance claire et chaude.
@@ -85,9 +102,9 @@ Le Polaroïd garde son esprit, mais la photo ressemble enfin à une photo. Maque
 - **La photo** garde la couleur de la famille, avec en filigrane (blanc à 42 %), en haut à droite, **un dessin au trait par type** : pop-corn (blockbuster), crayon et étincelle (film d'animation), masques de théâtre (comédie française), planète et étoiles (épisode de saga). Un type sans dessin prend celui de sa famille : clap, télévision, vinyle, ballon, manette, monument. Les dessins des autres types arrivent avec leurs données. Types de sport ajoutés le 18/11/2026 : couronne de laurier autour d'une étoile (titre mondial), raquette et balle (Grand Chelem), vélo de course (Tour de France).
 - Tout est dessiné par l'application (vectoriel) : aucune image, aucun droit, aucun poids ajouté.
 
-#### Règles communes aux trois styles
-- Contraste AA dans les trois, en clair et en sombre (VHS peut ne proposer que le sombre).
-- Les couleurs des familles (§ 3) et la puce « Chiffre rond » (§ 4) gardent leur sens dans les trois styles.
+#### Règles communes à tous les styles
+- Contraste AA dans tous, en clair et en sombre (VHS peut ne proposer que le sombre).
+- Les couleurs des familles (§ 3) et la puce « Chiffre rond » (§ 4) gardent leur sens dans tous les styles.
 - Aucune image photographique d'une œuvre réelle (affiche, pochette) : les styles n'utilisent que des formes dessinées et du texte.
 
 ### 2. Palettes (clair et sombre)
@@ -147,6 +164,25 @@ Couleurs de la maquette ([`maquettes/android/TodayVhs.html`](maquettes/android/T
 
 Contrastes vérifiés par `ContrastTest`. Sur le widget, le nombre est dessiné une fois en `#D3243B`, lisible sur la feuille claire et la feuille sombre (au moins 3:1).
 
+#### Album (jalon 20, clair et sombre selon le système)
+
+Couleurs des maquettes du 27/12/2026, vérifiées par `ContrastTest` au centre et au bord de la page (4,5:1).
+
+| Jeton | Clair | Sombre | Usage |
+|---|---|---|---|
+| `background` (du centre au bord) | `#D8DCCB` → `#C6CCB6` vert sauge | `#3A332E` → `#25201C` papier noir | page de l'album |
+| `surface` | `#EEF0E6` | `#1B1714` | champ de recherche, barre de navigation |
+| `onSurface` | `#24261D` | `#F7F1E6` | texte principal, crayon blanc |
+| `onSurfaceVariant` | `#474B3C` | `#CFC3B4` | dates, textes secondaires |
+| `primary` | `#8A2C12` crayon rouge | `#FFD66B` crayon jaune | nombres d'années, flèches, onglet actif |
+| `secondaryContainer` | `#D3D9C1` | `#443623` | onglet actif |
+| `outline` | `#A9B094` | `#40372F` | séparateurs |
+| silhouettes des personnes (toi, puis les 3 âges ajoutés) | `#8E3A10` rouille, `#0B5A59` canard, `#6A3A8C` prune, `#45560F` olive | `#F59A68`, `#5FCFCC`, `#CDB0FA`, `#B9D66E` | « Quel âge ? », Équivalences |
+| bordure du champ de recherche | `#7A8168` | `#8A7C6E` | « Quel âge ? » |
+| étiquettes | `#C7362B` → `#A9241B`, texte blanc | idem | titres de section, « Chiffre rond » |
+| coins photo | `#2B2E22` | `#0F0C0A` | ornement |
+| bord du tirage | `#FBFAF7` | idem | ornement |
+
 ### 3. Couleurs des familles d'événements
 Une pastille de couleur (point de 8 dp et puce de filtre) indique la famille de chaque événement. Couleurs choisies pour rester lisibles sur les deux fonds et ne pas reprendre le rouge `primary`.
 
@@ -169,6 +205,7 @@ Les polices sont **embarquées** dans l'application (ressources Compose, licence
 * **Polaroïd (V1) :** `Caveat` (manuscrite) pour les nombres d'années, le titre et la légende de la photo, le nom de l'application et les titres de section. Jamais en dessous de 20 sp, pour rester lisible.
 * **VHS (jalon 14) :** `Bungee` (capitales d'enseigne) pour les nombres d'années, le nom de l'application et les titres d'écran ; `VT323` (police de terminal) pour le compteur, « ● REC », « ▶ PLAY », la date de l'étiquette, la puce « CHIFFRE ROND » et les titres de section ; `Permanent Marker` (feutre) pour le titre de l'étiquette. Bungee et VT323 sous licence SIL OFL, Permanent Marker sous licence Apache 2.0 (`licenses/`).
 * **Éphéméride (jalon 15) :** `Big Shoulders Display` (noire pour les chiffres, grasse pour « ans », condensée), le style des chiffres d'éphéméride, pour le grand chiffre, les nombres d'années et les titres d'écran ; les titres de section en `Atkinson Hyperlegible`, petites capitales espacées. Sous licence SIL OFL (`licenses/`).
+* **Album (jalon 20) :** `Caveat` pour l'écriture au crayon et `Atkinson Hyperlegible` pour le reste, étiquettes comprises. Aucune nouvelle police.
 * **Échelle (sp)** : grand chiffre 96 (téléphone) / 120 (PC) ; titre d'écran 28 ; titre d'événement 20 ; texte 16 ; libellé 13 (majuscules, espacement des lettres 0,06 em).
 
 ### 6. Nom et icône (décisions du 15/11/2026 et du 27/12/2026)
@@ -251,6 +288,7 @@ Une seule animation marquante, à l'ouverture de l'écran Aujourd'hui, une fois 
 * **Polaroïd (V1)** : la photo du jour **se développe** en 1,6 s : la photo apparaît peu à peu sur le blanc, puis le nombre d'années, l'écriture et la gommette (décision du 15/11/2026, codée au jalon 9, à juger à l'écran). Une fois par jour et par lancement de l'application.
 * **VHS (jalon 14)** : le compteur de bande défile de `00:00:00` jusqu'au nombre d'années en 1,6 s, aux mêmes conditions que la photo du Polaroïd.
 * **Éphéméride (jalon 15)** : la feuille de la veille (avec sa date) s'arrache vers le haut depuis la ligne de perforation, en tournant un peu et en s'effaçant, et laisse apparaître celle du jour : 0,3 s d'attente puis 1,3 s, aux mêmes conditions que la photo du Polaroïd.
+* **Album (jalon 20, décision du 27/12/2026)** : la photo du jour **glisse** depuis la droite et se cale dans ses coins, déjà collés sur la page : 0,3 s d'attente puis 1,1 s, aux mêmes conditions que la photo du Polaroïd.
 
 Le reste se limite aux transitions standard de Material 3.
 

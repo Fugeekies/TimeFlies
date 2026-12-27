@@ -45,6 +45,13 @@
 * Quand GitHub publie une version plus récente que celle qui tourne : un bandeau en haut de l'écran, « Nouvelle version : TimeFlies 0.2.0 », avec **Télécharger** (la page de la release dans le navigateur) et **Plus tard** (le bandeau ne revient qu'avec la version suivante).
 * Rien sans version plus récente, sans connexion, avec la case décochée dans Réglages › À propos, ni dans une compilation locale.
 
+#### En style Album (décision du 27/12/2026, jalon 20)
+* Maquettes : [`TodayAlbum.png`](../maquettes/android/TodayAlbum.png) (sombre) et [`TodayAlbumLight.png`](../maquettes/android/TodayAlbumLight.png) (clair) ; détails dans [`UI_DESIGN_SPEC.md`](../UI_DESIGN_SPEC.md) § 1, « Album ».
+* De haut en bas : le nombre d'années au crayon et l'étiquette « CHIFFRE ROND », la photo tenue par ses coins, le titre, puis « 5 décembre 2001, tu avais 10 ans ».
+* « Aussi aujourd'hui » en deux colonnes : la photo, le nombre d'années, le titre et les détails. Le contenu, l'ordre et les gestes ne changent pas.
+* Les jours suivants reprennent la même grille de deux colonnes, sous le nom du jour ; à partir de 130 % de taille de police, tout passe sur une colonne, la photo à gauche du texte (décisions du 27/12/2026).
+* La nature de l'événement (« Sortie au cinéma ») n'est pas écrite sur la feuille du jour : elle reste dans la description lue par TalkBack et le Narrateur, et dans les listes.
+
 #### Interactions
 * Toucher une carte (ou la feuille) ouvre **« Quel âge ? »** sur cet événement, pour voir l'âge des deux personnes à sa date (décision du 15/11/2026, qui remplace « Mon équivalent » du 13/11/2026).
 * Glisser vers le bas (Android) ou `F5` (Windows) recalcule l'écran ; il se recalcule aussi seul quand le jour change pendant que l'application est ouverte.

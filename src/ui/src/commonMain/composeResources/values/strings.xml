@@ -334,6 +334,7 @@
     <string name="style_polaroid">Polaroïd</string>
     <string name="style_vhs">VHS</string>
     <string name="style_ephemeris">Éphéméride</string>
+    <string name="style_album">Album</string>
     <string name="settings_region">Région</string>
     <string name="settings_language">Langue</string>
     <string name="region_fr">France</string>

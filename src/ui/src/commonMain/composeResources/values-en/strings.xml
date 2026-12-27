@@ -175,6 +175,7 @@
     <string name="style_polaroid">Polaroid</string>
     <string name="style_vhs">VHS</string>
     <string name="style_ephemeris">Tear-off calendar</string>
+    <string name="style_album">Album</string>
     <string name="settings_region">Region</string>
     <string name="settings_language">Language</string>
     <string name="region_fr">France</string>

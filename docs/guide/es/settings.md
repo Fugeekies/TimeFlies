@@ -14,7 +14,8 @@ Cada ajuste se guarda en cuanto cambia, sin botón de confirmar.
   - **Polaroid** (predeterminado): una foto de marco blanco, con un decorado del color del tema y un dibujo para cada tipo de acontecimiento, las edades escritas a mano.
   - **VHS**: una cinta con su etiqueta, siempre oscura.
   - **Calendario de taco**: una hoja de calendario, con el número de años en una gran cifra roja.
-  - Polaroid y Calendario de taco siguen el tema claro u oscuro de tu dispositivo.
+  - **Álbum**: una página de álbum familiar, copias antiguas sujetas con esquinas y anotadas a lápiz; papel negro en el tema oscuro, verde salvia en el claro.
+  - Polaroid, Calendario de taco y Álbum siguen el tema claro u oscuro de tu dispositivo.
 - **Región**: por ahora Francia; elige las fechas de estreno utilizadas.
 - **Idioma**: Français, English, Deutsch, Italiano o Español, cada uno escrito en su idioma. Por defecto, el de tu dispositivo si está disponible; si no, el francés. Cambia al momento toda la app, el widget y, en Windows, el icono y la notificación. Los títulos de las películas y de los acontecimientos deportivos también siguen el idioma; las canciones y los artistas conservan su nombre.
 

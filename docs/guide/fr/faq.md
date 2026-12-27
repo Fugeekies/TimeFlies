@@ -33,4 +33,4 @@ Clic droit sur son icône dans la barre des tâches › **Quitter**. Fermer la f
 L'installeur n'est pas signé par un éditeur reconnu. Clique sur **Informations complémentaires**, puis **Exécuter quand même**.
 
 **Comment avoir le thème sombre ?**
-Polaroïd et Éphéméride suivent le thème de ton appareil ; le VHS est toujours sombre. Le style se choisit dans [Réglages › Affichage](settings.md#affichage).
+Polaroïd, Éphéméride et Album suivent le thème de ton appareil ; le VHS est toujours sombre. Le style se choisit dans [Réglages › Affichage](settings.md#affichage).

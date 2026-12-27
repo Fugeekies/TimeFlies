@@ -93,6 +93,8 @@ class UpdateSettingsTest {
         assertEquals(DisplayStyle.VHS, repository.state.value.displayStyle)
         update.setDisplayStyle(DisplayStyle.EPHEMERIS)
         assertEquals(DisplayStyle.EPHEMERIS, repository.state.value.displayStyle)
+        update.setDisplayStyle(DisplayStyle.ALBUM)
+        assertEquals(DisplayStyle.ALBUM, repository.state.value.displayStyle)
     }
 
     @Test

@@ -65,7 +65,7 @@ import androidx.glance.unit.ColorProvider as FixedColorProvider
 
 /**
  * The home screen widget (docs/UISpec/AndroidWidget.template.md): the same "coup de vieux" as the Today screen,
- * on a little Polaroïd, VHS label or calendar page (the chosen style), in three sizes. Its state keeps the sheet shown by the "next"
+ * on a little Polaroïd, VHS label, calendar page or album print (the chosen style), in three sizes. Its state keeps the sheet shown by the "next"
  * button and a refresh counter.
  */
 class TimeFliesWidget : GlanceAppWidget() {
@@ -102,6 +102,7 @@ class TimeFliesWidget : GlanceAppWidget() {
                 DisplayStyle.POLAROID -> Handwriting.print(context, sheet.type, sheet.number, sheet.unit)
                 DisplayStyle.VHS -> Handwriting.bitmap(context, sheet.years, VHS_NUMBER_SIZE.value, palette.number, style)
                 DisplayStyle.EPHEMERIS -> Handwriting.bitmap(context, sheet.years, EPHEMERIS_NUMBER_SIZE.value, palette.number, style)
+                DisplayStyle.ALBUM -> Handwriting.onAlbumPrint(context, Handwriting.bitmap(context, sheet.years, ALBUM_NUMBER_SIZE.value, palette.number, style), palette.paper, palette.ink)
             }
         }
         Loaded(content, numbers, style)
@@ -132,11 +133,14 @@ class TimeFliesWidget : GlanceAppWidget() {
                         DisplayStyle.POLAROID -> TextStyle(color = FixedColorProvider(Color(0xFF2B2420)), fontSize = 14.sp, fontWeight = FontWeight.Bold)
                         DisplayStyle.VHS -> TextStyle(color = FixedColorProvider(Color(0xFF1E1828)), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         DisplayStyle.EPHEMERIS -> TextStyle(color = colors.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        DisplayStyle.ALBUM -> TextStyle(color = FixedColorProvider(WidgetPalette.of(false, DisplayStyle.ALBUM).ink), fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     }
                     val specialModifier = when (loaded.style) {
                         DisplayStyle.POLAROID -> GlanceModifier.fillMaxWidth().background(FixedColorProvider(Color(0xFFF0E2B4))).padding(horizontal = 10.dp, vertical = 6.dp)
                         DisplayStyle.VHS -> GlanceModifier.fillMaxWidth().background(FixedColorProvider(Color(0xFFFFFDF6))).padding(horizontal = 10.dp, vertical = 6.dp)
                         DisplayStyle.EPHEMERIS -> GlanceModifier.fillMaxWidth().background(colors.background).padding(horizontal = 10.dp, vertical = 6.dp)
+                        // A slip of white paper stuck on the page, as on Today.
+                        DisplayStyle.ALBUM -> GlanceModifier.fillMaxWidth().background(FixedColorProvider(WidgetPalette.of(false, DisplayStyle.ALBUM).paper)).padding(horizontal = 10.dp, vertical = 6.dp)
                     }
                     Text(it, maxLines = 1, modifier = specialModifier, style = specialStyle)
                     Spacer(GlanceModifier.height(6.dp))
@@ -187,7 +191,8 @@ class TimeFliesWidget : GlanceAppWidget() {
 
     /**
      * The little sheet of the day: a Polaroïd print, the years written by hand on its photo (drawn whole into the
-     * image), or the white label of the VHS tape with the years in magenta, or a calendar page with the years in red.
+     * image), or the white label of the VHS tape with the years in magenta, or a calendar page with the years in red, or
+     * a print of the Album in its corners with the years in red pencil (drawn whole too).
      */
     @Composable
     private fun MiniSheet(sheet: WidgetSheet, number: Bitmap, style: DisplayStyle) {
@@ -195,10 +200,14 @@ class TimeFliesWidget : GlanceAppWidget() {
             Image(ImageProvider(number), contentDescription = sheet.years, modifier = GlanceModifier.width(WidgetPrint.WIDTH.dp).height(WidgetPrint.HEIGHT.dp))
             return
         }
+        if (style == DisplayStyle.ALBUM) {
+            Image(ImageProvider(number), contentDescription = sheet.years)
+            return
+        }
         val paper = when (style) {
             // The white page, dark in the dark theme like the app.
             DisplayStyle.EPHEMERIS -> ColorProvider(WidgetPalette.of(false, style).paper, WidgetPalette.of(true, style).paper)
-            DisplayStyle.POLAROID, DisplayStyle.VHS -> FixedColorProvider(WidgetPalette.of(true, style).paper)
+            DisplayStyle.POLAROID, DisplayStyle.VHS, DisplayStyle.ALBUM -> FixedColorProvider(WidgetPalette.of(true, style).paper)
         }
         Box(
             GlanceModifier.background(paper).cornerRadius(4.dp).padding(horizontal = 8.dp, vertical = 4.dp),
@@ -221,7 +230,7 @@ class TimeFliesWidget : GlanceAppWidget() {
         }
     }
 
-    /** Colours of the chosen style: the Polaroïd and the Éphéméride light or dark following the system, the VHS always dark. */
+    /** Colours of the chosen style: the Polaroïd, the Éphéméride and the Album light or dark following the system, the VHS always dark. */
     private class Colors private constructor(light: WidgetPalette, dark: WidgetPalette) {
         val background = ColorProvider(light.background, dark.background)
         val onBackground = ColorProvider(light.onBackground, dark.onBackground)
@@ -232,11 +241,13 @@ class TimeFliesWidget : GlanceAppWidget() {
             private val polaroid = Colors(WidgetPalette.of(false), WidgetPalette.of(true))
             private val vhs = WidgetPalette.of(true, DisplayStyle.VHS).let { Colors(it, it) }
             private val ephemeris = Colors(WidgetPalette.of(false, DisplayStyle.EPHEMERIS), WidgetPalette.of(true, DisplayStyle.EPHEMERIS))
+            private val album = Colors(WidgetPalette.of(false, DisplayStyle.ALBUM), WidgetPalette.of(true, DisplayStyle.ALBUM))
 
             fun of(style: DisplayStyle): Colors = when (style) {
                 DisplayStyle.POLAROID -> polaroid
                 DisplayStyle.VHS -> vhs
                 DisplayStyle.EPHEMERIS -> ephemeris
+                DisplayStyle.ALBUM -> album
             }
         }
     }
@@ -252,6 +263,9 @@ class TimeFliesWidget : GlanceAppWidget() {
 
         /** Size of the number in Big Shoulders Display on the Éphéméride page. */
         private val EPHEMERIS_NUMBER_SIZE = 34.sp
+
+        /** Same pencil as the Polaroïd, on the print of the Album. */
+        private val ALBUM_NUMBER_SIZE = 30.sp
 
         /** Sheet shown by the "next" button; it grows and is read modulo the number of sheets. */
         val SHEET = intPreferencesKey("sheet")

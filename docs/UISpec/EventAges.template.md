@@ -28,6 +28,12 @@ Comme sur Équivalences, aucune personne n'a de nom à l'écran : chacune a sa s
 #### En Polaroïd : le beau tirage (décision du 27/12/2026, jalon 19)
 * Le bandeau d'Équivalences (« + » rond, « Thèmes : 6 sur 6 » souligné), le nom de chaque famille écrit à la main, et un **mini-Polaroïd** par événement à la place de la pastille. Le reste de la ligne ne change pas.
 
+#### En style Album (décision du 27/12/2026, jalon 20)
+* Maquette : [`EventAgesAlbum.png`](../maquettes/android/EventAgesAlbum.png).
+* Chaque ligne a un petit tirage à gauche ; les âges sont écrits au crayon, chacun dans la couleur de sa personne. Le titre de la famille est une étiquette rouge.
+* Le bouton « i » des sources est au bout de la ligne, à droite (décision du 27/12/2026).
+* Le bandeau n'a pas de carte : âges au crayon et « + » rond en pointillés, puis les écarts à gauche et « Thèmes : 6 sur 6 » souligné à droite. Les résultats d'une recherche sont rangés par famille, chacune sous son étiquette.
+
 #### Sans mois et année de naissance
 * En haut, à la place du bandeau : « Indique ton mois et ton année de naissance pour voir ton âge à chaque événement. », le bouton **« Ouvrir les réglages »** et le bouton secondaire « Choisir des âges » (ton âge à la volée). La recherche et la liste restent utilisables, sans les âges.
 

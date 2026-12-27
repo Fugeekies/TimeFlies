@@ -46,6 +46,12 @@ import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.Event
 import io.github.fugeekies.timeflies.domain.model.SpecialDay
 import io.github.fugeekies.timeflies.domain.model.UpcomingDay
+import io.github.fugeekies.timeflies.ui.album.AlbumAnniversary
+import io.github.fugeekies.timeflies.ui.album.AlbumDaySheet
+import io.github.fugeekies.timeflies.ui.album.AlbumGrid
+import io.github.fugeekies.timeflies.ui.album.AlbumSpecialDay
+import io.github.fugeekies.timeflies.ui.album.EmbossedLabel
+import io.github.fugeekies.timeflies.ui.album.isAlbum
 import io.github.fugeekies.timeflies.ui.components.CenteredText
 import io.github.fugeekies.timeflies.ui.components.isLargeText
 import io.github.fugeekies.timeflies.ui.ephemeris.EphemerisSheet
@@ -103,7 +109,7 @@ private class Develop(val enabled: Boolean, val onDeveloped: () -> Unit)
 private val LocalDevelop = staticCompositionLocalOf { Develop(false) {} }
 
 /**
- * The Today screen (docs/UISpec/Today.template.md), in the chosen style: Polaroïd, VHS tape or Éphéméride page.
+ * The Today screen (docs/UISpec/Today.template.md), in the chosen style: Polaroïd, VHS tape, Éphéméride page or Album page.
  *
  * @param onOpenEvent a card touched: "Quel âge ?" on its event.
  */
@@ -138,7 +144,7 @@ fun TodayContent(shock: DailyShock, wrapUpcoming: Boolean = false, modifier: Mod
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Header(dates.withDayName(shock.today).capitalized())
-            SpecialDayBanner(shock.specialDays)
+            SpecialDayBanner(shock.specialDays, dates.dayAndMonthInFigures(shock.today))
             if (twoColumns) {
                 Row(horizontalArrangement = Arrangement.spacedBy(40.dp)) {
                     Box(Modifier.weight(1f)) { MainSheet(shock, dates) }
@@ -174,18 +180,19 @@ private fun Header(today: String) {
             DisplayStyle.VHS -> Text(stringResource(Res.string.vhs_play), fontFamily = style.section, fontSize = 22.sp, color = VhsYellow, modifier = Modifier.clearAndSetSemantics {})
             // The date is at the top of the calendar page.
             DisplayStyle.EPHEMERIS -> Unit
-            DisplayStyle.POLAROID -> Text(today, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            DisplayStyle.POLAROID, DisplayStyle.ALBUM -> Text(today, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
 
 @Composable
-private fun SpecialDayBanner(specialDays: List<SpecialDay>) {
+private fun SpecialDayBanner(specialDays: List<SpecialDay>, dayAndMonth: String) {
     if (specialDays.isEmpty()) return
     val label = SpecialDayTexts.name(specialDays.first())
     val style = LocalStyle.current
     val colors = MaterialTheme.colorScheme
     when (style.displayStyle) {
+        DisplayStyle.ALBUM -> AlbumSpecialDay(label)
         DisplayStyle.POLAROID -> Surface(
             modifier = Modifier.fillMaxWidth().shadow(4.dp, RoundedCornerShape(3.dp)),
             color = Color(0xFFF0E2B4).copy(alpha = 0.72f),
@@ -222,7 +229,7 @@ private fun SpecialDayBanner(specialDays: List<SpecialDay>) {
         ) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
-                    "08 · 03",
+                    dayAndMonth,
                     style = MaterialTheme.typography.labelSmall,
                     letterSpacing = 2.sp,
                     color = colors.primary,
@@ -309,6 +316,16 @@ private fun Polaroid(anniversary: Anniversary, isToday: Boolean, dates: DateText
             legend = legend, userAgeLine = userAge, description = description, modifier = click,
             tear = develop.enabled, onTorn = develop.onDeveloped,
         )
+        DisplayStyle.ALBUM -> AlbumDaySheet(
+            anniversary,
+            // The date and the age on one line, as on the mock-up; the nature is in the description.
+            legend = listOfNotNull(
+                if (isToday) dates.long(anniversary.eventDate) else legend,
+                userAge?.replaceFirstChar { it.lowercase() }?.removeSuffix("."),
+            ).joinToString(", "),
+            description = description, modifier = click,
+            slide = develop.enabled, onPlaced = develop.onDeveloped,
+        )
     }
 }
 
@@ -329,7 +346,7 @@ private fun Lists(
 ) {
     if (shock.alsoToday.isNotEmpty()) {
         SectionTitle(stringResource(Res.string.also_today))
-        shock.alsoToday.forEach { AnniversaryCard(it, dates) }
+        AnniversaryCards(shock.alsoToday, dates)
     }
     if (shock.upcoming.isNotEmpty()) {
         SectionTitle(stringResource(Res.string.upcoming))
@@ -366,6 +383,8 @@ private fun SectionTitle(text: String) {
             color = style.sectionColor,
             modifier = Modifier.padding(top = 4.dp).semantics { heading(); contentDescription = text },
         )
+        // A red embossed label.
+        DisplayStyle.ALBUM -> EmbossedLabel(text, Modifier.padding(top = 6.dp))
     }
 }
 
@@ -387,7 +406,7 @@ private fun UpcomingDaySection(day: UpcomingDay, dates: DateTexts, expanded: Boo
                     // Written by hand on the Polaroïd, as on the mock-up ("Demain").
                     style = when (LocalStyle.current.displayStyle) {
                         DisplayStyle.POLAROID -> LocalStyle.current.accent(24f)
-                        DisplayStyle.VHS, DisplayStyle.EPHEMERIS -> MaterialTheme.typography.titleMedium
+                        DisplayStyle.VHS, DisplayStyle.EPHEMERIS, DisplayStyle.ALBUM -> MaterialTheme.typography.titleMedium
                     },
                     color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.semantics {
@@ -400,7 +419,30 @@ private fun UpcomingDaySection(day: UpcomingDay, dates: DateTexts, expanded: Boo
                 )
             }
         }
-        if (expanded) day.anniversaries.forEach { AnniversaryCard(it, dates) }
+        if (expanded) AnniversaryCards(day.anniversaries, dates)
+    }
+}
+
+/** The cards of a day, one under the other; on the Album, prints stuck two by two on the page. */
+@Composable
+private fun AnniversaryCards(anniversaries: List<Anniversary>, dates: DateTexts) {
+    if (!isAlbum) {
+        anniversaries.forEach { AnniversaryCard(it, dates) }
+        return
+    }
+    val open = LocalOpenEvent.current
+    AlbumGrid(anniversaries) { anniversary, place, modifier ->
+        val event = anniversary.event
+        val userAge = userAgeText(anniversary.userAge)
+        AlbumAnniversary(
+            anniversary,
+            detail = stringResource(Res.string.kind_and_year, kindLabel(event.kind), anniversary.eventDate.year),
+            userAge = userAge,
+            description = describe(anniversary, dates, userAge),
+            place = place,
+            onClick = { open(event) },
+            modifier = modifier,
+        )
     }
 }
 
@@ -422,7 +464,7 @@ private fun AnniversaryCard(anniversary: Anniversary, dates: DateTexts) {
         shape = RoundedCornerShape(
             when (style.displayStyle) {
                 DisplayStyle.POLAROID, DisplayStyle.VHS -> 10.dp
-                DisplayStyle.EPHEMERIS -> 14.dp
+                DisplayStyle.EPHEMERIS, DisplayStyle.ALBUM -> 14.dp
             },
         ),
         border = BorderStroke(1.dp, colors.outline),

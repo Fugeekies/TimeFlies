@@ -175,6 +175,7 @@
     <string name="style_polaroid">Polaroid</string>
     <string name="style_vhs">VHS</string>
     <string name="style_ephemeris">Calendario de taco</string>
+    <string name="style_album">Álbum</string>
     <string name="settings_region">Región</string>
     <string name="settings_language">Idioma</string>
     <string name="region_fr">Francia</string>

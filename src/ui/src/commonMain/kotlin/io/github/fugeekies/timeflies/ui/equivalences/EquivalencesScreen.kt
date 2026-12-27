@@ -37,6 +37,8 @@ import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.Equivalence
 import io.github.fugeekies.timeflies.domain.model.Event
 import io.github.fugeekies.timeflies.domain.model.Family
+import io.github.fugeekies.timeflies.ui.album.AlbumEquivalence
+import io.github.fugeekies.timeflies.ui.album.isAlbum
 import io.github.fugeekies.timeflies.ui.components.CenteredText
 import io.github.fugeekies.timeflies.ui.components.Message
 import io.github.fugeekies.timeflies.ui.components.ScreenTitle
@@ -88,7 +90,7 @@ fun EquivalencesScreen(
             columns = GridCells.Fixed(columns),
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (isAlbum) 44.dp else 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) { ScreenTitle(stringResource(Res.string.equivalences_title)) }
@@ -134,6 +136,10 @@ private fun EquivalenceCard(card: Equivalence, dates: DateTexts, onClick: () -> 
     val description = buildString {
         append(typeLabel(card.type)).append(". ").append(describeSide(Person.USER, card.user, dates))
         card.others.forEachIndexed { index, side -> append(' ').append(describeSide(Person.other(index), side, dates)) }
+    }
+    if (isAlbum) {
+        AlbumEquivalence(card, dates, description, onClick)
+        return
     }
     if (LocalStyle.current.displayStyle == DisplayStyle.POLAROID) {
         EquivalencePrints(card, dates, description, onClick)

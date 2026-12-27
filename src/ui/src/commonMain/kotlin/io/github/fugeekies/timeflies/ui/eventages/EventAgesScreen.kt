@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
@@ -24,6 +26,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -45,7 +48,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.Event
+import io.github.fugeekies.timeflies.domain.model.Family
 import io.github.fugeekies.timeflies.domain.model.Region
+import io.github.fugeekies.timeflies.ui.album.AlbumLinePrint
+import io.github.fugeekies.timeflies.ui.album.EmbossedLabel
+import io.github.fugeekies.timeflies.ui.album.albumPaper
+import io.github.fugeekies.timeflies.ui.album.isAlbum
 import io.github.fugeekies.timeflies.ui.components.CenteredText
 import io.github.fugeekies.timeflies.ui.components.Message
 import io.github.fugeekies.timeflies.ui.components.ScreenTitle
@@ -112,8 +120,10 @@ fun EventAgesScreen(
         CenteredText(stringResource(Res.string.loading), modifier)
         return
     }
-    // In the Polaroïd style, the themes are in the banner, as on Equivalences.
-    val polaroid = LocalStyle.current.displayStyle == DisplayStyle.POLAROID
+    val album = isAlbum
+    // In the Polaroïd and Album styles, the themes are in the banner, as on Equivalences.
+    val themesInBanner = album || LocalStyle.current.displayStyle == DisplayStyle.POLAROID
+    val themes = @Composable { modifier: Modifier -> ThemesFilter(state.families, onFamily = viewModel::setFamily, onAll = viewModel::setAllFamilies, modifier = modifier) }
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             Modifier.fillMaxSize().widthIn(max = 720.dp),
@@ -125,17 +135,10 @@ fun EventAgesScreen(
                 if (people.reducedMode) {
                     ReducedHeader(onOpenSettings, viewModel::startTemporaryAges)
                 } else {
-                    GenerationsBanner(viewModel, people, footer = { if (polaroid) ThemesFilter(state.families, onFamily = viewModel::setFamily, onAll = viewModel::setAllFamilies) })
+                    GenerationsBanner(viewModel, people, footer = { if (themesInBanner) themes(Modifier) })
                 }
             }
-            if (!polaroid || people.reducedMode) item {
-                ThemesFilter(
-                    state.families,
-                    onFamily = viewModel::setFamily,
-                    onAll = viewModel::setAllFamilies,
-                    modifier = Modifier.padding(top = 8.dp),
-                )
-            }
+            if (!themesInBanner || people.reducedMode) item { themes(Modifier.padding(top = 8.dp)) }
             item {
                 OutlinedTextField(
                     value = state.query,
@@ -152,26 +155,48 @@ fun EventAgesScreen(
                         }
                     },
                     singleLine = true,
+                    shape = if (album) RoundedCornerShape(3.dp) else OutlinedTextFieldDefaults.shape,
+                    colors = if (album) {
+                        OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = MaterialTheme.colorScheme.surface,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                            unfocusedBorderColor = albumPaper.fieldBorder,
+                        )
+                    } else {
+                        OutlinedTextFieldDefaults.colors()
+                    },
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
                 )
             }
-            eventList(state)
+            eventList(state, album)
         }
     }
 }
 
 /** Search results, or every event by family when the query is shorter than 2 characters. */
-private fun LazyListScope.eventList(state: EventAgesUiState) {
+private fun LazyListScope.eventList(state: EventAgesUiState, album: Boolean) {
     val results = state.results
     val byFamily = state.byFamily
     when {
         state.families.isEmpty() -> item { Message(stringResource(Res.string.event_ages_no_themes)) }
         results != null && results.isEmpty() -> item { Message(stringResource(Res.string.event_ages_no_results)) }
+        // The Album also sorts the results by family, each under its label, as on the mock-up.
+        results != null && album -> families(results.groupBy { it.event.family }.toList(), "r", state.region)
         results != null -> items(results, key = { "r:${it.event.id}" }) { LineRow(it, state.region) }
         state.error && byFamily == null -> item { Message(stringResource(Res.string.load_error)) }
         byFamily == null -> item { Message(stringResource(Res.string.loading)) }
-        else -> byFamily.forEach { (family, lines) ->
+        else -> families(byFamily.map { (family, lines) -> family to lines }, "e", state.region)
+    }
+}
+
+/** The lines of each family under its name. */
+private fun LazyListScope.families(byFamily: List<Pair<Family, List<EventLine>>>, prefix: String, region: Region) {
+    byFamily.forEach { (family, lines) ->
             item(key = "f:$family") {
+                if (isAlbum) {
+                    EmbossedLabel(familyLabel(family), Modifier.padding(top = 14.dp, bottom = 8.dp))
+                    return@item
+                }
                 if (LocalStyle.current.displayStyle == DisplayStyle.POLAROID) {
                     Text(
                         familyLabel(family),
@@ -191,8 +216,7 @@ private fun LazyListScope.eventList(state: EventAgesUiState) {
                     )
                 }
             }
-            items(lines, key = { "e:${it.event.id}" }) { LineRow(it, state.region) }
-        }
+            itemsIndexed(lines, key = { _, line -> "$prefix:${line.event.id}" }) { index, line -> LineRow(line, region, index) }
     }
 }
 
@@ -201,7 +225,8 @@ private fun LazyListScope.eventList(state: EventAgesUiState) {
  * 17/11/2026): "👤 6 ans  👤 −14 ans  👤 36 ans".
  */
 @Composable
-private fun LineRow(line: EventLine, region: Region) {
+private fun LineRow(line: EventLine, region: Region, place: Int = 0) {
+    val album = isAlbum
     val colors = MaterialTheme.colorScheme
     val event = line.event
     val polaroid = LocalStyle.current.displayStyle == DisplayStyle.POLAROID
@@ -217,20 +242,20 @@ private fun LineRow(line: EventLine, region: Region) {
     Column {
         Row(
             Modifier.fillMaxWidth().padding(vertical = 8.dp),
-            verticalAlignment = Alignment.Top,
-            horizontalArrangement = Arrangement.spacedBy(if (polaroid) 16.dp else 12.dp),
+            verticalAlignment = if (album) Alignment.CenterVertically else Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(if (album) 18.dp else if (polaroid) 16.dp else 12.dp),
         ) {
-            if (polaroid) {
-                MiniPrint(event.type, printTilt(event.id), Modifier.padding(start = 4.dp, top = 4.dp), width = 50.dp)
-            } else {
-                Box(Modifier.padding(top = 7.dp).size(10.dp).background(LocalStyle.current.familyColors.getValue(event.family), CircleShape))
+            when {
+                album -> AlbumLinePrint(event.type, place)
+                polaroid -> MiniPrint(event.type, printTilt(event.id), Modifier.padding(start = 4.dp, top = 4.dp), width = 50.dp)
+                else -> Box(Modifier.padding(top = 7.dp).size(10.dp).background(LocalStyle.current.familyColors.getValue(event.family), CircleShape))
             }
             Row(Modifier.weight(1f), verticalAlignment = Alignment.Top) {
                 Column(
                     Modifier.weight(1f).clearAndSetSemantics { contentDescription = description },
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
-                    Text(event.shownTitle, style = MaterialTheme.typography.titleMedium, color = colors.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(event.shownTitle, style = MaterialTheme.typography.titleMedium, color = colors.onSurface, maxLines = if (album) 3 else 2, overflow = TextOverflow.Ellipsis)
                     Text(
                         stringResource(Res.string.kind_and_date, kindLabel(event.kind), dates.long(date)),
                         style = MaterialTheme.typography.bodySmall,
@@ -249,7 +274,7 @@ private fun LineRow(line: EventLine, region: Region) {
                 }
             }
         }
-        if (!polaroid) HorizontalDivider(color = colors.outlineVariant)
+        if (!album && !polaroid) HorizontalDivider(color = colors.outlineVariant)
     }
     if (sourceInfoOpen) {
         val uriHandler = LocalUriHandler.current
@@ -279,8 +304,8 @@ private fun String.sourceSite(): String =
 @Composable
 private fun AgeAtEvent(person: Person, years: Int) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        PersonIcon(person, size = 16)
-        Text(signedYearsText(years), style = LocalStyle.current.accent(20f), color = person.color())
+        PersonIcon(person, size = if (isAlbum) 20 else 16)
+        Text(signedYearsText(years), style = LocalStyle.current.accent(if (isAlbum) 26f else 20f), color = person.color())
     }
 }
 

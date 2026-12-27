@@ -36,7 +36,7 @@ import io.github.fugeekies.timeflies.ui.resources.vt323
 import org.jetbrains.compose.resources.Font
 
 /**
- * Tokens of a display style (docs/UI_DESIGN_SPEC.md, § 1 and 2): Polaroïd, VHS or Éphéméride, the layout of the
+ * Tokens of a display style (docs/UI_DESIGN_SPEC.md, § 1 and 2): Polaroïd, VHS, Éphéméride or Album, the layout of the
  * screens being the same in all of them.
  *
  * @property handwriting the hand-written font of the sheet of the day: Caveat on the Polaroïd, Permanent Marker on
@@ -237,6 +237,72 @@ internal val EphemerisDarkExtras = StyleExtras(listOf(Color(0xFFFF5C6C), Color(0
 internal val EphemerisRingLight = Color(0xFFC9C4CF)
 internal val EphemerisRingDark = Color(0xFF4A4452)
 
+// Album, light: a sage green page, red and dark pencils (docs/UI_DESIGN_SPEC.md, § 2, decision of 27/12/2026).
+// The background is the lit centre of the page; [AlbumPage] draws it down to its darker edge.
+internal val AlbumLight: ColorScheme = lightColorScheme(
+    background = Color(0xFFD8DCCB),
+    onBackground = Color(0xFF24261D),
+    surface = Color(0xFFEEF0E6),
+    onSurface = Color(0xFF24261D),
+    surfaceVariant = Color(0xFFEEF0E6),
+    onSurfaceVariant = Color(0xFF474B3C),
+    surfaceContainerLowest = Color(0xFFEEF0E6),
+    surfaceContainerLow = Color(0xFFEEF0E6),
+    surfaceContainer = Color(0xFFEEF0E6),
+    surfaceContainerHigh = Color(0xFFEEF0E6),
+    surfaceContainerHighest = Color(0xFFDDE1D0),
+    primary = Color(0xFF8A2C12),
+    onPrimary = Color(0xFFFFFFFF),
+    // The label of the active tab.
+    secondary = Color(0xFF8A2C12),
+    secondaryContainer = Color(0xFFD3D9C1),
+    onSecondaryContainer = Color(0xFF8A2C12),
+    outline = Color(0xFFA9B094),
+    outlineVariant = Color(0xFFA9B094),
+)
+
+internal val AlbumLightExtras = StyleExtras(listOf(Color(0xFF8E3A10), Color(0xFF0B5A59), Color(0xFF6A3A8C), Color(0xFF45560F)))
+
+// Album, dark: black paper, white and yellow pencils (docs/UI_DESIGN_SPEC.md, § 2).
+internal val AlbumDark: ColorScheme = darkColorScheme(
+    background = Color(0xFF3A332E),
+    onBackground = Color(0xFFF7F1E6),
+    surface = Color(0xFF1B1714),
+    onSurface = Color(0xFFF7F1E6),
+    surfaceVariant = Color(0xFF1B1714),
+    onSurfaceVariant = Color(0xFFCFC3B4),
+    surfaceContainerLowest = Color(0xFF1B1714),
+    surfaceContainerLow = Color(0xFF1B1714),
+    surfaceContainer = Color(0xFF1B1714),
+    surfaceContainerHigh = Color(0xFF2B2521),
+    surfaceContainerHighest = Color(0xFF40372F),
+    primary = Color(0xFFFFD66B),
+    onPrimary = Color(0xFF1B1714),
+    secondary = Color(0xFFFFD66B),
+    secondaryContainer = Color(0xFF443623),
+    onSecondaryContainer = Color(0xFFFFD66B),
+    outline = Color(0xFF40372F),
+    outlineVariant = Color(0xFF40372F),
+)
+
+internal val AlbumDarkExtras = StyleExtras(listOf(Color(0xFFF59A68), Color(0xFF5FCFCC), Color(0xFFCDB0FA), Color(0xFFB9D66E)))
+
+/**
+ * What only the Album draws (docs/UI_DESIGN_SPEC.md, § 1, "Album"): the page darkens from [pageCenter] to
+ * [pageEdge]; the photo corners are [corner] with a thin [cornerFold]; [fieldBorder] outlines the search field.
+ */
+@Immutable
+internal data class AlbumPaper(val pageCenter: Color, val pageEdge: Color, val corner: Color, val cornerFold: Color, val fieldBorder: Color) {
+    companion object {
+        val Light = AlbumPaper(AlbumLight.background, Color(0xFFC6CCB6), Color(0xFF2B2E22), Color(0xFF8D947A), Color(0xFF7A8168))
+        val Dark = AlbumPaper(AlbumDark.background, Color(0xFF25201C), Color(0xFF0F0C0A), Color(0xFF75675A), Color(0xFF8A7C6E))
+    }
+}
+
+/** The red embossed labels of the Album, from top to bottom, with white capitals. */
+internal val AlbumLabelTop = Color(0xFFC7362B)
+internal val AlbumLabelBottom = Color(0xFFA9241B)
+
 /**
  * The photo paper. A Polaroïd stays a light print in both themes, so the handwriting on its frame keeps a dark ink
  * (docs/UI_DESIGN_SPEC.md, § 1).
@@ -249,7 +315,7 @@ internal val VhsLabelInk = Color(0xFF16121F)
 
 /** The VHS has no light version (docs/UI_DESIGN_SPEC.md, § 1): it is always dark. The others follow the system. */
 fun DisplayStyle.isDark(systemDark: Boolean): Boolean = when (this) {
-    DisplayStyle.POLAROID, DisplayStyle.EPHEMERIS -> systemDark
+    DisplayStyle.POLAROID, DisplayStyle.EPHEMERIS, DisplayStyle.ALBUM -> systemDark
     DisplayStyle.VHS -> true
 }
 
@@ -307,6 +373,19 @@ data class WidgetPalette(
                     number = EphemerisLight.primary,
                 )
             }
+            DisplayStyle.ALBUM -> {
+                val scheme = if (dark) AlbumDark else AlbumLight
+                WidgetPalette(
+                    background = scheme.background,
+                    onBackground = scheme.onBackground,
+                    secondary = scheme.onSurfaceVariant,
+                    accent = scheme.primary,
+                    // A little print stuck on the page, white in both themes, with the number in red pencil.
+                    paper = PhotoPaper,
+                    ink = AlbumLight.onSurface,
+                    number = AlbumLight.primary,
+                )
+            }
         }
     }
 }
@@ -353,10 +432,7 @@ fun TimeFliesTheme(
     val dark = style.isDark(darkTheme)
     val (scheme, tokens) = when (style) {
         DisplayStyle.POLAROID -> {
-            val caveat = FontFamily(
-                Font(Res.font.caveat, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
-                Font(Res.font.caveat, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
-            )
+            val caveat = caveatFamily()
             val scheme = if (dark) PolaroidDark else PolaroidLight
             val extras = if (dark) PolaroidDarkExtras else PolaroidLightExtras
             scheme to StyleTokens(
@@ -405,11 +481,35 @@ fun TimeFliesTheme(
                 personColors = extras.personColors,
             )
         }
+        DisplayStyle.ALBUM -> {
+            val caveat = caveatFamily()
+            val scheme = if (dark) AlbumDark else AlbumLight
+            val extras = if (dark) AlbumDarkExtras else AlbumLightExtras
+            scheme to StyleTokens(
+                displayStyle = style,
+                handwriting = caveat,
+                accent = caveat,
+                accentScale = 1f,
+                accentWeight = FontWeight.Bold,
+                // Section titles are white capitals on a red embossed label.
+                section = atkinson,
+                sectionColor = Color.White,
+                familyColors = FamilyColors,
+                personColors = extras.personColors,
+            )
+        }
     }
     CompositionLocalProvider(LocalStyle provides tokens) {
         MaterialTheme(colorScheme = scheme, typography = typography, content = content)
     }
 }
+
+/** Caveat, a variable font: the pencil and the felt pen of the Polaroïd and the Album. */
+@Composable
+private fun caveatFamily() = FontFamily(
+    Font(Res.font.caveat, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+    Font(Res.font.caveat, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
+)
 
 /** The background of a screen: plain, or lit from above its centre when the style has a [StyleTokens.backgroundGlow]. */
 @Composable

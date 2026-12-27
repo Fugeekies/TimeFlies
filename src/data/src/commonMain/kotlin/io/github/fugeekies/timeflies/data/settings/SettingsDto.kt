@@ -21,8 +21,10 @@ import kotlinx.serialization.Serializable
  * ages are forgotten when the app closes and the user's column comes first; an older file still reads, those
  * fields being ignored. Version 8 (milestone 17) added the language of the interface ([language]). Version 9
  * (decision of 20/11/2026) dropped the time of the Windows notification, now sent when TimeFlies starts.
+ * Version 10 added [wrapUpcoming].
  * Version 11 (milestone 19, decision of 27/12/2026) moved the deaths of public figures from `history/world-event` to
  * `history/public-figure-death`: an unticked country of the former stays unticked in the latter ([migratedGroups]).
+ * Version 12 (milestone 20) added the "album" style: an older app reads it as the Polaroïd.
  */
 @Serializable
 internal data class SettingsDto(
@@ -39,7 +41,7 @@ internal data class SettingsDto(
     val releaseCheck: ReleaseCheckDto = ReleaseCheckDto(),
     /** Version 5: paths of the unticked event groups ("music/rap-album-hit/us"). */
     val excludedEventGroups: List<String> = emptyList(),
-    /** Version 6: the display style ("polaroid", "vhs", "ephemeride" since milestone 15); an unknown value falls back to the Polaroïd. */
+    /** Version 6: the display style ("polaroid", "vhs", "ephemeride" since milestone 15, "album" since version 11); an unknown value falls back to the Polaroïd. */
     val style: String = DisplayStyle.POLAROID.id,
     /** Version 8: the language chosen in Settings ("fr", "en", "de", "it", "es"); null or unknown: the system's. */
     val language: String? = null,
@@ -68,7 +70,7 @@ internal data class SettingsDto(
     }
 
     companion object {
-        const val CURRENT_VERSION = 11
+        const val CURRENT_VERSION = 12
         private const val WORLD_EVENTS = "history/world-event/"
         private const val PUBLIC_FIGURE_DEATHS = "history/public-figure-death/"
 

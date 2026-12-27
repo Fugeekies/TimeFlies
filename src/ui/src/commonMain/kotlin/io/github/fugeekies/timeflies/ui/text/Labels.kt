@@ -188,6 +188,9 @@ class DateTexts(
     /** Short date of the lists: "02/11/2011" (docs/UI_DESIGN_SPEC.md, "Langues et formats"). */
     fun short(date: LocalDate): String = fill(patterns.short, date)
 
+    /** Day and month in figures, on the calendar page of an international day: "05 · 12". */
+    fun dayAndMonthInFigures(date: LocalDate): String = fill("{dd} · {mm}", date)
+
     fun dayAndMonth(date: LocalDate): String = fill(patterns.dayAndMonth, date)
 
     fun withDayName(date: LocalDate): String = fill(patterns.withDayName.replace("{date}", patterns.long), date)

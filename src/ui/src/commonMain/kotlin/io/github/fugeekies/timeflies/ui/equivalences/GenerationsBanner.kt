@@ -46,6 +46,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.EquivalenceSide
 import io.github.fugeekies.timeflies.domain.rules.Generations
+import io.github.fugeekies.timeflies.ui.album.AlbumPeopleBanner
+import io.github.fugeekies.timeflies.ui.album.isAlbum
 import io.github.fugeekies.timeflies.ui.resources.Res
 import io.github.fugeekies.timeflies.ui.resources.cancel
 import io.github.fugeekies.timeflies.ui.resources.equivalences_a11y_none
@@ -133,7 +135,15 @@ internal fun GenerationsBanner(
     // In the Polaroïd style, "+" once an age is added, and the themes beside the gap, as on the mock-up (27/12/2026).
     val polaroid = LocalStyle.current.displayStyle == DisplayStyle.POLAROID
 
-    Surface(color = colors.surface, shape = RoundedCornerShape(if (polaroid) 4.dp else 6.dp), shadowElevation = if (polaroid) 3.dp else 1.dp, modifier = Modifier.fillMaxWidth()) {
+    if (isAlbum) {
+        AlbumPeopleBanner(
+            generations,
+            onAge = { index -> ageDialog = if (index == 0) AgeDialog.User else AgeDialog.Other(index - 1) },
+            onAdd = { ageDialog = AgeDialog.Add },
+            onClearTemporary = viewModel::clearTemporaryAges,
+            themes = { Column { footer() } },
+        )
+    } else Surface(color = colors.surface, shape = RoundedCornerShape(if (polaroid) 4.dp else 6.dp), shadowElevation = if (polaroid) 3.dp else 1.dp, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                 BannerAge(Person.USER, generations.userAge ?: 0) { ageDialog = AgeDialog.User }

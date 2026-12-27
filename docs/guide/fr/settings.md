@@ -14,7 +14,8 @@ Chaque réglage est enregistré dès qu'il change, sans bouton à valider.
   - **Polaroïd** (par défaut) : une photo au cadre blanc, avec un décor de la couleur du thème et un dessin pour chaque type d'événement, les âges écrits à la main.
   - **VHS** : une cassette et son étiquette, toujours en sombre.
   - **Éphéméride** : une page de calendrier à arracher, avec le nombre d'années en grand chiffre rouge.
-  - Polaroïd et Éphéméride suivent le thème clair ou sombre de ton appareil.
+  - **Album** : une page d'album de famille, de vieux tirages tenus par des coins photo et annotés au crayon ; papier noir en sombre, vert sauge en clair.
+  - Polaroïd, Éphéméride et Album suivent le thème clair ou sombre de ton appareil.
 - **Région** : France pour l'instant ; elle choisit les dates de sortie utilisées.
 - **Langue** : Français, English, Deutsch, Italiano ou Español, chaque langue écrite dans sa langue. Par défaut, celle de ton appareil si elle est proposée, sinon le français. Elle change aussitôt toute l'application, le widget et, sur Windows, l'icône et la notification. Les titres des films et des événements sportifs suivent aussi la langue ; les chansons et les artistes gardent leur nom.
 

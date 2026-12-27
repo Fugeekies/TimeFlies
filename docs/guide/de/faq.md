@@ -33,4 +33,4 @@ Rechtsklick auf sein Symbol in der Taskleiste › **Beenden**. Das Schließen de
 Das Installationsprogramm ist nicht von einem bekannten Herausgeber signiert. Klicke auf **Weitere Informationen** und dann auf **Trotzdem ausführen**.
 
 **Wie bekomme ich das dunkle Design?**
-Polaroid und Abreißkalender folgen dem Design deines Geräts; VHS ist immer dunkel. Der Stil wird unter [Einstellungen › Anzeige](settings.md#anzeige) gewählt.
+Polaroid, Abreißkalender und Album folgen dem Design deines Geräts; VHS ist immer dunkel. Der Stil wird unter [Einstellungen › Anzeige](settings.md#anzeige) gewählt.

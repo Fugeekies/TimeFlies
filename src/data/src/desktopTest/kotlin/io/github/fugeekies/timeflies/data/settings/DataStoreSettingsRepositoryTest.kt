@@ -76,7 +76,7 @@ class DataStoreSettingsRepositoryTest {
         val text = FileSystem.SYSTEM.read(file) { readUtf8() }
         assertTrue("\"birthYear\": 1991" in text, text)
         assertTrue("\"birthMonth\": 5" in text, text)
-        assertTrue("\"version\": 11" in text, text)
+        assertTrue("\"version\": 12" in text, text)
         assertTrue("\"wrapUpcoming\": false" in text, text)
         // Version 7: the other ages are forgotten when the app closes, nothing of them is written.
         assertTrue("otherAge" !in text && "youngAge" !in text && "equivalencesReversed" !in text, text)
@@ -121,6 +121,9 @@ class DataStoreSettingsRepositoryTest {
         open().update { it.copy(displayStyle = DisplayStyle.EPHEMERIS) }
         assertTrue("\"style\": \"ephemeride\"" in FileSystem.SYSTEM.read(file) { readUtf8() })
         assertEquals(DisplayStyle.EPHEMERIS, open().settings.first().displayStyle)
+        open().update { it.copy(displayStyle = DisplayStyle.ALBUM) }
+        assertTrue("\"style\": \"album\"" in FileSystem.SYSTEM.read(file) { readUtf8() })
+        assertEquals(DisplayStyle.ALBUM, open().settings.first().displayStyle)
         // A version 5 file (before the choice) and an unknown style both get the Polaroïd.
         FileSystem.SYSTEM.write(file) { writeUtf8("""{"version": 5, "onboardingDone": true}""") }
         assertEquals(DisplayStyle.POLAROID, open().settings.first().displayStyle)

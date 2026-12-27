@@ -33,4 +33,4 @@ Clic derecho en su icono de la barra de tareas › **Salir**. Cerrar la ventana 
 El instalador no está firmado por un editor reconocido. Haz clic en **Más información** y luego en **Ejecutar de todas formas**.
 
 **¿Cómo consigo el tema oscuro?**
-Polaroid y Calendario de taco siguen el tema de tu dispositivo; el VHS siempre es oscuro. El estilo se elige en [Ajustes › Visualización](settings.md#visualización).
+Polaroid, Calendario de taco y Álbum siguen el tema de tu dispositivo; el VHS siempre es oscuro. El estilo se elige en [Ajustes › Visualización](settings.md#visualización).
