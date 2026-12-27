@@ -4,7 +4,7 @@ name: Code graph
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/code-graph]
   workflow_dispatch:
 
 concurrency:
@@ -17,7 +17,6 @@ permissions:
 
 jobs:
   graph:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
