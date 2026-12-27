@@ -11,6 +11,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Added
 
+- Skills et agents communs (`shared-*`) pour Claude Code et GitHub Copilot, copiés depuis AI-Tools dans `.claude` : préparer une PR, mettre à jour les dépendances, préparer une version, relire le code, vérifier la documentation.
 - Réglages › À propos : lien vers les releases GitHub et indicateur cliquable quand une version plus récente est connue.
 
 - Aujourd'hui et widget Android : jour sans événement avec une présentation dédiée, sans décaler un événement des jours suivants ; chaque jour suivant devient une ligne pliable avec son nombre d'événements et un simple triangle, pilotée par « Regrouper les événements des jours suivants » dans Réglages › Affichage.
