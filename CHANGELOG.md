@@ -11,6 +11,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Added
 
+- Style d'affichage **Album** (jalon 20), au choix dans Réglages › Affichage, le Polaroïd restant celui par défaut : page d'album en papier noir ou vert sauge selon le thème, vieux tirages dentelés dans leurs coins photo, nombres d'années au crayon et étiquettes rouges, sur tous les écrans et le widget Android. Anniversaires en deux colonnes, jusqu'à 4 photos sur une ligne dans Équivalences, une seule colonne aux grandes tailles de police ; la photo du jour glisse dans ses coins une fois par jour.
 - 89 journées internationales de plus (141 en tout), une par jour au plus, proclamées par l'ONU ou ses agences, et quelques journées européennes les jours restés libres ; dates lues dans Wikidata ou Wikipédia, noms dans les cinq langues.
 - Panneau de débogage dans une version publiée : toucher 7 fois la version dans Réglages › À propos l'affiche, avec tous ses outils, jusqu'à la fermeture de l'application (#52).
 - Hooks Git communs (`.githooks/`, copiés depuis CI-Tools) : secrets, conflits de fusion, gros fichiers et norme Conventional Commits des messages. La CI vérifie aussi le titre des PR.
