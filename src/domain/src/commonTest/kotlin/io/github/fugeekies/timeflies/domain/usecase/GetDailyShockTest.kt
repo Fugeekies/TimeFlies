@@ -61,7 +61,10 @@ class GetDailyShockTest {
     }
 
     @Test
-    fun providesOneSpecialDayPerWeekAcrossTheYear() {
-        assertEquals(52, io.github.fugeekies.timeflies.domain.model.SpecialDay.entries.size)
+    fun providesAtMostOneSpecialDayPerDate() {
+        val days = io.github.fugeekies.timeflies.domain.model.SpecialDay.entries
+        assertEquals(141, days.size)
+        assertEquals(days.size, days.map { it.monthDay }.toSet().size, "one international day per date at most")
+        assertEquals(days.sortedWith(compareBy({ it.monthDay.month }, { it.monthDay.day })), days, "in calendar order, like the names in strings.xml")
     }
 }
