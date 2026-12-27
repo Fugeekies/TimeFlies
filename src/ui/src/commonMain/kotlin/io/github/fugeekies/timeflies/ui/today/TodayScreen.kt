@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -46,8 +47,12 @@ import io.github.fugeekies.timeflies.domain.model.Event
 import io.github.fugeekies.timeflies.domain.model.SpecialDay
 import io.github.fugeekies.timeflies.domain.model.UpcomingDay
 import io.github.fugeekies.timeflies.ui.components.CenteredText
+import io.github.fugeekies.timeflies.ui.components.isLargeText
 import io.github.fugeekies.timeflies.ui.ephemeris.EphemerisSheet
+import io.github.fugeekies.timeflies.ui.polaroid.HandwrittenYears
+import io.github.fugeekies.timeflies.ui.polaroid.MiniPrint
 import io.github.fugeekies.timeflies.ui.polaroid.PolaroidCard
+import io.github.fugeekies.timeflies.ui.polaroid.printTilt
 import io.github.fugeekies.timeflies.ui.resources.Res
 import io.github.fugeekies.timeflies.ui.resources.a11y_anniversary
 import io.github.fugeekies.timeflies.ui.resources.also_today
@@ -61,14 +66,17 @@ import io.github.fugeekies.timeflies.ui.resources.load_error
 import io.github.fugeekies.timeflies.ui.resources.loading
 import io.github.fugeekies.timeflies.ui.resources.nothing_soon
 import io.github.fugeekies.timeflies.ui.resources.nothing_today
+import io.github.fugeekies.timeflies.ui.resources.polaroid_legend
 import io.github.fugeekies.timeflies.ui.resources.upcoming_close
 import io.github.fugeekies.timeflies.ui.resources.upcoming_open
 import io.github.fugeekies.timeflies.ui.resources.upcoming
 import io.github.fugeekies.timeflies.ui.resources.vhs_play
 import io.github.fugeekies.timeflies.ui.resources.will_turn
 import io.github.fugeekies.timeflies.ui.resources.years_count
+import io.github.fugeekies.timeflies.ui.resources.years_unit
 import io.github.fugeekies.timeflies.ui.text.DateTexts
 import io.github.fugeekies.timeflies.ui.text.capitalized
+import io.github.fugeekies.timeflies.ui.text.familyLabel
 import io.github.fugeekies.timeflies.ui.text.kindLabel
 import io.github.fugeekies.timeflies.ui.text.rememberDateTexts
 import io.github.fugeekies.timeflies.ui.text.shownTitle
@@ -157,6 +165,7 @@ private fun Header(today: String) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
         Text(
             stringResource(Res.string.app_name),
+            modifier = Modifier.padding(end = 12.dp),
             style = style.accent(34f),
             color = if (vhs) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground,
         )
@@ -279,13 +288,14 @@ private fun Polaroid(anniversary: Anniversary, isToday: Boolean, dates: DateText
         pluralStringResource(Res.plurals.will_turn, anniversary.years, anniversary.years)
     }
     val userAge = userAgeText(anniversary.userAge)
-    val description = describe(anniversary, dates, userAge)
+    // The Polaroïd no longer writes the theme nor the kind of event (decision of 27/12/2026): they are still read.
+    val description = familyLabel(event.family) + ". " + describe(anniversary, dates, userAge)
     val open = LocalOpenEvent.current
     val develop = LocalDevelop.current
     val click = Modifier.clickable(role = Role.Button) { open(event) }
     when (style.displayStyle) {
         DisplayStyle.POLAROID -> PolaroidCard(
-            anniversary, legend, userAge, description, click,
+            anniversary, polaroidLegend(anniversary, isToday, legend, dates, userAge), description, onClick = { open(event) },
             develop = develop.enabled, onDeveloped = develop.onDeveloped,
         )
         DisplayStyle.VHS -> VhsTape(
@@ -300,6 +310,14 @@ private fun Polaroid(anniversary: Anniversary, isToday: Boolean, dates: DateText
             tear = develop.enabled, onTorn = develop.onDeveloped,
         )
     }
+}
+
+/** "5 décembre 2001, tu avais 10 ans", under the title of the Polaroïd; [legend] ("fêtera ses 25 ans") first when it is not today. */
+@Composable
+private fun polaroidLegend(anniversary: Anniversary, isToday: Boolean, legend: String, dates: DateTexts, userAge: String?): String {
+    val date = if (isToday) dates.long(anniversary.eventDate) else stringResource(Res.string.polaroid_legend, legend, dates.long(anniversary.eventDate))
+    if (userAge == null) return date
+    return stringResource(Res.string.polaroid_legend, date, userAge.removeSuffix(".").replaceFirstChar { it.lowercase() })
 }
 
 @Composable
@@ -359,14 +377,18 @@ private fun UpcomingDaySection(day: UpcomingDay, dates: DateTexts, expanded: Boo
         val closeLabel = stringResource(Res.string.upcoming_close)
         TextButton(onClick = onToggle) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(if (expanded) "▼" else "▶", modifier = Modifier.clearAndSetSemantics {})
+                Text(if (expanded) "▼" else "▶", color = MaterialTheme.colorScheme.primary, modifier = Modifier.clearAndSetSemantics {})
                 Text(
                     stringResource(
                         Res.string.day_and_delay,
                         dates.dayAndMonth(day.date).capitalized(),
                         count,
                     ),
-                    style = MaterialTheme.typography.titleMedium,
+                    // Written by hand on the Polaroïd, as on the mock-up ("Demain").
+                    style = when (LocalStyle.current.displayStyle) {
+                        DisplayStyle.POLAROID -> LocalStyle.current.accent(24f)
+                        DisplayStyle.VHS, DisplayStyle.EPHEMERIS -> MaterialTheme.typography.titleMedium
+                    },
                     color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.semantics {
                         onClick {
@@ -390,20 +412,20 @@ private fun AnniversaryCard(anniversary: Anniversary, dates: DateTexts) {
     val userAge = userAgeText(anniversary.userAge)
     val description = describe(anniversary, dates, userAge)
     val open = LocalOpenEvent.current
-    // Polaroïd: an off-white card with a light shadow. VHS and Éphéméride: a card with a thin border, as on their
-    // mock-ups, without a perforation (docs/UI_DESIGN_SPEC.md, § 1).
-    val bordered = style.displayStyle != DisplayStyle.POLAROID
+    // Polaroïd: no card, a little print. VHS and Éphéméride: a card with a thin border, as on their mock-ups, without a perforation (docs/UI_DESIGN_SPEC.md, § 1).
+    if (style.displayStyle == DisplayStyle.POLAROID) {
+        AnniversaryLine(anniversary, userAge, description) { open(event) }
+        return
+    }
     Surface(
         color = colors.surface,
         shape = RoundedCornerShape(
             when (style.displayStyle) {
-                DisplayStyle.POLAROID -> 6.dp
-                DisplayStyle.VHS -> 10.dp
+                DisplayStyle.POLAROID, DisplayStyle.VHS -> 10.dp
                 DisplayStyle.EPHEMERIS -> 14.dp
             },
         ),
-        shadowElevation = if (bordered) 0.dp else 1.dp,
-        border = if (bordered) BorderStroke(1.dp, colors.outline) else null,
+        border = BorderStroke(1.dp, colors.outline),
         modifier = Modifier
             .fillMaxWidth()
             .clickable(role = Role.Button) { open(event) }
@@ -430,6 +452,48 @@ private fun AnniversaryCard(anniversary: Anniversary, dates: DateTexts) {
                 }
             }
         }
+    }
+}
+
+/**
+ * A line of the lists in the Polaroïd style (docs/UI_DESIGN_SPEC.md, § 1, "Le beau tirage"): the little print, the
+ * title and its details, the number of years by hand on the right, or under the text when the system text is large.
+ */
+@Composable
+private fun AnniversaryLine(anniversary: Anniversary, userAge: String?, description: String, onOpen: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val event = anniversary.event
+    val large = isLargeText()
+    val years: @Composable () -> Unit = {
+        HandwrittenYears(
+            anniversary.years.toString(), pluralStringResource(Res.plurals.years_unit, anniversary.years),
+            size = 38.sp, unitSize = 24.sp, style = TextStyle(color = colors.primary),
+        )
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onOpen)
+            .clearAndSetSemantics {
+                contentDescription = description
+                onClick { onOpen(); true }
+            }
+            .padding(vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        MiniPrint(event.type, printTilt(event.id), Modifier.padding(start = 4.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Text(event.shownTitle, style = MaterialTheme.typography.titleMedium, color = colors.onBackground, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(Res.string.kind_and_year, kindLabel(event.kind), anniversary.eventDate.year),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+            )
+            if (userAge != null) Text(userAge, style = MaterialTheme.typography.bodySmall, color = colors.onBackground)
+            if (large) years()
+        }
+        if (!large) years()
     }
 }
 

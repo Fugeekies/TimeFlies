@@ -5,19 +5,19 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,57 +29,54 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.timeflies.domain.model.Anniversary
 import io.github.fugeekies.timeflies.ui.photo.EventPhoto
-import io.github.fugeekies.timeflies.ui.photo.PhotoWriting
 import io.github.fugeekies.timeflies.ui.resources.Res
-import io.github.fugeekies.timeflies.ui.resources.family_and_year
-import io.github.fugeekies.timeflies.ui.resources.round_chip
+import io.github.fugeekies.timeflies.ui.resources.round_sticker
 import io.github.fugeekies.timeflies.ui.resources.years_unit
-import io.github.fugeekies.timeflies.ui.text.familyLabel
 import io.github.fugeekies.timeflies.ui.text.shownTitle
 import io.github.fugeekies.timeflies.ui.theme.LocalStyle
-import io.github.fugeekies.timeflies.ui.theme.PhotoPaper
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-internal val FrameInk = Color(0xFF2B2420)
-internal val FrameInkSoft = Color(0xFF55493F)
+/** The red round sticker of the round numbers, and its writing. */
+internal val StickerRed = Color(0xFFC8381F)
+internal val StickerInk = Color.White
 
-/** Length of the photo developing, and the parts of it: the colour first, then the writing. */
+/** Length of the photo developing, and the parts of it: the photo first, then the writing. */
 private const val DEVELOP_MILLIS = 1600
-private const val COLOR_PART = 0.7f
+private const val PHOTO_PART = 0.7f
 private const val INK_START = 0.6f
 
 /**
- * A Polaroïd of an anniversary (docs/UI_DESIGN_SPEC.md, § 1), as on the mock-up: an off-white frame for every event
- * (decision of 17/11/2026, the decade colours are gone); the photo keeps the family colour, with the
- * type drawing in the background and the handwritten number of years on top.
+ * The Polaroïd of the day (docs/UI_DESIGN_SPEC.md, § 1, "Le beau tirage"): the photo of the event with the number of
+ * years, the title and the legend written by hand under it, and a red sticker on the corner for a round number. The
+ * theme and the kind of event are not written (decision of 27/12/2026): [description] says them.
  *
- * @param legend handwritten line under the title.
- * @param userAgeLine handwritten line under the legend ("Tu avais 20 ans."), or null when the birth is unknown.
+ * @param legend handwritten line under the title: "5 décembre 2001, tu avais 10 ans".
  * @param description what screen readers say for the whole card.
  */
 @Composable
 fun PolaroidCard(
     anniversary: Anniversary,
     legend: String,
-    userAgeLine: String?,
     description: String,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
     develop: Boolean = false,
     onDeveloped: () -> Unit = {},
 ) {
     val style = LocalStyle.current
     val event = anniversary.event
-    val photoInk = PhotoWriting
 
-    // The photo develops (docs/UI_DESIGN_SPEC.md, "Animation"): the colour rises on the white paper, then the writing.
+    // The photo develops (docs/UI_DESIGN_SPEC.md, "Animation"): it rises on the white paper, then the writing.
     val progress = remember { Animatable(if (develop) 0f else 1f) }
     LaunchedEffect(develop) {
         if (develop) {
@@ -87,70 +84,60 @@ fun PolaroidCard(
             onDeveloped()
         }
     }
-    val photoAlpha = FastOutSlowInEasing.transform((progress.value / COLOR_PART).coerceIn(0f, 1f))
+    val photoAlpha = FastOutSlowInEasing.transform((progress.value / PHOTO_PART).coerceIn(0f, 1f))
     val inkAlpha = ((progress.value - INK_START) / (1f - INK_START)).coerceIn(0f, 1f)
 
-    // The big number is part of the photo: it keeps its size when the system text is enlarged, the photo would not hold it.
-    val density = LocalDensity.current
-    val bigNumber = with(density) { 120.dp.toSp() }
-    val bigNumberLine = with(density) { 110.dp.toSp() }
-    val unitSize = with(density) { 44.dp.toSp() }
-
-    Box(modifier.padding(top = 14.dp, bottom = 6.dp).clearAndSetSemantics { contentDescription = description }) {
-        Column(
-            Modifier
-                .widthIn(max = 340.dp)
-                .rotate(-2.5f)
-                .shadow(10.dp, RoundedCornerShape(2.dp))
-                .background(PhotoPaper)
-                .padding(start = 16.dp, end = 16.dp, top = 16.dp),
-        ) {
-            Box(Modifier.fillMaxWidth().height(236.dp)) {
+    val touches = remember { MutableInteractionSource() }
+    Box(
+        modifier
+            .clickable(touches, indication = null, role = Role.Button, onClick = onClick)
+            .padding(top = 18.dp, bottom = 12.dp)
+            .clearAndSetSemantics { contentDescription = description },
+    ) {
+        Print(tilt = -2f, PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp), Modifier.widthIn(max = 316.dp), elevation = 12.dp, touched = touches) {
+            Box(Modifier.fillMaxWidth().aspectRatio(PHOTO_RATIO)) {
                 EventPhoto(event.type, Modifier.matchParentSize().alpha(photoAlpha), roomForNumber = true)
-                Column(Modifier.matchParentSize().padding(14.dp).alpha(inkAlpha), verticalArrangement = Arrangement.SpaceBetween) {
-                    Text(
-                        stringResource(Res.string.family_and_year, familyLabel(event.family).uppercase(), anniversary.eventDate.year),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = photoInk,
-                        maxLines = 1,
-                    )
-                    Row(verticalAlignment = Alignment.Bottom) {
-                        Text(anniversary.years.toString(), fontFamily = style.handwriting, fontWeight = FontWeight.Bold, fontSize = bigNumber, lineHeight = bigNumberLine, color = photoInk)
-                        Text(
-                            pluralStringResource(Res.plurals.years_unit, anniversary.years),
-                            fontFamily = style.handwriting, fontWeight = FontWeight.Bold, fontSize = unitSize, color = photoInk,
-                            modifier = Modifier.padding(start = 8.dp, bottom = 18.dp),
-                        )
-                    }
-                }
+                PhotoNumber(
+                    anniversary.years.toString(),
+                    pluralStringResource(Res.plurals.years_unit, anniversary.years),
+                    104.dp,
+                    Modifier.align(Alignment.BottomStart).alpha(inkAlpha),
+                )
             }
-            Box(Modifier.fillMaxWidth().alpha(inkAlpha)) {
-                Column(Modifier.padding(top = 12.dp, bottom = 18.dp, start = 4.dp, end = 4.dp)) {
-                    Text(event.shownTitle, fontFamily = style.handwriting, fontWeight = FontWeight.Bold, fontSize = 36.sp, lineHeight = 38.sp, color = FrameInk)
-                    Text(legend, fontFamily = style.handwriting, fontWeight = FontWeight.SemiBold, fontSize = 22.sp, color = FrameInkSoft)
-                    if (userAgeLine != null) {
-                        Text(userAgeLine, fontFamily = style.handwriting, fontWeight = FontWeight.Bold, fontSize = 24.sp, color = FrameInk)
-                    }
-                }
-            }
-        }
-        // Tape holding the photo.
-        Box(Modifier.align(Alignment.TopCenter).offset(y = (-12).dp).rotate(3f).size(width = 86.dp, height = 26.dp).background(Color(0xD9F0E2B4)))
-        if (anniversary.isRound) {
-            Surface(
-                color = MaterialTheme.colorScheme.secondaryContainer,
-                shape = RoundedCornerShape(50),
-                // Sits on the bottom edge of the photo, clear of the handwritten legend.
-                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 10.dp, y = 22.dp).rotate(4f),
-            ) {
+            Column(Modifier.fillMaxWidth().padding(top = 12.dp).alpha(inkAlpha)) {
+                Text(event.shownTitle, fontFamily = style.handwriting, fontWeight = FontWeight.Bold, fontSize = 32.sp, lineHeight = 32.sp, color = FrameInk)
                 Text(
-                    stringResource(Res.string.round_chip),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                    legend, fontFamily = style.handwriting, fontWeight = FontWeight.SemiBold, fontSize = 22.sp, lineHeight = 24.sp, color = FrameInkSoft,
+                    modifier = Modifier.padding(top = 6.dp),
                 )
             }
         }
+        if (anniversary.isRound) RoundSticker(Modifier.align(Alignment.TopEnd).offset(x = 18.dp, y = (-16).dp).alpha(inkAlpha))
     }
 }
 
+/** "chiffre rond !" on a round red sticker. Its writing keeps its size, like the number of the photo. */
+@Composable
+private fun RoundSticker(modifier: Modifier = Modifier) {
+    val density = LocalDensity.current
+    Box(
+        modifier
+            .size(78.dp)
+            .rotate(12f)
+            .shadow(3.dp, CircleShape, clip = false)
+            .background(StickerRed, CircleShape)
+            .padding(3.dp)
+            .border(1.dp, StickerInk.copy(alpha = 0.55f), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            stringResource(Res.string.round_sticker),
+            fontFamily = LocalStyle.current.handwriting,
+            fontWeight = FontWeight.Bold,
+            fontSize = with(density) { 21.dp.toSp() },
+            lineHeight = with(density) { 19.dp.toSp() },
+            color = StickerInk,
+            textAlign = TextAlign.Center,
+        )
+    }
+}

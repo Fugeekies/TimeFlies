@@ -2,6 +2,7 @@ package io.github.fugeekies.timeflies.ui.text
 
 import io.github.fugeekies.timeflies.domain.model.Anniversary
 import io.github.fugeekies.timeflies.domain.model.DailyShock
+import io.github.fugeekies.timeflies.domain.model.EventType
 import io.github.fugeekies.timeflies.domain.model.SpecialDay
 import io.github.fugeekies.timeflies.domain.rules.WidgetSheets
 import io.github.fugeekies.timeflies.ui.resources.Res
@@ -11,6 +12,7 @@ import io.github.fugeekies.timeflies.ui.resources.widget_compact
 import io.github.fugeekies.timeflies.ui.resources.widget_next
 import io.github.fugeekies.timeflies.ui.resources.widget_open_app
 import io.github.fugeekies.timeflies.ui.resources.years_count
+import io.github.fugeekies.timeflies.ui.resources.years_unit
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 
@@ -18,10 +20,11 @@ import org.jetbrains.compose.resources.getString
  * One sheet of the Android widget (docs/UISpec/AndroidWidget.template.md, "Contenu").
  *
  * @property eyebrow "LUNDI 2 NOVEMBRE", the date of today.
- * @property years "15 ans", written by hand on the little Polaroïd.
+ * @property years "15 ans", on the VHS label and the calendar page, and what screen readers say.
  * @property detail "Sortie au cinéma · 2011".
  * @property userAge "Tu avais 20 ans.", or null without the birth month and year.
- * @property eventYear year of the event, for the decade colour of the frame.
+ * @property number "15", and [unit] "ans", smaller: the years written on the photo of the little Polaroïd.
+ * @property type type of the event, for that photo.
  * @property compact the next two anniversaries of the day in one line each (4 × 3 and larger).
  */
 data class WidgetSheet(
@@ -30,7 +33,9 @@ data class WidgetSheet(
     val title: String,
     val detail: String,
     val userAge: String?,
-    val eventYear: Int,
+    val number: String,
+    val unit: String,
+    val type: EventType,
     val compact: List<String>,
 )
 
@@ -61,7 +66,9 @@ object WidgetTexts {
                     title = anniversary.event.shownTitle,
                     detail = getString(Res.string.kind_and_year, getString(kindResource(anniversary.event.kind)), anniversary.eventDate.year),
                     userAge = ShockMessages.userAge(anniversary.userAge),
-                    eventYear = anniversary.eventDate.year,
+                    number = anniversary.years.toString(),
+                    unit = getPluralString(Res.plurals.years_unit, anniversary.years),
+                    type = anniversary.event.type,
                     compact = WidgetSheets.following(shock, index).map { compact(it) },
                 )
             },

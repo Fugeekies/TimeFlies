@@ -12,6 +12,8 @@
     <string name="loading">Loading…</string>
     <string name="load_error">The events could not be read.</string>
     <string name="round_chip">Round number</string>
+    <string name="round_sticker">round\nnumber!</string>
+    <string name="polaroid_legend">%1$s, %2$s</string>
     <string name="vhs_play">▶ PLAY</string>
     <string name="vhs_rec">● REC</string>
     <string name="vhs_label_date">%1$s · SP</string>
@@ -76,6 +78,7 @@
     </plurals>
     <string name="equivalences_gap_none">Less than a year apart</string>
     <string name="equivalences_themes">Themes</string>
+    <string name="themes_link">Themes: %1$d of %2$d</string>
     <plurals name="equivalences_themes_summary">
         <item quantity="one">%1$d theme out of %2$d</item>
         <item quantity="other">%1$d themes out of %2$d</item>

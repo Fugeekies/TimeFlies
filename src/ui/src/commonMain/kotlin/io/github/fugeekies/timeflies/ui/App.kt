@@ -1,6 +1,5 @@
 package io.github.fugeekies.timeflies.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -51,6 +50,7 @@ import io.github.fugeekies.timeflies.ui.settings.SettingsViewModel
 import io.github.fugeekies.timeflies.ui.text.AppLocale
 import io.github.fugeekies.timeflies.ui.text.apply
 import io.github.fugeekies.timeflies.ui.theme.ThemeMode
+import io.github.fugeekies.timeflies.ui.theme.screenBackground
 import io.github.fugeekies.timeflies.ui.theme.TimeFliesIcons
 import io.github.fugeekies.timeflies.ui.theme.TimeFliesTheme
 import io.github.fugeekies.timeflies.ui.theme.isDark
@@ -157,14 +157,14 @@ fun App(
         TimeFliesTheme(style = style, darkTheme = systemDark) {
             when (val current = settings) {
                 // Settings not read yet (a few milliseconds): a plain background rather than a flash of the wrong screen.
-                null -> Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+                null -> Box(Modifier.fillMaxSize().screenBackground())
                 else -> when {
                     current.onboardingDone && filtersInitializedFor != true ->
-                        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+                        Box(Modifier.fillMaxSize().screenBackground())
                     !current.onboardingDone -> {
                         // A screen asked from the tray waits for nothing: the first launch screen comes first.
                         LaunchedEffect(platform.screenRequest) { if (platform.screenRequest != null) platform.onScreenRequestHandled() }
-                        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                        Box(Modifier.fillMaxSize().screenBackground()) {
                             OnboardingScreen(
                                 viewModel { OnboardingViewModel(useCases.completeOnboarding, useCases.getEventGroups, useCases.clock) },
                                 Modifier.fillMaxSize().safeDrawingPadding(),
@@ -234,7 +234,7 @@ private fun MainScreens(
         },
         containerColor = MaterialTheme.colorScheme.background,
     ) {
-        val content = Modifier.fillMaxSize().safeDrawingPadding()
+        val content = Modifier.fillMaxSize().screenBackground().safeDrawingPadding()
         with(useCases) {
             when (current) {
                 Destination.TODAY -> Column(content) {

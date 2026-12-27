@@ -52,6 +52,7 @@ import io.github.fugeekies.timeflies.android.MainActivity
 import io.github.fugeekies.timeflies.android.TimeFliesApplication
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.rules.Generations
+import io.github.fugeekies.timeflies.ui.polaroid.WidgetPrint
 import io.github.fugeekies.timeflies.ui.text.AppLocale
 import io.github.fugeekies.timeflies.ui.text.WidgetContent
 import io.github.fugeekies.timeflies.ui.text.WidgetSheet
@@ -95,13 +96,15 @@ class TimeFliesWidget : GlanceAppWidget() {
         val content = WidgetTexts.of(shock, settings.onboardingDone)
         val style = settings.displayStyle
         val palette = WidgetPalette.of(false, style)
-        // Bungee is much wider than Caveat, Big Shoulders Display much narrower: each its own size for the same room.
-        val size = when (style) {
-            DisplayStyle.POLAROID -> NUMBER_SIZE
-            DisplayStyle.VHS -> VHS_NUMBER_SIZE
-            DisplayStyle.EPHEMERIS -> EPHEMERIS_NUMBER_SIZE
+        val numbers = content.sheets.map { sheet ->
+            // Bungee is much wider than Caveat, Big Shoulders Display much narrower: each its own size for the same room.
+            when (style) {
+                DisplayStyle.POLAROID -> Handwriting.print(context, sheet.type, sheet.number, sheet.unit)
+                DisplayStyle.VHS -> Handwriting.bitmap(context, sheet.years, VHS_NUMBER_SIZE.value, palette.number, style)
+                DisplayStyle.EPHEMERIS -> Handwriting.bitmap(context, sheet.years, EPHEMERIS_NUMBER_SIZE.value, palette.number, style)
+            }
         }
-        Loaded(content, content.sheets.map { Handwriting.bitmap(context, it.years, size.value, palette.number, style) }, style)
+        Loaded(content, numbers, style)
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
@@ -183,16 +186,19 @@ class TimeFliesWidget : GlanceAppWidget() {
     }
 
     /**
-     * The little sheet of the day: a white Polaroïd with the years written by hand, or the
-     * white label of the VHS tape with the years in magenta, or a calendar page with the years in red.
+     * The little sheet of the day: a Polaroïd print, the years written by hand on its photo (drawn whole into the
+     * image), or the white label of the VHS tape with the years in magenta, or a calendar page with the years in red.
      */
     @Composable
     private fun MiniSheet(sheet: WidgetSheet, number: Bitmap, style: DisplayStyle) {
-        val paper: androidx.glance.unit.ColorProvider = when (style) {
-            DisplayStyle.POLAROID -> FixedColorProvider(WidgetPalette.of(false, style).paper)
-            DisplayStyle.VHS -> FixedColorProvider(WidgetPalette.of(true, style).paper)
+        if (style == DisplayStyle.POLAROID) {
+            Image(ImageProvider(number), contentDescription = sheet.years, modifier = GlanceModifier.width(WidgetPrint.WIDTH.dp).height(WidgetPrint.HEIGHT.dp))
+            return
+        }
+        val paper = when (style) {
             // The white page, dark in the dark theme like the app.
             DisplayStyle.EPHEMERIS -> ColorProvider(WidgetPalette.of(false, style).paper, WidgetPalette.of(true, style).paper)
+            DisplayStyle.POLAROID, DisplayStyle.VHS -> FixedColorProvider(WidgetPalette.of(true, style).paper)
         }
         Box(
             GlanceModifier.background(paper).cornerRadius(4.dp).padding(horizontal = 8.dp, vertical = 4.dp),
@@ -240,9 +246,6 @@ class TimeFliesWidget : GlanceAppWidget() {
         val SMALL = DpSize(110.dp, 110.dp)
         val WIDE = DpSize(250.dp, 110.dp)
         val TALL = DpSize(250.dp, 180.dp)
-
-        /** Size of the handwritten number, never under 20 sp like all handwriting (docs/UI_DESIGN_SPEC.md). */
-        private val NUMBER_SIZE = 30.sp
 
         /** Size of the number in Bungee on the VHS label. */
         private val VHS_NUMBER_SIZE = 22.sp
