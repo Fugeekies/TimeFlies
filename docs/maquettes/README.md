@@ -41,6 +41,6 @@ La maquette Réglages montre le choix des trois styles : depuis le jalon 14, il 
 
 ## Icône (décision du 27/12/2026, jalon 18)
 
-Le sablier ailé redessiné, « le relief », à appliquer ([`UI_DESIGN_SPEC.md`](../UI_DESIGN_SPEC.md) § 6). Dessin : [`icone/LogoRelief.svg`](icone/LogoRelief.svg).
+Le sablier ailé redessiné, « le relief », appliqué ([`UI_DESIGN_SPEC.md`](../UI_DESIGN_SPEC.md) § 6). Dessin : [`icone/LogoRelief.svg`](icone/LogoRelief.svg).
 
 ![Nouvelle icône : en grand, ronde pour Android, puis de 48 à 16 px](icone/LogoRelief.png)

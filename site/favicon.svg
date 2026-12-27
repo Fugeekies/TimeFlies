@@ -1,18 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TimeFlies icon, "the winged hourglass" (decision of 15/11/2026, docs/UI_DESIGN_SPEC.md, "Icône").
-     Master drawing on a 108 x 108 grid. This full version (rounded square background, drawing scaled to 0.82)
-     is the one used for Windows (.ico), the window, the repository and the site. The Android adaptive icon
-     reuses the same paths scaled to 0.66, inside the 66 x 66 safe zone (src/androidApp/src/main/res). -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
-  <rect width="108" height="108" rx="24" fill="#3C3489"/>
-  <g transform="translate(54 54) scale(0.82) translate(-54 -54)">
-    <g fill="#EEEDFE">
-      <path d="M30 50 C14 44 8 32 10 22 C20 31 28 34 37 36 Z M30 61 C15 61 7 53 7 43 C17 50 26 51 35 50 Z"/>
-      <path d="M78 50 C94 44 100 32 98 22 C88 31 80 34 71 36 Z M78 61 C93 61 101 53 101 43 C91 50 82 51 73 50 Z"/>
+<!-- TimeFlies icon, "the winged hourglass", version "le relief" (decision of 27/12/2026, docs/UI_DESIGN_SPEC.md, § 6).
+     Master drawing on a 108 x 108 grid, light coming from the left. This full version (rounded square background,
+     drawing scaled to 0.88) is the one used for Windows (.ico), the window, the repository and the site. The Android
+     adaptive icon reuses the same paths at a smaller scale, inside its safe zone (src/androidApp/src/main/res). -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 108 108" width="512" height="512">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#5A4FC0"/>
+      <stop offset="1" stop-color="#2C2570"/>
+    </linearGradient>
+    <!-- The three feathers, from the top one to the bottom one. -->
+    <g id="wing">
+      <path d="M46 40C31 38 19 30 12 18C7 18 5 24 6 30C7 37 11 42 16 45C11 45 9 49 11 53C14 58 19 60 24 60C21 62 21 65 24 67C31 71 40 69 46 65Z" fill="#EEEDFE"/>
+      <path d="M46 54C36 56 26 52 16 45C11 45 9 49 11 53C14 58 19 60 24 60C32 62 40 61 46 58Z" fill="#C4BFF5"/>
+      <path d="M46 62C38 64 31 63 24 60C21 62 21 65 24 67C31 71 40 69 46 65Z" fill="#A39CE6"/>
     </g>
-    <rect x="35" y="17" width="38" height="9" rx="3" fill="#E3A83A"/>
-    <rect x="35" y="82" width="38" height="9" rx="3" fill="#E3A83A"/>
-    <path d="M40 25 H68 C68 42 58 48 58 54 C58 60 68 66 68 83 H40 C40 66 50 60 50 54 C50 48 40 42 40 25 Z" fill="#FBFAF7"/>
-    <path d="M45 32 H63 C61 40 56 44 54 46 C52 44 47 40 45 32 Z M43 81 C44 72 50 68 54 66 C58 68 64 72 65 81 Z" fill="#E3A83A"/>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#background)"/>
+  <g transform="translate(54 54) scale(.88) translate(-54 -54)">
+    <use xlink:href="#wing"/>
+    <use xlink:href="#wing" transform="matrix(-1 0 0 1 108 0)"/>
+    <!-- Glass, then its shaded half. -->
+    <path d="M38 22H70C70 42 59 47 59 54C59 61 70 66 70 86H38C38 66 49 61 49 54C49 47 38 42 38 22Z" fill="#FBFAF7"/>
+    <path d="M54 22H70C70 42 59 47 59 54C59 61 70 66 70 86H54Z" fill="#D9D6F2"/>
+    <!-- Sand, the falling thread, then the shaded half. -->
+    <path d="M44.5 36H63.5C62 43 56 47 54 50C52 47 46 43 44.5 36ZM43 84C43 76 49 71 54 69C59 71 65 76 65 84Z" fill="#E3A83A"/>
+    <path d="M54 49V72" stroke="#E3A83A" stroke-width="2.6"/>
+    <path d="M54 36H63.5C62 43 56 47 54 50ZM54 69C59 71 65 76 65 84H54Z" fill="#C27F1C"/>
+    <!-- Mounts, then their shaded lower edge. -->
+    <rect x="32" y="14" width="44" height="10" rx="4.5" fill="#E3A83A"/>
+    <rect x="32" y="84" width="44" height="10" rx="4.5" fill="#E3A83A"/>
+    <path d="M32 19.5H76A4.5 4.5 0 0 1 71.5 24H36.5A4.5 4.5 0 0 1 32 19.5ZM32 89.5H76A4.5 4.5 0 0 1 71.5 94H36.5A4.5 4.5 0 0 1 32 89.5Z" fill="#B87614"/>
   </g>
 </svg>
