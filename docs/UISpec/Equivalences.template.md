@@ -45,6 +45,12 @@ Le principe de l'épisode : pour une autre personne de l'âge choisi, quels év�
 * Toucher une carte ouvre **« Quel âge ? »** sur l'événement de l'utilisateur (décision du 15/11/2026).
 * Lecture d'écran, une phrase par carte : « Mort d'une icône de la musique. Toi : Barbara, Mort, 24 novembre 1997, 6 ans. Personne 2 : Johnny Hallyday, Mort, 5 décembre 2017, 6 ans. Personne 3 : pas d'équivalent. »
 
+#### En Polaroïd : le beau tirage (décision du 27/12/2026, jalon 19)
+* Maquette : [`EquivalencesPolaroidTirage.png`](../maquettes/android/EquivalencesPolaroidTirage.png), avec un seul âge ajouté.
+* Plus de carte : sous le nom du type, écrit à la main, **un Polaroïd par personne**, légèrement incliné. L'âge est écrit en blanc sur la photo ; sous la photo, le pictogramme de couleur, le titre et la date. Une pastille ⇄ relie les deux tirages.
+* Bandeau plus compact : les âges et un bouton rond « + » sur une ligne, l'écart et « Thèmes : 6 sur 6 » sur la suivante. Le bouton « + » se lit « Ajouter un âge ».
+* **À valider** : la mise en page avec deux ou trois âges ajoutés, et la place des avertissements du bandeau (« Âges temporaires », « Revenir à mes réglages »).
+
 ### Wireframe ASCII (téléphone, trois âges ajoutés)
 ```text
 ┌────────────────────────────────────────┐

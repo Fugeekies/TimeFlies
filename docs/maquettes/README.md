@@ -19,6 +19,14 @@ Décision du 13/11/2026 : la V1 n'a que le style **Polaroïd**, pour ses âges �
 
 Les cadres de la couleur de la décennie, avec leur chiffre écrit à la main (14/11/2026), sont abandonnés : le Polaroïd reprend le cadre blanc cassé de la maquette ci-dessus. La photo garde la couleur de la famille et le dessin au trait du type (détails dans [`UI_DESIGN_SPEC.md`](../UI_DESIGN_SPEC.md) § 1).
 
+### Polaroïd : le beau tirage (décision du 27/12/2026, jalon 19)
+
+Ces maquettes remplaceront le Polaroïd actuel. Journée du samedi 5 décembre 2026, avec de vrais événements de la base.
+
+| Aujourd'hui | Équivalences |
+|---|---|
+| ![Aujourd'hui, beau tirage](android/TodayPolaroidTirage.png) | ![Équivalences, beau tirage](android/EquivalencesPolaroidTirage.png) |
+
 Les écrans ci-dessous sont dessinés en Éphéméride. Leur **mise en page** vaut pour la V1 ; en V1, ils prennent les couleurs du Polaroïd et ses âges manuscrits sur le bandeau de gauche des cartes (voir [`UI_DESIGN_SPEC.md`](../UI_DESIGN_SPEC.md) § 1). Ils ne seront pas redessinés avant le code.
 
 ## Android (mise en page, dessinée en Éphéméride)
