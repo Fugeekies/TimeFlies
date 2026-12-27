@@ -16,11 +16,12 @@ It can be resized freely and picks the layout that fits:
 |---|---|
 | 2 × 2 | the number of years and the title |
 | 4 × 2 | the date, the number of years, the title, its kind and year, your age |
-| 4 × 3 and larger | the same, plus the next two anniversaries |
+| 4 × 3 and larger | the same, plus the next two anniversaries of the day |
 
 - It takes the colours of the chosen style (Polaroid, VHS or Tear-off calendar).
 - **Tapping the widget** opens TimeFlies on Today.
 - The **›** button, bottom right, moves to the next anniversary of the day, then back to the first. It only shows when there are several.
+- It only shows the anniversaries of the day, never those of the next days. If there is none today, it shows "Nothing today. Enjoy it, you are not getting older."
 - Before the first launch, it shows "Open TimeFlies to get started."
 
 ## Updates
