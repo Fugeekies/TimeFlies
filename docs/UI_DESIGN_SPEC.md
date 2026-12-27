@@ -68,13 +68,12 @@ Le Polaroïd garde son esprit, mais la photo ressemble enfin à une photo. Maque
 - **« Chiffre rond »** : une **gommette rouge** ronde (`#C8381F`, texte blanc manuscrit) collée sur le coin en haut à droite du cadre, au lieu de la puce.
 - **Listes** : plus de carte. Chaque ligne a un **mini-Polaroïd** incliné à gauche (décor et dessin de l'événement), le titre et les détails au milieu, le nombre d'années manuscrit à droite.
 - **Fond** : kraft légèrement éclairé au centre (`#F0E8DB` → `#E4D9C9`).
-- **Deux dessins pour les grands événements** : la **mort d'une personnalité** est un buste en grand avec un **bandeau de deuil** noir dans le coin en bas à droite de la photo, par-dessus le buste, jamais en travers de toute la photo ; les autres grands événements sont une **une de journal**. Le globe est abandonné : il faisait penser à Internet.
+- **Deux dessins pour les grands événements** : la **mort d'une personnalité** est un buste en grand avec un **bandeau de deuil** noir dans le coin en bas à droite de la photo, par-dessus le buste, jamais en travers de toute la photo ; les autres grands événements sont une **une de journal**. Un type n'ayant qu'un dessin, ces morts ont leur **type à part**, `public-figure-death` (décision du 27/12/2026, [`EVENTS_DATA.md`](EVENTS_DATA.md), « Grandes figures »). La maquette d'Équivalences date d'avant ce choix : la paire Rosa Parks ↔ élection de Léon XIV n'existera plus. Le globe est abandonné : il faisait penser à Internet.
 
 **À valider avant de coder** :
-1. La mort d'une personnalité et les autres grands événements ont le même type, `world-event`, donc un seul dessin : voir la proposition dans [`EVENTS_DATA.md`](EVENTS_DATA.md), « Deuxième passe », « Grandes figures ».
-2. La maquette n'écrit plus la famille (« CINÉMA · 2001 ») ni la nature (« Sortie au cinéma ») sur la feuille du jour. Les garder quelque part, ou seulement dans la description lue par TalkBack et le Narrateur ?
-3. Équivalences avec deux ou trois âges ajoutés : la maquette ne montre que deux tirages côte à côte.
-4. Le thème sombre, « Quel âge ? », Réglages, le widget et la fenêtre Windows n'ont pas de maquette. Proposition : les tirages restent clairs et seul le fond suit la palette « chambre noire ».
+1. La maquette n'écrit plus la famille (« CINÉMA · 2001 ») ni la nature (« Sortie au cinéma ») sur la feuille du jour. Les garder quelque part, ou seulement dans la description lue par TalkBack et le Narrateur ?
+2. Équivalences avec deux ou trois âges ajoutés : la maquette ne montre que deux tirages côte à côte.
+3. Le thème sombre, « Quel âge ? », Réglages, le widget et la fenêtre Windows n'ont pas de maquette. Proposition : les tirages restent clairs et seul le fond suit la palette « chambre noire ».
 
 Les contrastes du nombre d'années, du dessin et de la gommette sont à ajouter à `ContrastTest`, au point le plus clair du dégradé.
 
