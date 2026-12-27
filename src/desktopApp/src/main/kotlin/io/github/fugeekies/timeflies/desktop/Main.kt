@@ -43,7 +43,8 @@ private val appIcon: Painter by lazy {
 }
 
 fun main(args: Array<String>) {
-    // Debug panel and fake date: `./gradlew :desktopApp:run '-Dtimeflies.debug=true'`, never in the installer.
+    // Debug panel shown from the start: `./gradlew :desktopApp:run '-Dtimeflies.debug=true'`; in the installer, after 7
+    // taps on the version in Settings › À propos, until the app is closed (issue #52).
     val debug = System.getProperty("timeflies.debug") == "true"
     // Launched by Windows at startup: tray icon only, window hidden (docs/UISpec/WindowsTray.template.md).
     val background = WindowsStartup.BACKGROUND_ARGUMENT in args
@@ -156,6 +157,7 @@ fun main(args: Array<String>) {
             App(
                 useCases = graph.useCases,
                 debugTools = graph.debugTools,
+                debugMode = graph.debugMode,
                 // Given by the release build only (desktopApp/build.gradle.kts); null says "version de développement".
                 appVersion = System.getProperty("timeflies.version"),
                 releaseUpdates = graph.releaseUpdates,

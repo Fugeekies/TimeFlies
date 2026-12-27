@@ -24,6 +24,7 @@ import io.github.fugeekies.timeflies.domain.usecase.SearchEvents
 import io.github.fugeekies.timeflies.domain.usecase.SendLaunchNotification
 import io.github.fugeekies.timeflies.domain.usecase.UpdateSettings
 import io.github.fugeekies.timeflies.ui.AppUseCases
+import io.github.fugeekies.timeflies.ui.debug.DebugMode
 import io.github.fugeekies.timeflies.ui.readResourceFile
 import kotlinx.coroutines.flow.first
 import okio.FileSystem
@@ -33,13 +34,15 @@ import okio.Path.Companion.toPath
 /**
  * Composition root of the Windows app: builds the data layer and the use cases once (docs/ARCHITECTURE.md).
  *
- * @param debug launched with `-Dtimeflies.debug=true`: fake date and debug panel (docs/DEVELOPMENT.md).
+ * @param debug launched with `-Dtimeflies.debug=true`: debug panel shown from the start (docs/DEVELOPMENT.md).
  */
 class AppGraph(debug: Boolean) {
     private val log = Logger.withTag("Data")
 
-    private val adjustableClock = if (debug) AdjustableClock(SystemClock()) else null
-    val clock: Clock = adjustableClock ?: SystemClock()
+    // Always adjustable: the debug panel can be shown in a release too, after 7 taps on the version (issue #52).
+    // It follows the system date until the panel sets a fake one, which is never saved.
+    private val adjustableClock = AdjustableClock(SystemClock())
+    val clock: Clock = adjustableClock
 
     private val baseEvents = JsonEventRepository(
         readFile = ::readResourceFile,
@@ -88,7 +91,10 @@ class AppGraph(debug: Boolean) {
     // New versions on GitHub (decision of 16/11/2026); a local build has no version and never asks.
     val releaseUpdates = ReleaseUpdates(GitHubReleases(::httpText), settings, clock, System.getProperty("timeflies.version"))
     val sendLaunchNotification = SendLaunchNotification(getDailyShock, settings, clock)
-    val debugTools: DebugTools? = adjustableClock?.let { DataDebugTools(it, settings, baseEvents) }
+    val debugTools: DebugTools = DataDebugTools(adjustableClock, settings, baseEvents)
+
+    /** The debug panel shown from the start in a debug build, otherwise after 7 taps on the version, for this run. */
+    val debugMode = DebugMode(enabled = debug)
 }
 
 /** `%APPDATA%\TimeFlies`: settings and logs, kept after an uninstall (docs/ARCHITECTURE.md, "Réglages"). */

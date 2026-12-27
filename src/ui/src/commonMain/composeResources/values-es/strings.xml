@@ -117,6 +117,7 @@
     </plurals>
 
     <string name="nav_debug">Depuración</string>
+    <string name="debug_unlocked">Modo de depuración activado hasta que se cierre la aplicación.</string>
     <string name="debug_title">Depuración</string>
     <string name="debug_date">FECHA DE HOY</string>
     <string name="debug_date_system">%1$s (reloj del sistema)</string>

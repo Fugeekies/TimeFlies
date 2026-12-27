@@ -28,6 +28,7 @@ import io.github.fugeekies.timeflies.domain.model.Event
 import io.github.fugeekies.timeflies.domain.model.Family
 import io.github.fugeekies.timeflies.domain.port.DebugTools
 import io.github.fugeekies.timeflies.domain.usecase.ReleaseUpdates
+import io.github.fugeekies.timeflies.ui.debug.DebugMode
 import io.github.fugeekies.timeflies.ui.debug.DebugScreen
 import io.github.fugeekies.timeflies.ui.debug.DebugViewModel
 import io.github.fugeekies.timeflies.ui.equivalences.EquivalencesScreen
@@ -68,7 +69,7 @@ private enum class Destination(val label: StringResource, val icon: ImageVector)
     EQUIVALENCES(Res.string.nav_equivalences, TimeFliesIcons.Compare),
     SETTINGS(Res.string.nav_settings, TimeFliesIcons.Tune),
 
-    /** Debug builds only (docs/DEVELOPMENT.md, "Panneau de débogage"). */
+    /** Debug builds, or after 7 taps on the version (docs/DEVELOPMENT.md, "Panneau de débogage"). */
     DEBUG(Res.string.nav_debug, TimeFliesIcons.Debug),
 }
 
@@ -114,7 +115,9 @@ data class WidgetPinning(val pin: (() -> Unit)?)
  *
  * @param useCases what the screens call, built by the app's composition root.
  * @param appVersion version shown in Settings › À propos; null for a local development build.
- * @param debugTools tools of the debug panel; null in a release, where the panel does not exist.
+ * @param debugTools tools of the debug panel; null where the panel can never be shown (tests, screenshots).
+ * @param debugMode whether the panel is shown: from the start in a debug build, after 7 taps on the version in a
+ *   release (issue #52); by default, shown whenever [debugTools] are given.
  * @param platform what only one platform adds (Windows tray, Android widget).
  * @param releaseUpdates the banner of a new version on Today; null where nothing is looked for (tests, previews).
  */
@@ -123,6 +126,7 @@ fun App(
     useCases: AppUseCases,
     appVersion: String? = null,
     debugTools: DebugTools? = null,
+    debugMode: DebugMode = remember(debugTools) { DebugMode(enabled = debugTools != null) },
     platform: PlatformHooks = PlatformHooks(),
     releaseUpdates: ReleaseUpdates? = null,
 ) {
@@ -168,7 +172,7 @@ fun App(
                         }
                     }
                     else -> MainScreens(
-                        useCases, appVersion, debugTools, platform, releaseUpdates, themeMode,
+                        useCases, appVersion, debugTools, debugMode, platform, releaseUpdates, themeMode,
                         onThemeMode = { themeMode = it },
                         destination = destination,
                         temporaryAges = temporaryAges,
@@ -184,6 +188,7 @@ private fun MainScreens(
     useCases: AppUseCases,
     appVersion: String?,
     debugTools: DebugTools?,
+    debugMode: DebugMode,
     platform: PlatformHooks,
     releaseUpdates: ReleaseUpdates?,
     themeMode: ThemeMode,
@@ -192,6 +197,8 @@ private fun MainScreens(
     temporaryAges: TemporaryAgesStore,
 ) {
     var current by destination
+    val debugEnabled by debugMode.enabled.collectAsStateWithLifecycle()
+    val showDebug = debugTools != null && debugEnabled
     val eventAgesQuery = remember { MutableStateFlow("") }
     LaunchedEffect(platform.windowVisible) {
         if (!platform.windowVisible) {
@@ -216,7 +223,7 @@ private fun MainScreens(
     val openSettings = { current = Destination.SETTINGS }
     NavigationSuiteScaffold(
         navigationSuiteItems = {
-            Destination.entries.filter { it != Destination.DEBUG || debugTools != null }.forEach { destination ->
+            Destination.entries.filter { it != Destination.DEBUG || showDebug }.forEach { destination ->
                 item(
                     selected = destination == current,
                     onClick = { current = destination },
@@ -246,6 +253,8 @@ private fun MainScreens(
                     showWindowsPanel = platform.showWindowsPanel,
                     widget = platform.widget,
                     personalEvents = viewModel { PersonalEventsViewModel(personalEvents, clock, platform.files) },
+                    // The hidden way to the debug panel (issue #52): only while it is not shown yet.
+                    onUnlockDebug = if (debugTools != null && !debugEnabled) debugMode::enable else null,
                 )
                 // Their reduced mode (without birth) also offers ages picked on the fly.
                 Destination.EQUIVALENCES -> EquivalencesScreen(
@@ -261,7 +270,7 @@ private fun MainScreens(
                     onOpenSettings = openSettings,
                     modifier = content,
                 )
-                Destination.DEBUG -> debugTools?.let { tools ->
+                Destination.DEBUG -> debugTools?.takeIf { showDebug }?.let { tools ->
                     DebugScreen(
                         viewModel { DebugViewModel(tools, observeSettings, clock) },
                         themeMode,

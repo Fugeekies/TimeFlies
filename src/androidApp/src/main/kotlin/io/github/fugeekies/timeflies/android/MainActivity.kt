@@ -30,13 +30,14 @@ class MainActivity : ComponentActivity() {
         // Registered now, before the activity starts: the export and import of Settings › Mes événements.
         val files = AndroidFileExchange(this)
         val widget = WidgetPinning(pin = if (WidgetUpdates.canPin(this)) ({ WidgetUpdates.pin(this) }) else null)
-        val refreshWidget = graph.debugTools?.let { { app.scope.launch { WidgetUpdates.refresh(app) }; Unit } }
+        val refreshWidget = { app.scope.launch { WidgetUpdates.refresh(app) }; Unit }
         // At most once a day, on opening the app (never from the widget): a new version on GitHub?
         app.scope.launch { graph.releaseUpdates.checkIfDue() }
         setContent {
             App(
                 useCases = graph.useCases,
                 debugTools = graph.debugTools,
+                debugMode = graph.debugMode,
                 appVersion = BuildConfig.RELEASE_VERSION,
                 releaseUpdates = graph.releaseUpdates,
                 platform = PlatformHooks(
