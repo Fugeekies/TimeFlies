@@ -374,6 +374,7 @@
     <string name="type_us_president_elected">US presidential election</string>
     <string name="type_actor_turned_politician">Actor turned politician</string>
     <string name="type_world_event">Major world event</string>
+    <string name="type_public_figure_death">Death of a public figure</string>
     <string name="type_royal_event">Royal event</string>
 
     <string name="date_long">{d} {m} {y}</string>

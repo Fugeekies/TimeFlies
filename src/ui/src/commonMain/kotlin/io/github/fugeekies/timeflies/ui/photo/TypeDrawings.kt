@@ -71,6 +71,7 @@ internal fun DrawScope.drawTypeDrawing(type: EventType, line: Color, fill: Color
             EventType.US_PRESIDENT_ELECTED -> grid.starBadge(this)
             EventType.ACTOR_TURNED_POLITICIAN -> grid.starAndLectern(this)
             EventType.WORLD_EVENT -> grid.newspaper(this)
+            EventType.PUBLIC_FIGURE_DEATH -> grid.bust(this)
             EventType.ROYAL_EVENT -> grid.crown(this)
             // The user's own events (decision of 19/11/2026)
             EventType.PERSONAL -> grid.heartHome(this)
@@ -429,6 +430,12 @@ private class Grid(val unit: Float, val color: Color, val fill: Color, val pen: 
         box(22f, 38f, 24f, 22f, 1f)
         line(56f, 40f, 68f, 40f); line(56f, 49f, 68f, 49f); line(56f, 58f, 68f, 58f)
         line(22f, 70f, 68f, 70f); line(22f, 80f, 60f, 80f)
+    }
+
+    // Death of a public figure: a large bust; the mourning ribbon is added by the photo.
+    fun bust(scope: DrawScope) = with(scope) {
+        shape(path { m(3f, 93f); q(3f, 53f, 50f, 53f); q(97f, 53f, 97f, 93f); close() })
+        circle(50f, 27f, 20f)
     }
 
     // Royal event: a crown.

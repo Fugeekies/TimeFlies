@@ -55,7 +55,7 @@ Le principe de l'épisode : pour une autre personne de l'âge choisi, quels év�
 * Maquette : [`EquivalencesPolaroidTirage.png`](../maquettes/android/EquivalencesPolaroidTirage.png), avec un seul âge ajouté.
 * Plus de carte : sous le nom du type, écrit à la main, **un Polaroïd par personne**, légèrement incliné. L'âge est écrit en blanc sur la photo ; sous la photo, le pictogramme de couleur, le titre et la date. Une pastille ⇄ relie les deux tirages.
 * Bandeau plus compact : les âges et un bouton rond « + » sur une ligne, l'écart et « Thèmes : 6 sur 6 » sur la suivante. Le bouton « + » se lit « Ajouter un âge ».
-* Avec deux ou trois âges ajoutés, voir plus haut. Les avertissements du bandeau (« Âges temporaires », « Revenir à mes réglages ») restent sous les âges, comme dans les autres styles (décision du 27/12/2026).
+* **À valider** : la mise en page avec deux ou trois âges ajoutés, et la place des avertissements du bandeau (« Âges temporaires », « Revenir à mes réglages »).
 
 ### Wireframe ASCII (téléphone, trois âges ajoutés)
 ```text

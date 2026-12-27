@@ -25,6 +25,9 @@ val PhotoWriting = Color(0xFFFFFDF6)
 /** The brown of the drop shadows and of the darkened edges: an old print never turns pure black. */
 private val PhotoShade = Color(0xFF1A0D05)
 
+/** The ribbon of a mourning portrait. */
+private val MourningBlack = Color(0xFF17110D)
+
 /**
  * A photo drawn by the app for an event of [type]: the scenery of its family, the drawing of its type and the ageing
  * of the print (darkened edges, orange light leak on the left). No picture file, no real work.
@@ -55,7 +58,22 @@ fun DrawScope.drawEventPhoto(type: EventType, roomForNumber: Boolean = false) {
         canvas.restore()
     }
     drawTypeDrawing(type, PhotoLine, colors.dark, topLeft, side)
+    if (type == EventType.PUBLIC_FIGURE_DEATH) drawMourningRibbon(rise = if (roomForNumber) 0.36f else 0.42f)
     drawAgeing()
+}
+
+/**
+ * The black ribbon of a mourning portrait, across the bottom right corner only, never across the whole photo (decision
+ * of 27/12/2026).
+ *
+ * @param rise where it crosses the right edge, from the bottom, as a part of the height: lower when a number is written.
+ */
+private fun DrawScope.drawMourningRibbon(rise: Float) {
+    val fromBottom = size.height * rise
+    val start = Offset(size.width - fromBottom - size.height, size.height * 2f)
+    val end = Offset(size.width + size.height, -fromBottom)
+    drawLine(PhotoLine.copy(alpha = 0.8f), start, end, size.height * 0.21f)
+    drawLine(MourningBlack, start, end, size.height * 0.17f)
 }
 
 /** Where the drawing ends at the latest when it leaves room for the number, as a part of the height of the photo. */
