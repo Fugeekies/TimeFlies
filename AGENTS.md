@@ -44,6 +44,10 @@ Les points marqués **À valider** et les « Questions ouvertes » de ces docume
 - La **CI** (`.github/workflows/ci.yml`) lance les tests, la compilation des deux applications et les benchmarks sur chaque PR prête et sur `main` (décision du 14/11/2026). Les **releases** viennent **à la fin** (jalon 13) : le workflow « Release » (`.github/workflows/release.yml`), lancé à la main, compile l'**APK** Android signée et l'**installeur Windows** Inno Setup (`TimeFlies-X.Y.Z-Setup.exe`, sans WiX, comme LMU-DeltaRacing, décision du 16/11/2026) et les publie dans les Releases.
 - L'APK est signée avec une clé stable, gardée dans les secrets du dépôt, jamais dans le code.
 
+## Graphe du code
+
+La branche [`code-graph`](https://github.com/Fugeekies/TimeFlies/tree/code-graph), générée à chaque changement de `main`, donne les diagrammes des modules (`README.md`) et, pour chaque fichier, ce qu'il déclare (`declares`), utilise (`uses`) et ce qui l'utilise (`used_by`). Avant de modifier du code partagé, chercher ce qui en dépend : `git fetch origin code-graph`, puis `git show FETCH_HEAD:code-graph.json | grep "NomCherché"`. L'analyse est textuelle et date du dernier `main` : vérifier dans le code. Ne jamais modifier cette branche à la main.
+
 ## Règles Git & PR
 
 - **Jamais de commit direct sur `main`** : branche dédiée (`feature/…`, `fix/…`), puis PR.
