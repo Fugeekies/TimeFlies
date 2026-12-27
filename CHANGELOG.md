@@ -11,6 +11,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Added
 
+- Graphe du code (modules, dossiers, dépendances entre fichiers) publié automatiquement sur la branche `code-graph` à chaque changement de `main`, et signalé aux agents IA dans `AGENTS.md`.
 - Skills et agents communs (`shared-*`) pour Claude Code et GitHub Copilot, copiés depuis AI-Tools dans `.claude` : préparer une PR, mettre à jour les dépendances, préparer une version, relire le code, vérifier la documentation.
 - Réglages › À propos : lien vers les releases GitHub et indicateur cliquable quand une version plus récente est connue.
 
