@@ -1,5 +1,6 @@
-package io.github.fugeekies.timeflies.ui.polaroid
+package io.github.fugeekies.timeflies.ui.photo
 
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -12,22 +13,20 @@ import androidx.compose.ui.graphics.drawscope.translate
 import io.github.fugeekies.timeflies.domain.model.EventType
 import kotlin.math.PI
 import kotlin.math.cos
-import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * Line drawing shown faintly inside the Polaroïd photo, one per type (decisions of 14/11/2026 and 17/11/2026,
- * docs/UI_DESIGN_SPEC.md, § 1). Drawn on a 100 × 100 grid: simple shapes, never a logo nor a real work.
+ * The drawing of [type], one per type (docs/UI_DESIGN_SPEC.md, § 1, "Le beau tirage"): thick opaque lines and shapes
+ * filled with the dark shade of the scenery. Drawn on a 100 × 100 grid of [side] pixels from [topLeft]: simple shapes,
+ * never a logo nor a real work.
  *
  * No default case: a new type does not compile until it has its drawing (AGENTS.md).
  */
-fun DrawScope.drawTypeDrawing(type: EventType, color: Color) {
-    val side = min(size.width, size.height) * 0.78f
-    // Top-right of the photo, away from the handwritten number at the bottom left.
-    translate(left = size.width - side - size.width * 0.04f, top = size.height * 0.06f) {
+internal fun DrawScope.drawTypeDrawing(type: EventType, line: Color, fill: Color, topLeft: Offset, side: Float) {
+    translate(left = topLeft.x, top = topLeft.y) {
         val unit = side / 100f
-        val pen = Stroke(width = 3.2f * unit, cap = StrokeCap.Round, join = StrokeJoin.Round)
-        val grid = Grid(unit, color, pen)
+        val pen = Stroke(width = LINE_WIDTH * unit, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val grid = Grid(unit, line, fill, pen)
         when (type) {
             // Series & TV
             EventType.SITCOM_HIT -> grid.sofa(this)
@@ -71,7 +70,8 @@ fun DrawScope.drawTypeDrawing(type: EventType, color: Color) {
             EventType.FRENCH_PRESIDENT_ELECTED -> grid.ballotBox(this)
             EventType.US_PRESIDENT_ELECTED -> grid.starBadge(this)
             EventType.ACTOR_TURNED_POLITICIAN -> grid.starAndLectern(this)
-            EventType.WORLD_EVENT -> grid.globe(this)
+            EventType.WORLD_EVENT -> grid.newspaper(this)
+            EventType.PUBLIC_FIGURE_DEATH -> grid.bust(this)
             EventType.ROYAL_EVENT -> grid.crown(this)
             // The user's own events (decision of 19/11/2026)
             EventType.PERSONAL -> grid.heartHome(this)
@@ -79,8 +79,11 @@ fun DrawScope.drawTypeDrawing(type: EventType, color: Color) {
     }
 }
 
+/** Thickness of the lines, on the 100 × 100 grid: a bold line that still reads on a thumbnail. */
+private const val LINE_WIDTH = 4.4f
+
 /** Helpers drawing on the 100 × 100 grid. */
-private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
+private class Grid(val unit: Float, val color: Color, val fill: Color, val pen: Stroke) {
     fun p(x: Float, y: Float) = Offset(x * unit, y * unit)
     fun s(w: Float, h: Float) = Size(w * unit, h * unit)
     fun path(block: Path.() -> Unit) = Path().apply(block)
@@ -89,54 +92,77 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
     fun Path.q(cx: Float, cy: Float, x: Float, y: Float) = quadraticTo(cx * unit, cy * unit, x * unit, y * unit)
 
     fun DrawScope.line(x1: Float, y1: Float, x2: Float, y2: Float) = drawLine(color, p(x1, y1), p(x2, y2), pen.width, StrokeCap.Round)
-    fun DrawScope.circle(x: Float, y: Float, r: Float) = drawCircle(color, r * unit, p(x, y), style = pen)
+
+    /** A thinner line, for the small details that a full one would fill up (strings of a racket, text of a page). */
+    fun DrawScope.thin(x1: Float, y1: Float, x2: Float, y2: Float) = drawLine(color, p(x1, y1), p(x2, y2), pen.width * 0.62f, StrokeCap.Round)
     fun DrawScope.dot(x: Float, y: Float, r: Float) = drawCircle(color, r * unit, p(x, y))
+
+    /** An open line, never filled. */
     fun DrawScope.stroke(path: Path) = drawPath(path, color, style = pen)
+
+    /** A shape: filled with the dark shade, then outlined. */
+    fun DrawScope.shape(path: Path) {
+        drawPath(path, fill)
+        drawPath(path, color, style = pen)
+    }
+
+    fun DrawScope.circle(x: Float, y: Float, r: Float) {
+        drawCircle(fill, r * unit, p(x, y))
+        drawCircle(color, r * unit, p(x, y), style = pen)
+    }
+
+    fun DrawScope.oval(x: Float, y: Float, w: Float, h: Float) {
+        drawOval(fill, p(x, y), s(w, h))
+        drawOval(color, p(x, y), s(w, h), style = pen)
+    }
+
+    fun DrawScope.box(x: Float, y: Float, w: Float, h: Float, r: Float = 0f) {
+        val corner = CornerRadius(r * unit)
+        drawRoundRect(fill, p(x, y), s(w, h), corner)
+        drawRoundRect(color, p(x, y), s(w, h), corner, style = pen)
+    }
 
     // Blockbuster: a striped popcorn bucket.
     fun popcorn(scope: DrawScope) = with(scope) {
-        stroke(path { m(24f, 42f); l(76f, 42f); l(68f, 94f); l(32f, 94f); close() })
-        line(41f, 42f, 44f, 94f); line(59f, 42f, 56f, 94f)
         listOf(30f to 36f, 42f to 30f, 54f to 32f, 66f to 36f, 37f to 22f, 50f to 18f, 62f to 24f).forEach { (x, y) -> circle(x, y, 8f) }
+        shape(path { m(24f, 42f); l(76f, 42f); l(68f, 94f); l(32f, 94f); close() })
+        line(41f, 42f, 44f, 94f); line(59f, 42f, 56f, 94f)
     }
 
     // Animated feature: a pencil drawing a sparkle.
     fun pencilAndSparkle(scope: DrawScope) = with(scope) {
-        stroke(path { m(20f, 88f); l(26f, 70f); l(70f, 26f); l(82f, 38f); l(38f, 82f); close() })
+        shape(path { m(20f, 88f); l(26f, 70f); l(70f, 26f); l(82f, 38f); l(38f, 82f); close() })
         line(26f, 70f, 38f, 82f); line(64f, 32f, 76f, 44f)
         val star = path {
             m(74f, 58f); q(76f, 70f, 88f, 72f); q(76f, 74f, 74f, 86f); q(72f, 74f, 60f, 72f); q(72f, 70f, 74f, 58f); close()
         }
-        stroke(star)
+        shape(star)
         dot(30f, 22f, 3f); dot(18f, 40f, 2.4f)
     }
 
     // French comedy: comedy and tragedy masks.
     fun theatreMasks(scope: DrawScope) = with(scope) {
-        stroke(path { m(14f, 22f); q(40f, 14f, 58f, 22f); q(60f, 62f, 36f, 70f); q(12f, 62f, 14f, 22f); close() })
+        shape(path { m(14f, 22f); q(40f, 14f, 58f, 22f); q(60f, 62f, 36f, 70f); q(12f, 62f, 14f, 22f); close() })
         line(24f, 34f, 32f, 34f); line(40f, 34f, 48f, 34f)
         stroke(path { m(24f, 48f); q(36f, 60f, 48f, 48f) })
-        stroke(path { m(46f, 40f); q(70f, 30f, 88f, 40f); q(90f, 80f, 66f, 88f); q(48f, 80f, 46f, 60f) })
-        line(58f, 52f, 64f, 50f); line(72f, 50f, 78f, 52f)
-        stroke(path { m(58f, 72f); q(68f, 62f, 78f, 72f) })
+        shape(path { m(62f, 36f); q(76f, 34f, 88f, 40f); q(90f, 80f, 66f, 88f); q(52f, 82f, 48f, 68f) })
+        line(66f, 52f, 71f, 51f); line(76f, 51f, 82f, 53f)
+        stroke(path { m(60f, 74f); q(69f, 64f, 79f, 73f) })
     }
 
     // Saga: a ringed planet among stars.
     fun planetAndStars(scope: DrawScope) = with(scope) {
-        circle(50f, 54f, 20f)
-        stroke(path { m(18f, 64f); q(50f, 34f, 84f, 44f) })
-        stroke(path { m(84f, 44f); q(92f, 50f, 70f, 62f) })
-        stroke(path { m(18f, 64f); q(10f, 72f, 32f, 68f) })
-        listOf(20f to 20f, 80f to 18f, 86f to 84f, 14f to 88f).forEach { (x, y) ->
+        stroke(path {
+            m(31f, 63f); q(12f, 74f, 17f, 65f); q(24f, 54f, 50f, 43f); q(80f, 33f, 85f, 41f); q(88f, 48f, 69f, 58f)
+        })
+        circle(50f, 52f, 21f)
+        listOf(20f to 20f, 80f to 16f, 86f to 82f, 15f to 87f).forEach { (x, y) ->
             line(x - 4f, y, x + 4f, y); line(x, y - 4f, x, y + 4f)
         }
     }
 
-    fun DrawScope.box(x: Float, y: Float, w: Float, h: Float, r: Float = 0f) =
-        drawRoundRect(color, p(x, y), s(w, h), androidx.compose.ui.geometry.CornerRadius(r * unit), style = pen)
-
     /** A five-pointed star centred on (x, y). */
-    fun DrawScope.star(x: Float, y: Float, outer: Float, inner: Float) = stroke(path {
+    fun DrawScope.star(x: Float, y: Float, outer: Float, inner: Float) = shape(path {
         for (i in 0 until 10) {
             val a = -PI / 2 + PI * i / 5
             val r = if (i % 2 == 0) outer else inner
@@ -149,9 +175,9 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
 
     // Personal event: a house with a heart inside.
     fun heartHome(scope: DrawScope) = with(scope) {
-        stroke(path { m(10f, 48f); l(50f, 14f); l(90f, 48f) })
-        stroke(path { m(22f, 40f); l(22f, 90f); l(78f, 90f); l(78f, 40f) })
-        stroke(path { m(50f, 80f); q(26f, 64f, 38f, 54f); q(46f, 48f, 50f, 58f); q(54f, 48f, 62f, 54f); q(74f, 64f, 50f, 80f); close() })
+        shape(path { m(22f, 40f); l(22f, 90f); l(78f, 90f); l(78f, 40f) })
+        shape(path { m(10f, 48f); l(50f, 14f); l(90f, 48f) })
+        shape(path { m(50f, 80f); q(26f, 64f, 38f, 54f); q(46f, 48f, 50f, 58f); q(54f, 48f, 62f, 54f); q(74f, 64f, 50f, 80f); close() })
     }
 
     // Sitcom: the sofa of the living room.
@@ -165,17 +191,15 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
 
     // French series: the Eiffel Tower.
     fun eiffelTower(scope: DrawScope) = with(scope) {
-        stroke(path { m(50f, 8f); q(44f, 50f, 26f, 92f) })
-        stroke(path { m(50f, 8f); q(56f, 50f, 74f, 92f) })
+        shape(path { m(50f, 8f); q(44f, 50f, 26f, 92f); l(38f, 92f); q(50f, 72f, 62f, 92f); l(74f, 92f); q(56f, 50f, 50f, 8f); close() })
         line(41f, 40f, 59f, 40f); line(34f, 64f, 66f, 64f)
-        stroke(path { m(38f, 92f); q(50f, 72f, 62f, 92f) })
         line(50f, 4f, 50f, 8f)
     }
 
     // Reality TV: a camcorder on its tripod, recording.
     fun camcorder(scope: DrawScope) = with(scope) {
         box(12f, 30f, 54f, 36f, 6f)
-        stroke(path { m(66f, 40f); l(88f, 30f); l(88f, 66f); l(66f, 56f) })
+        shape(path { m(66f, 40f); l(88f, 30f); l(88f, 66f); l(66f, 56f) })
         dot(22f, 39f, 3.4f)
         line(39f, 66f, 26f, 92f); line(39f, 66f, 52f, 92f); line(39f, 66f, 39f, 92f)
     }
@@ -185,7 +209,7 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
         circle(32f, 22f, 7f); circle(68f, 22f, 7f)
         circle(50f, 38f, 18f)
         dot(43f, 35f, 2.4f); dot(57f, 35f, 2.4f); dot(50f, 44f, 3f)
-        circle(50f, 76f, 18f)
+        circle(50f, 74f, 18f)
         circle(28f, 70f, 6f); circle(72f, 70f, 6f)
     }
 
@@ -199,9 +223,9 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
     // Death of a music icon: a lit candle.
     fun candle(scope: DrawScope) = with(scope) {
         box(38f, 46f, 24f, 44f, 3f)
-        stroke(path { m(50f, 14f); q(64f, 30f, 50f, 40f); q(36f, 30f, 50f, 14f); close() })
+        shape(path { m(50f, 12f); q(66f, 30f, 50f, 40f); q(34f, 30f, 50f, 12f); close() })
         line(50f, 40f, 50f, 46f)
-        line(32f, 90f, 68f, 90f)
+        line(30f, 90f, 70f, 90f)
     }
 
     // Diva: a stage microphone.
@@ -215,9 +239,9 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
     // Boy band: three faces side by side.
     fun threeFaces(scope: DrawScope) = with(scope) {
         circle(24f, 44f, 9f); circle(76f, 44f, 9f); circle(50f, 34f, 10f)
-        stroke(path { m(8f, 80f); q(24f, 56f, 40f, 80f) })
-        stroke(path { m(60f, 80f); q(76f, 56f, 92f, 80f) })
-        stroke(path { m(32f, 76f); q(50f, 46f, 68f, 76f) })
+        shape(path { m(8f, 80f); q(24f, 56f, 40f, 80f); close() })
+        shape(path { m(60f, 80f); q(76f, 56f, 92f, 80f); close() })
+        shape(path { m(32f, 76f); q(50f, 46f, 68f, 76f); close() })
     }
 
     // Rap album: a boombox.
@@ -243,7 +267,7 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
 
     // World Cup: a trophy cup.
     fun trophy(scope: DrawScope) = with(scope) {
-        stroke(path { m(30f, 14f); l(70f, 14f); q(70f, 54f, 50f, 58f); q(30f, 54f, 30f, 14f); close() })
+        shape(path { m(30f, 14f); l(70f, 14f); q(70f, 54f, 50f, 58f); q(30f, 54f, 30f, 14f); close() })
         stroke(path { m(30f, 22f); q(12f, 22f, 16f, 36f); q(20f, 46f, 33f, 44f) })
         stroke(path { m(70f, 22f); q(88f, 22f, 84f, 36f); q(80f, 46f, 67f, 44f) })
         line(50f, 58f, 50f, 72f)
@@ -253,26 +277,25 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
 
     // Olympic Games: the torch and its flame.
     fun torch(scope: DrawScope) = with(scope) {
-        stroke(path { m(36f, 48f); l(64f, 48f); l(54f, 92f); l(46f, 92f); close() })
+        shape(path { m(36f, 48f); l(64f, 48f); l(54f, 92f); l(46f, 92f); close() })
         line(32f, 48f, 68f, 48f)
-        stroke(path { m(50f, 8f); q(70f, 26f, 60f, 42f); l(40f, 42f); q(30f, 26f, 50f, 8f); close() })
+        shape(path { m(50f, 8f); q(70f, 26f, 60f, 42f); l(40f, 42f); q(30f, 26f, 50f, 8f); close() })
         stroke(path { m(50f, 24f); q(58f, 34f, 50f, 42f); q(42f, 34f, 50f, 24f) })
     }
-
 
     // World Cup win (other nations): the champion's star inside a laurel wreath.
     fun laurelStar(scope: DrawScope) = with(scope) {
         star(50f, 44f, 16f, 7f)
         stroke(path { m(46f, 88f); q(14f, 76f, 18f, 30f) })
         stroke(path { m(54f, 88f); q(86f, 76f, 82f, 30f) })
-        listOf(18f to 40f, 20f to 54f, 26f to 67f, 36f to 79f).forEach { (x, y) -> drawOval(color, p(x - 9f, y - 4f), s(9f, 6f), style = pen) }
-        listOf(82f to 40f, 80f to 54f, 74f to 67f, 64f to 79f).forEach { (x, y) -> drawOval(color, p(x, y - 4f), s(9f, 6f), style = pen) }
+        listOf(18f to 40f, 20f to 54f, 26f to 67f, 36f to 79f).forEach { (x, y) -> oval(x - 9f, y - 4f, 9f, 6f) }
+        listOf(82f to 40f, 80f to 54f, 74f to 67f, 64f to 79f).forEach { (x, y) -> oval(x, y - 4f, 9f, 6f) }
     }
     // Grand Slam tennis: a racket with its strings, and a ball.
     fun racketAndBall(scope: DrawScope) = with(scope) {
-        drawOval(color, p(18f, 10f), s(44f, 54f), style = pen)
-        line(30f, 16f, 30f, 58f); line(40f, 11f, 40f, 63f); line(50f, 16f, 50f, 58f)
-        line(22f, 26f, 58f, 26f); line(19f, 37f, 61f, 37f); line(22f, 48f, 58f, 48f)
+        oval(18f, 10f, 44f, 54f)
+        thin(30f, 16f, 30f, 58f); thin(40f, 11f, 40f, 63f); thin(50f, 16f, 50f, 58f)
+        thin(22f, 26f, 58f, 26f); thin(19f, 37f, 61f, 37f); thin(22f, 48f, 58f, 48f)
         line(40f, 64f, 40f, 72f)
         box(35f, 72f, 10f, 22f, 3f)
         circle(76f, 76f, 10f)
@@ -282,7 +305,7 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
     // Tour de France win: a racing bicycle.
     fun bicycle(scope: DrawScope) = with(scope) {
         circle(24f, 68f, 18f); circle(76f, 68f, 18f)
-        stroke(path { m(24f, 68f); l(42f, 40f); l(68f, 40f); l(50f, 68f); close() })
+        shape(path { m(24f, 68f); l(42f, 40f); l(68f, 40f); l(50f, 68f); close() })
         line(50f, 68f, 38f, 30f); line(32f, 30f, 44f, 30f)
         line(68f, 40f, 76f, 68f); line(68f, 40f, 66f, 30f); line(62f, 30f, 72f, 28f)
         dot(50f, 68f, 3f)
@@ -336,7 +359,7 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
 
     // Video game phenomenon: an arcade joystick.
     fun arcadeStick(scope: DrawScope) = with(scope) {
-        stroke(path { m(16f, 68f); l(84f, 68f); l(90f, 90f); l(10f, 90f); close() })
+        shape(path { m(16f, 68f); l(84f, 68f); l(90f, 90f); l(10f, 90f); close() })
         line(50f, 68f, 50f, 34f)
         circle(50f, 24f, 11f)
         dot(28f, 80f, 3.4f); dot(72f, 80f, 3.4f)
@@ -354,7 +377,7 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
     fun heartBubble(scope: DrawScope) = with(scope) {
         box(12f, 14f, 76f, 56f, 14f)
         stroke(path { m(30f, 69f); l(24f, 88f); l(46f, 70f) })
-        stroke(path { m(50f, 58f); q(28f, 44f, 35f, 33f); q(43f, 24f, 50f, 34f); q(57f, 24f, 65f, 33f); q(72f, 44f, 50f, 58f); close() })
+        shape(path { m(50f, 58f); q(28f, 44f, 35f, 33f); q(43f, 24f, 50f, 34f); q(57f, 24f, 65f, 33f); q(72f, 44f, 50f, 58f); close() })
     }
 
     // Software and digital services: a generic desktop window.
@@ -387,30 +410,37 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
     fun starBadge(scope: DrawScope) = with(scope) {
         circle(50f, 40f, 26f)
         star(50f, 40f, 15f, 6.5f)
-        stroke(path { m(38f, 63f); l(30f, 92f); l(40f, 86f); l(46f, 94f); l(48f, 66f) })
-        stroke(path { m(62f, 63f); l(70f, 92f); l(60f, 86f); l(54f, 94f); l(52f, 66f) })
+        stroke(path { m(38f, 63f); l(30f, 87f); l(40f, 81f); l(46f, 89f); l(48f, 66f) })
+        stroke(path { m(62f, 63f); l(70f, 87f); l(60f, 81f); l(54f, 89f); l(52f, 66f) })
     }
 
     // Actor turned politician: a film star above a speaker's lectern.
     fun starAndLectern(scope: DrawScope) = with(scope) {
         star(50f, 24f, 16f, 7f)
-        stroke(path { m(24f, 52f); l(76f, 52f); l(72f, 46f); l(28f, 46f); close() })
-        stroke(path { m(32f, 52f); l(68f, 52f); l(62f, 92f); l(38f, 92f); close() })
+        shape(path { m(24f, 52f); l(76f, 52f); l(72f, 46f); l(28f, 46f); close() })
+        shape(path { m(32f, 52f); l(68f, 52f); l(62f, 92f); l(38f, 92f); close() })
         line(30f, 92f, 70f, 92f)
     }
 
-    // Major world event: a globe.
-    fun globe(scope: DrawScope) = with(scope) {
-        circle(50f, 50f, 36f)
-        drawOval(color, p(36f, 14f), s(28f, 72f), style = pen)
-        line(14f, 50f, 86f, 50f)
-        stroke(path { m(20f, 32f); q(50f, 40f, 80f, 32f) })
-        stroke(path { m(20f, 68f); q(50f, 60f, 80f, 68f) })
+    // Major world event: the front page of a newspaper (the globe looked like the Internet, decision of 27/12/2026).
+    fun newspaper(scope: DrawScope) = with(scope) {
+        shape(path { m(78f, 30f); l(90f, 30f); l(90f, 82f); q(90f, 92f, 81f, 92f); q(74f, 92f, 74f, 82f); close() })
+        shape(path { m(12f, 10f); l(78f, 10f); l(78f, 82f); q(78f, 92f, 84f, 92f); l(20f, 92f); q(12f, 92f, 12f, 84f); close() })
+        drawLine(color, p(23f, 24f), p(67f, 24f), 8f * unit, StrokeCap.Round)
+        box(22f, 38f, 24f, 22f, 1f)
+        line(56f, 40f, 68f, 40f); line(56f, 49f, 68f, 49f); line(56f, 58f, 68f, 58f)
+        line(22f, 70f, 68f, 70f); line(22f, 80f, 60f, 80f)
+    }
+
+    // Death of a public figure: a large bust; the mourning ribbon is added by the photo.
+    fun bust(scope: DrawScope) = with(scope) {
+        shape(path { m(3f, 93f); q(3f, 53f, 50f, 53f); q(97f, 53f, 97f, 93f); close() })
+        circle(50f, 27f, 20f)
     }
 
     // Royal event: a crown.
     fun crown(scope: DrawScope) = with(scope) {
-        stroke(path { m(14f, 72f); l(18f, 32f); l(36f, 54f); l(50f, 24f); l(64f, 54f); l(82f, 32f); l(86f, 72f); close() })
+        shape(path { m(14f, 72f); l(18f, 32f); l(36f, 54f); l(50f, 24f); l(64f, 54f); l(82f, 32f); l(86f, 72f); close() })
         box(14f, 72f, 72f, 14f, 3f)
         dot(18f, 27f, 3.4f); dot(50f, 19f, 3.4f); dot(82f, 27f, 3.4f)
         dot(50f, 79f, 3f)
@@ -418,15 +448,18 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
 
     // Drama series: an old television.
     fun television(scope: DrawScope) = with(scope) {
-        drawRoundRect(color, p(14f, 36f), s(72f, 50f), androidx.compose.ui.geometry.CornerRadius(8f * unit), style = pen)
-        drawRoundRect(color, p(22f, 44f), s(46f, 34f), androidx.compose.ui.geometry.CornerRadius(6f * unit), style = pen)
+        box(14f, 36f, 72f, 50f, 8f)
+        box(22f, 44f, 46f, 34f, 6f)
         dot(77f, 52f, 3f); dot(77f, 66f, 3f)
         line(50f, 36f, 36f, 14f); line(50f, 36f, 66f, 16f)
     }
 
-    // Pop album: a vinyl record.
+    // Pop album: a vinyl record, the light catching its grooves.
     fun vinyl(scope: DrawScope) = with(scope) {
-        circle(50f, 52f, 36f); circle(50f, 52f, 26f); circle(50f, 52f, 12f); dot(50f, 52f, 3f)
+        circle(50f, 50f, 38f)
+        stroke(path { m(24f, 44f); q(29f, 28f, 44f, 24f) }); stroke(path { m(76f, 56f); q(71f, 72f, 56f, 76f) })
+        dot(50f, 50f, 15f)
+        drawCircle(fill, 4f * unit, p(50f, 50f))
     }
 
     // Football star: a ball.
@@ -441,7 +474,7 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
             }
             close()
         }
-        stroke(pentagon)
+        shape(pentagon)
         for (i in 0 until 5) {
             val a = -PI / 2 + 2 * PI * i / 5
             line(50f + 12f * cos(a).toFloat(), 52f + 12f * sin(a).toFloat(), 50f + 34f * cos(a).toFloat(), 52f + 34f * sin(a).toFloat())
@@ -450,7 +483,7 @@ private class Grid(val unit: Float, val color: Color, val pen: Stroke) {
 
     // Nintendo console: a game controller.
     fun controller(scope: DrawScope) = with(scope) {
-        stroke(path { m(28f, 36f); l(72f, 36f); q(92f, 36f, 90f, 66f); q(88f, 82f, 74f, 72f); l(66f, 62f); l(34f, 62f); l(26f, 72f); q(12f, 82f, 10f, 66f); q(8f, 36f, 28f, 36f); close() })
+        shape(path { m(28f, 36f); l(72f, 36f); q(92f, 36f, 90f, 66f); q(88f, 82f, 74f, 72f); l(66f, 62f); l(34f, 62f); l(26f, 72f); q(12f, 82f, 10f, 66f); q(8f, 36f, 28f, 36f); close() })
         line(24f, 50f, 36f, 50f); line(30f, 44f, 30f, 56f)
         dot(66f, 46f, 3.4f); dot(74f, 54f, 3.4f)
     }

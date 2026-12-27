@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.Event
 import io.github.fugeekies.timeflies.domain.model.Region
 import io.github.fugeekies.timeflies.ui.components.CenteredText
@@ -54,6 +55,8 @@ import io.github.fugeekies.timeflies.ui.equivalences.PersonIcon
 import io.github.fugeekies.timeflies.ui.equivalences.ThemesFilter
 import io.github.fugeekies.timeflies.ui.equivalences.color
 import io.github.fugeekies.timeflies.ui.equivalences.spokenName
+import io.github.fugeekies.timeflies.ui.polaroid.MiniPrint
+import io.github.fugeekies.timeflies.ui.polaroid.printTilt
 import io.github.fugeekies.timeflies.ui.resources.Res
 import io.github.fugeekies.timeflies.ui.resources.equivalences_choose_ages
 import io.github.fugeekies.timeflies.ui.resources.event_ages_a11y_line
@@ -109,6 +112,8 @@ fun EventAgesScreen(
         CenteredText(stringResource(Res.string.loading), modifier)
         return
     }
+    // In the Polaroïd style, the themes are in the banner, as on Equivalences.
+    val polaroid = LocalStyle.current.displayStyle == DisplayStyle.POLAROID
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             Modifier.fillMaxSize().widthIn(max = 720.dp),
@@ -120,10 +125,10 @@ fun EventAgesScreen(
                 if (people.reducedMode) {
                     ReducedHeader(onOpenSettings, viewModel::startTemporaryAges)
                 } else {
-                    GenerationsBanner(viewModel, people)
+                    GenerationsBanner(viewModel, people, footer = { if (polaroid) ThemesFilter(state.families, onFamily = viewModel::setFamily, onAll = viewModel::setAllFamilies) })
                 }
             }
-            item {
+            if (!polaroid || people.reducedMode) item {
                 ThemesFilter(
                     state.families,
                     onFamily = viewModel::setFamily,
@@ -167,6 +172,15 @@ private fun LazyListScope.eventList(state: EventAgesUiState) {
         byFamily == null -> item { Message(stringResource(Res.string.loading)) }
         else -> byFamily.forEach { (family, lines) ->
             item(key = "f:$family") {
+                if (LocalStyle.current.displayStyle == DisplayStyle.POLAROID) {
+                    Text(
+                        familyLabel(family),
+                        style = LocalStyle.current.accent(26f),
+                        color = LocalStyle.current.sectionColor,
+                        modifier = Modifier.padding(top = 12.dp).semantics { heading() },
+                    )
+                    return@item
+                }
                 Row(Modifier.padding(top = 12.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Box(Modifier.size(10.dp).background(LocalStyle.current.familyColors.getValue(family), CircleShape))
                     Text(
@@ -190,6 +204,7 @@ private fun LazyListScope.eventList(state: EventAgesUiState) {
 private fun LineRow(line: EventLine, region: Region) {
     val colors = MaterialTheme.colorScheme
     val event = line.event
+    val polaroid = LocalStyle.current.displayStyle == DisplayStyle.POLAROID
     var sourceInfoOpen by remember(event.id) { mutableStateOf(false) }
     val date = line.ages?.date ?: event.dateFor(region)
     val dates = rememberDateTexts()
@@ -203,9 +218,13 @@ private fun LineRow(line: EventLine, region: Region) {
         Row(
             Modifier.fillMaxWidth().padding(vertical = 8.dp),
             verticalAlignment = Alignment.Top,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (polaroid) 16.dp else 12.dp),
         ) {
-            Box(Modifier.padding(top = 7.dp).size(10.dp).background(LocalStyle.current.familyColors.getValue(event.family), CircleShape))
+            if (polaroid) {
+                MiniPrint(event.type, printTilt(event.id), Modifier.padding(start = 4.dp, top = 4.dp), width = 50.dp)
+            } else {
+                Box(Modifier.padding(top = 7.dp).size(10.dp).background(LocalStyle.current.familyColors.getValue(event.family), CircleShape))
+            }
             Row(Modifier.weight(1f), verticalAlignment = Alignment.Top) {
                 Column(
                     Modifier.weight(1f).clearAndSetSemantics { contentDescription = description },
@@ -230,7 +249,7 @@ private fun LineRow(line: EventLine, region: Region) {
                 }
             }
         }
-        HorizontalDivider(color = colors.outlineVariant)
+        if (!polaroid) HorizontalDivider(color = colors.outlineVariant)
     }
     if (sourceInfoOpen) {
         val uriHandler = LocalUriHandler.current

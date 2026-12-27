@@ -25,6 +25,12 @@
 * **Aucun anniversaire aujourd'hui** : la feuille affiche le premier anniversaire des 7 jours suivants, avec l'eyebrow « DANS 3 JOURS · JEUDI 5 NOVEMBRE » et « fêtera ses 25 ans » sous le titre au lieu de la nature seule.
 * **Aucun anniversaire dans les 7 jours** (base trop pauvre) : la feuille affiche « Rien aujourd'hui. Profite, tu ne vieillis pas. » Ce cas ne devrait pas arriver avec la base complète.
 
+#### En Polaroïd : le beau tirage (décision du 27/12/2026, jalon 19)
+* Maquette : [`TodayPolaroidTirage.png`](../maquettes/android/TodayPolaroidTirage.png) ; détails dans [`UI_DESIGN_SPEC.md`](../UI_DESIGN_SPEC.md) § 1, « Le beau tirage ».
+* Photo avec décor de la famille et dessin du type, nombre d'années en blanc en bas à gauche, gommette rouge « chiffre rond ! » sur le coin du cadre. Sous la photo, le titre, puis « 5 décembre 2001, tu avais 10 ans » à la main ; sans date de naissance, la date seule.
+* **Ni la famille ni la nature** ne sont écrites sur la feuille (décision du 27/12/2026) ; la description lue par TalkBack et le Narrateur les donne toujours : « Cinéma. Harry Potter à l'école des sorciers, sortie au cinéma… ».
+* Dans les listes du jour et des jours suivants, un mini-Polaroïd par événement, le nombre d'années à droite (sous le texte quand celui du système dépasse 130 %). Les listes gardent la nature et l'année. Le contenu, l'ordre et les gestes ne changent pas.
+
 #### « Aussi aujourd'hui »
 * Liste des autres anniversaires du jour, dans le même ordre, en cartes compactes : nombre d'années (`15 ans`) en `primary`, titre, nature · année, « Tu avais N ans ».
 * Masquée s'il n'y en a pas d'autre.

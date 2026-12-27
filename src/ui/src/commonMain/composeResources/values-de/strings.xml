@@ -12,6 +12,8 @@
     <string name="loading">Wird geladen…</string>
     <string name="load_error">Die Ereignisse konnten nicht gelesen werden.</string>
     <string name="round_chip">Runde Zahl</string>
+    <string name="round_sticker">runde\nZahl!</string>
+    <string name="polaroid_legend">%1$s, %2$s</string>
     <string name="vhs_play">▶ PLAY</string>
     <string name="vhs_rec">● REC</string>
     <string name="vhs_label_date">%1$s · SP</string>
@@ -76,6 +78,7 @@
     </plurals>
     <string name="equivalences_gap_none">Weniger als ein Jahr Abstand</string>
     <string name="equivalences_themes">Themen</string>
+    <string name="themes_link">Themen: %1$d von %2$d</string>
     <plurals name="equivalences_themes_summary">
         <item quantity="one">%1$d Thema von %2$d</item>
         <item quantity="other">%1$d Themen von %2$d</item>
@@ -372,6 +375,7 @@
     <string name="type_us_president_elected">US-Präsidentschaftswahl</string>
     <string name="type_actor_turned_politician">Schauspieler, der Politiker wurde</string>
     <string name="type_world_event">Großes Weltereignis</string>
+    <string name="type_public_figure_death">Tod einer Persönlichkeit</string>
     <string name="type_royal_event">Königliches Ereignis</string>
 
     <string name="date_long">{d}. {m} {y}</string>

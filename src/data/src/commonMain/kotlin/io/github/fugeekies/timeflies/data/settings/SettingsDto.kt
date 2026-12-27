@@ -21,6 +21,8 @@ import kotlinx.serialization.Serializable
  * ages are forgotten when the app closes and the user's column comes first; an older file still reads, those
  * fields being ignored. Version 8 (milestone 17) added the language of the interface ([language]). Version 9
  * (decision of 20/11/2026) dropped the time of the Windows notification, now sent when TimeFlies starts.
+ * Version 11 (milestone 19, decision of 27/12/2026) moved the deaths of public figures from `history/world-event` to
+ * `history/public-figure-death`: an unticked country of the former stays unticked in the latter ([migratedGroups]).
  */
 @Serializable
 internal data class SettingsDto(
@@ -52,14 +54,23 @@ internal data class SettingsDto(
         equivalenceFamilies = equivalenceFamilies?.mapNotNull { id -> Family.THEMES.firstOrNull { it.id == id } }?.toSet() ?: Family.THEMES.toSet(),
         windows = windows.toDomain(),
         releaseCheck = releaseCheck.toDomain(),
-        excludedEventGroups = excludedEventGroups.toSet(),
+        excludedEventGroups = migratedGroups(),
         displayStyle = DisplayStyle.of(style) ?: DisplayStyle.POLAROID,
         language = language?.let(AppLanguage::of),
         wrapUpcoming = wrapUpcoming,
     )
 
+    /** The unticked groups, those of a file older than version 11 also covering the type split from them. */
+    private fun migratedGroups(): Set<String> {
+        val groups = excludedEventGroups.toSet()
+        if (version >= 11) return groups
+        return groups + groups.filter { it.startsWith(WORLD_EVENTS) }.map { PUBLIC_FIGURE_DEATHS + it.removePrefix(WORLD_EVENTS) }
+    }
+
     companion object {
-        const val CURRENT_VERSION = 10
+        const val CURRENT_VERSION = 11
+        private const val WORLD_EVENTS = "history/world-event/"
+        private const val PUBLIC_FIGURE_DEATHS = "history/public-figure-death/"
 
         fun of(settings: Settings) = SettingsDto(
             birthYear = settings.birth?.year,

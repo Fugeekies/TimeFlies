@@ -18,7 +18,7 @@ Seine Größe lässt sich frei ändern, und es wählt das passende Layout:
 | 4 × 2 | das Datum, die Zahl der Jahre, der Titel, Art und Jahr, dein Alter |
 | 4 × 3 und größer | dasselbe, dazu die zwei nächsten Jahrestage des Tages |
 
-- Es übernimmt die Farben des gewählten Stils (Polaroid, VHS oder Abreißkalender).
+- Es übernimmt die Farben des gewählten Stils (Polaroid, VHS oder Abreißkalender). Im Stil Polaroid steht die Zahl der Jahre auf einem kleinen Foto des Ereignisses.
 - **Ein Tipp auf das Widget** öffnet TimeFlies auf Heute.
 - Die Schaltfläche **›** unten rechts zeigt den nächsten Jahrestag des Tages, danach wieder den ersten. Sie erscheint nur, wenn es mehrere gibt.
 - Es zeigt nur die Jahrestage des Tages, nie die der nächsten Tage. Gibt es heute keinen, zeigt es „Heute nichts. Genieß es, du wirst nicht älter.“

@@ -1,20 +1,5 @@
 [
   {
-    "id": "history-mort-de-francisco-franco-1975",
-    "date": "1975-11-20",
-    "title": {
-      "fr": "Mort de Francisco Franco",
-      "en": "Death of Francisco Franco",
-      "de": "Tod von Francisco Franco",
-      "it": "Morte di Francisco Franco",
-      "es": "Muerte de Francisco Franco"
-    },
-    "kind": "history",
-    "importance": 3,
-    "source": "https://fr.wikipedia.org/wiki/Francisco_Franco",
-    "note": "Date de décès selon l'infobox et le texte de l'article. Wikidata Q29179 : même date."
-  },
-  {
     "id": "history-attentats-de-madrid-2004",
     "date": "2004-03-11",
     "title": {

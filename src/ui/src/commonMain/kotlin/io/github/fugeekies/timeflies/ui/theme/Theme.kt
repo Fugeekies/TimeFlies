@@ -1,5 +1,6 @@
 package io.github.fugeekies.timeflies.ui.theme
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -10,8 +11,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -55,12 +59,15 @@ data class StyleTokens(
     val section: FontFamily,
     val sectionColor: Color,
     val familyColors: Map<Family, Color>,
-    val photoFade: Color,
     /**
      * Pictogram colours of the people of "Quel âge ?" and Equivalences, instead of names (decision of 15/11/2026):
      * the user first, then the three ages that can be added (decision of 17/11/2026).
      */
     val personColors: List<Color>,
+    /** Lighter centre of the background of the screens (the lit kraft of the Polaroïd); null for a plain background. */
+    val backgroundGlow: Color? = null,
+    /** [personColors] written on a print, which stays light in the dark theme. */
+    val printPersonColors: List<Color> = personColors,
 )
 
 val LocalStyle = staticCompositionLocalOf<StyleTokens> { error("TimeFliesTheme is missing") }
@@ -98,19 +105,22 @@ internal data class StyleExtras(val personColors: List<Color>)
 
 // Polaroïd, light (docs/UI_DESIGN_SPEC.md, § 2).
 internal val PolaroidLight: ColorScheme = lightColorScheme(
-    background = Color(0xFFE8DFD2),
+    background = Color(0xFFE4D9C9),
     onBackground = Color(0xFF2B2420),
     surface = Color(0xFFFBFAF7),
     onSurface = Color(0xFF2B2420),
     surfaceVariant = Color(0xFFFBFAF7),
-    onSurfaceVariant = Color(0xFF6A5D52),
+    onSurfaceVariant = Color(0xFF5F5347),
     surfaceContainerLowest = Color(0xFFFBFAF7),
     surfaceContainerLow = Color(0xFFFBFAF7),
     surfaceContainer = Color(0xFFFBFAF7),
     surfaceContainerHigh = Color(0xFFFBFAF7),
     surfaceContainerHighest = Color(0xFFF4EEE6),
-    primary = Color(0xFF9A4E1C),
+    // A shade darker than the #9A4E1C of the mock-ups, to read at 4.5:1 on the kraft too (4.33:1 before).
+    primary = Color(0xFF944A19),
     onPrimary = Color(0xFFFFFFFF),
+    // Label of the selected tab: Material falls back to its own violet otherwise.
+    secondary = Color(0xFF7A3B10),
     secondaryContainer = Color(0xFFF1E1D3),
     onSecondaryContainer = Color(0xFF2B2420),
     outline = Color(0xFFD6CBBC),
@@ -134,6 +144,7 @@ internal val PolaroidDark: ColorScheme = darkColorScheme(
     surfaceContainerHighest = Color(0xFF3A302A),
     primary = Color(0xFFE39A62),
     onPrimary = Color(0xFF1C1714),
+    secondary = Color(0xFFE39A62),
     secondaryContainer = Color(0xFF4A3426),
     onSecondaryContainer = Color(0xFFF1E8DD),
     outline = Color(0xFF4A3F37),
@@ -141,6 +152,10 @@ internal val PolaroidDark: ColorScheme = darkColorScheme(
 )
 
 internal val PolaroidDarkExtras = StyleExtras(listOf(Color(0xFFF08A55), Color(0xFF4FC3C0), Color(0xFFC3A3F0), Color(0xFFB5D168)))
+
+/** The centre of the Polaroïd background, lit from above: lighter than its edges, which are the `background` token. */
+internal val PolaroidGlowLight = Color(0xFFF0E8DB)
+internal val PolaroidGlowDark = Color(0xFF2B221D)
 
 // VHS, dark only: the colours of the mock-up (docs/maquettes/android/TodayVhs.html, decision of 17/11/2026).
 internal val VhsDark: ColorScheme = darkColorScheme(
@@ -260,8 +275,9 @@ data class WidgetPalette(
             DisplayStyle.POLAROID -> {
                 val scheme = if (dark) PolaroidDark else PolaroidLight
                 WidgetPalette(
-                    background = scheme.surface,
-                    onBackground = scheme.onSurface,
+                    // The kraft, so the off-white print stands out on it as in the app (27/12/2026).
+                    background = scheme.background,
+                    onBackground = scheme.onBackground,
                     secondary = scheme.onSurfaceVariant,
                     accent = scheme.primary,
                     paper = PhotoPaper,
@@ -298,18 +314,11 @@ data class WidgetPalette(
 /** The big number on the VHS label, a deeper magenta than the accent so it reads on the white label. */
 internal val VhsNumber = Color(0xFFE0177F)
 
-/** The family colour slightly faded, like an old print. */
-fun StyleTokens.photoColor(family: Family): Color = lerp(familyColors.getValue(family), photoFade, 0.12f)
-
 /** Contrast ratio between two colours, from 1 to 21 (WCAG 2): 4.5 for text, 3 for large text. */
 fun contrastRatio(a: Color, b: Color): Float {
     val (light, dark) = if (a.luminance() >= b.luminance()) a to b else b to a
     return (light.luminance() + 0.05f) / (dark.luminance() + 0.05f)
 }
-
-/** Of [first] and [second], the one that reads best on [background]. */
-fun bestInkOn(background: Color, first: Color, second: Color): Color =
-    if (contrastRatio(first, background) >= contrastRatio(second, background)) first else second
 
 /**
  * The theme of the app: the chosen style, light or dark following the system (docs/UI_DESIGN_SPEC.md, § 2). The VHS
@@ -359,8 +368,9 @@ fun TimeFliesTheme(
                 section = caveat,
                 sectionColor = scheme.onBackground,
                 familyColors = FamilyColors,
-                photoFade = PhotoPaper,
                 personColors = extras.personColors,
+                backgroundGlow = if (dark) PolaroidGlowDark else PolaroidGlowLight,
+                printPersonColors = PolaroidLightExtras.personColors,
             )
         }
         DisplayStyle.VHS -> VhsDark to StyleTokens(
@@ -372,7 +382,6 @@ fun TimeFliesTheme(
             section = FontFamily(Font(Res.font.vt323, FontWeight.Normal)),
             sectionColor = VhsCyan,
             familyColors = FamilyColors,
-            photoFade = VhsLabel,
             personColors = VhsExtras.personColors,
         )
         DisplayStyle.EPHEMERIS -> {
@@ -393,13 +402,22 @@ fun TimeFliesTheme(
                 section = atkinson,
                 sectionColor = scheme.onSurfaceVariant,
                 familyColors = FamilyColors,
-                photoFade = scheme.surface,
                 personColors = extras.personColors,
             )
         }
     }
     CompositionLocalProvider(LocalStyle provides tokens) {
         MaterialTheme(colorScheme = scheme, typography = typography, content = content)
+    }
+}
+
+/** The background of a screen: plain, or lit from above its centre when the style has a [StyleTokens.backgroundGlow]. */
+@Composable
+fun Modifier.screenBackground(): Modifier {
+    val edge = MaterialTheme.colorScheme.background
+    val glow = LocalStyle.current.backgroundGlow ?: return background(edge)
+    return drawBehind {
+        drawRect(Brush.radialGradient(listOf(glow, edge), center = Offset(size.width / 2, size.height * 0.25f), radius = maxOf(size.width, size.height, 1f) * 0.7f))
     }
 }
 

@@ -14,12 +14,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.fugeekies.timeflies.ui.theme.LocalStyle
 import io.github.fugeekies.timeflies.ui.theme.accent
+
+/** The system text is enlarged enough for the details of a line to need its whole width (200 % at most on Android). */
+@Composable
+internal fun isLargeText(): Boolean = LocalDensity.current.fontScale > 1.3f
 
 /** The title at the top of a screen, in the accent font of the style ("Équivalences", "Réglages"). */
 @Composable

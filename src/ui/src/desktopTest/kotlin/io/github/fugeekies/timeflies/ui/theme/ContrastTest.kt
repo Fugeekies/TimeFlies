@@ -2,11 +2,10 @@ package io.github.fugeekies.timeflies.ui.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import io.github.fugeekies.timeflies.ui.polaroid.FrameInk
 import io.github.fugeekies.timeflies.ui.polaroid.FrameInkSoft
-import io.github.fugeekies.timeflies.ui.polaroid.PhotoInk
-import io.github.fugeekies.timeflies.ui.polaroid.PhotoLabel
+import io.github.fugeekies.timeflies.ui.polaroid.StickerInk
+import io.github.fugeekies.timeflies.ui.polaroid.StickerRed
 import io.github.fugeekies.timeflies.ui.vhs.VhsLabelDate
 import io.github.fugeekies.timeflies.ui.vhs.VhsLabelSoft
 import io.github.fugeekies.timeflies.ui.vhs.VhsRed
@@ -89,14 +88,19 @@ class ContrastTest {
         // The off-white frame of the mock-up, the same for every event (decision of 17/11/2026).
         assertContrast(text, FrameInk, PhotoPaper, "ink on the frame")
         assertContrast(text, FrameInkSoft, PhotoPaper, "soft ink on the frame")
+        for ((who, color) in PolaroidLightExtras.personColors.withIndex()) assertContrast(text, color, PhotoPaper, "person $who on the frame")
     }
 
     @Test
-    fun theBigNumberAndTheLabelReadOnEveryPhoto() {
-        for ((family, color) in FamilyColors) {
-            val photo = lerp(color, PhotoPaper, 0.12f)
-            assertContrast(large, bestInkOn(photo, PhotoInk, FrameInk), photo, "big number on $family")
-            assertContrast(text, bestInkOn(photo, PhotoLabel, PhotoInk), photo, "label on $family")
+    fun theRoundStickerIsReadable() = assertContrast(text, StickerInk, StickerRed, "round sticker")
+
+    @Test
+    fun theLitBackgroundIsReadableEverywhere() {
+        // The edges are the background token, already checked: here the lighter centre (docs/UI_DESIGN_SPEC.md, § 1).
+        for ((name, scheme, glow) in listOf(Triple("light", PolaroidLight, PolaroidGlowLight), Triple("dark", PolaroidDark, PolaroidGlowDark))) {
+            assertContrast(text, scheme.onBackground, glow, "$name onBackground on the glow")
+            assertContrast(text, scheme.onSurfaceVariant, glow, "$name onSurfaceVariant on the glow")
+            assertContrast(text, scheme.primary, glow, "$name primary on the glow")
         }
     }
 

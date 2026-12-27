@@ -6,7 +6,7 @@
 
 ## Les âges en haut
 
-Les mêmes que sur [Quel âge ?](event-ages.md) : ton âge, puis **Ajouter un âge** pour une à trois autres personnes, chacune avec sa couleur. Toucher un âge le change ou le retire (**Retirer**). Sous les âges, l'écart avec chaque personne (« 20 ans d'écart »).
+Les mêmes que sur [Quel âge ?](event-ages.md) : ton âge, puis **Ajouter un âge** pour une à trois autres personnes, chacune avec sa couleur. Toucher un âge le change ou le retire (**Retirer**). Sous les âges, l'écart avec chaque personne (« 20 ans d'écart »). En Polaroïd, après le premier âge ajouté, **Ajouter un âge** devient un rond « + », et les thèmes un lien souligné (« Thèmes : 6 sur 6 »).
 
 - **Sans âge ajouté**, l'écran t'invite à en ajouter un.
 - **Petit écart** : sous 5 ans, une fenêtre prévient que les équivalences ne sont pas forcément représentatives. C'est permis quand même.
@@ -17,6 +17,7 @@ Les mêmes que sur [Quel âge ?](event-ages.md) : ton âge, puis **Ajouter un â
 - Une carte par événement de ta vie, de la plus récente à la plus ancienne, avec en haut le type (« Mort d'une icône de la musique »).
 - Côte à côte, dans l'ordre des âges : **ton événement**, puis **l'équivalent de chaque personne**, avec sa date et l'âge qu'elle avait. Une personne sans équivalent pour cet événement a un « — ».
 - À partir de trois colonnes, les cartes deviennent plus compactes (date courte, sans la nature).
+- En **Polaroïd**, chaque personne a sa photo, avec son âge écrit dessus : deux photos face à face, ou trois à quatre petites sur une ligne (deux par ligne si le texte de ton appareil est agrandi).
 - **Toucher une carte** ouvre [Quel âge ?](event-ages.md) sur ton événement.
 
 ## Thèmes

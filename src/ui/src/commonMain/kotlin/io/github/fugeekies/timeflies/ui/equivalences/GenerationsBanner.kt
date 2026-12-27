@@ -4,7 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
@@ -31,7 +31,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -40,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.EquivalenceSide
 import io.github.fugeekies.timeflies.domain.rules.Generations
 import io.github.fugeekies.timeflies.ui.resources.Res
@@ -120,20 +124,25 @@ private sealed interface AgeDialog {
 internal fun GenerationsBanner(
     viewModel: GenerationsViewModel,
     generations: GenerationsUiState,
-    footer: @Composable ColumnScope.() -> Unit = {},
+    footer: @Composable () -> Unit = {},
 ) {
     var ageDialog by remember { mutableStateOf<AgeDialog?>(null) }
     val smallGapWarning by viewModel.smallGapWarning.collectAsStateWithLifecycle()
     val colors = MaterialTheme.colorScheme
 
-    Surface(color = colors.surface, shape = RoundedCornerShape(6.dp), shadowElevation = 1.dp, modifier = Modifier.fillMaxWidth()) {
+    // In the Polaroïd style, "+" once an age is added, and the themes beside the gap, as on the mock-up (27/12/2026).
+    val polaroid = LocalStyle.current.displayStyle == DisplayStyle.POLAROID
+
+    Surface(color = colors.surface, shape = RoundedCornerShape(if (polaroid) 4.dp else 6.dp), shadowElevation = if (polaroid) 3.dp else 1.dp, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                 BannerAge(Person.USER, generations.userAge ?: 0) { ageDialog = AgeDialog.User }
                 generations.otherAges.forEachIndexed { index, age ->
                     BannerAge(Person.other(index), age) { ageDialog = AgeDialog.Other(index) }
                 }
-                if (generations.canAddAge) {
+                if (generations.canAddAge && polaroid && generations.otherAges.isNotEmpty()) {
+                    AddAgeButton { ageDialog = AgeDialog.Add }
+                } else if (generations.canAddAge) {
                     TextButton(onClick = { ageDialog = AgeDialog.Add }) {
                         Icon(TimeFliesIcons.Plus, contentDescription = null, modifier = Modifier.size(20.dp))
                         Text(stringResource(Res.string.people_add), modifier = Modifier.padding(start = 4.dp))
@@ -145,15 +154,25 @@ internal fun GenerationsBanner(
             }
             // The gap with each added age; large when there is only one, as before (decision of 15/11/2026).
             val gapSize = if (generations.gaps.size == 1) 30f else 22f
-            generations.gaps.forEachIndexed { index, gap ->
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    PersonIcon(Person.other(index), size = 20)
-                    Text(
-                        if (gap == 0) stringResource(Res.string.equivalences_gap_none) else pluralStringResource(Res.plurals.equivalences_gap, gap, gap),
-                        style = LocalStyle.current.accent(gapSize),
-                        color = colors.primary,
-                    )
+            val gaps: @Composable () -> Unit = {
+                generations.gaps.forEachIndexed { index, gap ->
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        PersonIcon(Person.other(index), size = 20)
+                        Text(
+                            if (gap == 0) stringResource(Res.string.equivalences_gap_none) else pluralStringResource(Res.plurals.equivalences_gap, gap, gap),
+                            style = LocalStyle.current.accent(gapSize),
+                            color = colors.primary,
+                        )
+                    }
                 }
+            }
+            if (polaroid) {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) { gaps() }
+                    footer()
+                }
+            } else {
+                gaps()
             }
             if (generations.temporary) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -166,7 +185,7 @@ internal fun GenerationsBanner(
                     TextButton(onClick = viewModel::clearTemporaryAges) { Text(stringResource(Res.string.equivalences_back_to_settings)) }
                 }
             }
-            footer()
+            if (!polaroid) footer()
         }
     }
 
@@ -202,6 +221,21 @@ internal fun GenerationsBanner(
             confirmButton = { TextButton(onClick = viewModel::dismissSmallGapWarning) { Text(stringResource(Res.string.ok)) } },
             text = { Text(stringResource(Res.string.equivalences_small_gap), style = MaterialTheme.typography.bodyLarge) },
         )
+    }
+}
+
+/** "+" in a dashed circle: adds an age, once the first one has shown what it is for. */
+@Composable
+private fun AddAgeButton(onClick: () -> Unit) {
+    val color = MaterialTheme.colorScheme.primary
+    IconButton(
+        onClick = onClick,
+        modifier = Modifier.size(48.dp).padding(2.dp).drawBehind {
+            val dash = 5.dp.toPx()
+            drawCircle(color, style = Stroke(2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, dash * 0.8f))), radius = size.minDimension / 2 - 1.dp.toPx())
+        },
+    ) {
+        Icon(TimeFliesIcons.Plus, contentDescription = stringResource(Res.string.people_add), tint = color, modifier = Modifier.size(22.dp))
     }
 }
 

@@ -45,6 +45,15 @@ Le principe de l'épisode : pour une autre personne de l'âge choisi, quels év�
 * Toucher une carte ouvre **« Quel âge ? »** sur l'événement de l'utilisateur (décision du 15/11/2026).
 * Lecture d'écran, une phrase par carte : « Mort d'une icône de la musique. Toi : Barbara, Mort, 24 novembre 1997, 6 ans. Personne 2 : Johnny Hallyday, Mort, 5 décembre 2017, 6 ans. Personne 3 : pas d'équivalent. »
 
+#### En Polaroïd : le beau tirage (décision du 27/12/2026, jalon 19)
+* Maquette : [`EquivalencesPolaroidTirage.png`](../maquettes/android/EquivalencesPolaroidTirage.png), avec un seul âge ajouté.
+* Plus de carte : sous le nom du type, écrit à la main, **un Polaroïd par personne**, légèrement incliné. L'âge est écrit en blanc sur la photo ; sous la photo, le pictogramme de couleur, le titre et la date. Une pastille ⇄ relie les deux tirages.
+* Bandeau plus compact : les âges et un bouton rond « + » sur une ligne, l'écart et « Thèmes : 6 sur 6 » sur la suivante. Le bouton « + » se lit « Ajouter un âge ».
+* **Deux ou trois âges ajoutés** (décision du 27/12/2026) : tout sur une seule ligne, trois ou quatre petites photos côte à côte, sans pastille, avec la date courte puis le titre. À quatre sur un téléphone, le pictogramme passe au-dessus de la date. Seule exception : texte du système agrandi à plus de 130 %, deux tirages par ligne.
+* Une personne sans équivalent a un tirage vide, jamais développé, avec « — ».
+* Tant qu'aucun âge n'est ajouté, le bouton garde son texte « Ajouter un âge ». « Âges temporaires » et « Revenir à mes réglages » restent sur une ligne à part, en bas du bandeau.
+* Sur Windows, les tirages gardent une taille raisonnable (210 dp de large au plus) ; le survol s'affiche sur les tirages eux-mêmes.
+
 ### Wireframe ASCII (téléphone, trois âges ajoutés)
 ```text
 ┌────────────────────────────────────────┐

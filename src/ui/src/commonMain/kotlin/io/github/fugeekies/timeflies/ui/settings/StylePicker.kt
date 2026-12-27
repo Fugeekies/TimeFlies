@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -32,7 +33,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
-import io.github.fugeekies.timeflies.domain.model.Family
+import io.github.fugeekies.timeflies.domain.model.EventType
+import io.github.fugeekies.timeflies.ui.photo.EventPhoto
+import io.github.fugeekies.timeflies.ui.photo.PhotoWriting
+import io.github.fugeekies.timeflies.ui.polaroid.Print
 import io.github.fugeekies.timeflies.ui.resources.Res
 import io.github.fugeekies.timeflies.ui.resources.big_shoulders_display
 import io.github.fugeekies.timeflies.ui.resources.bungee
@@ -44,8 +48,6 @@ import io.github.fugeekies.timeflies.ui.resources.vhs_rec
 import io.github.fugeekies.timeflies.ui.resources.vt323
 import io.github.fugeekies.timeflies.ui.theme.EphemerisLight
 import io.github.fugeekies.timeflies.ui.theme.EphemerisRingLight
-import io.github.fugeekies.timeflies.ui.theme.FamilyColors
-import io.github.fugeekies.timeflies.ui.theme.PhotoPaper
 import io.github.fugeekies.timeflies.ui.theme.VhsDark
 import io.github.fugeekies.timeflies.ui.theme.VhsLabel
 import io.github.fugeekies.timeflies.ui.theme.VhsNumber
@@ -128,15 +130,17 @@ private fun StyleLabel(style: DisplayStyle, isSelected: Boolean, modifier: Modif
     }
 }
 
-/** A tiny Polaroïd: white frame, a cinema-amber photo with a handwritten "15". */
+/** A tiny Polaroïd: white frame, the photo of a film with a handwritten "15". */
 @Composable
 private fun PolaroidMiniature() {
     val caveat = FontFamily(Font(Res.font.caveat, FontWeight.Bold))
-    Column(
-        Modifier.rotate(-3f).shadow(3.dp, RoundedCornerShape(1.dp)).background(PhotoPaper).padding(start = 5.dp, end = 5.dp, top = 5.dp, bottom = 14.dp),
-    ) {
-        Box(Modifier.size(width = 58.dp, height = 48.dp).background(FamilyColors.getValue(Family.CINEMA)), contentAlignment = Alignment.Center) {
-            Text("15", fontFamily = caveat, fontWeight = FontWeight.Bold, fontSize = 30.sp, color = PhotoPaper)
+    Print(-3f, PaddingValues(start = 5.dp, end = 5.dp, top = 5.dp, bottom = 14.dp), elevation = 3.dp) {
+        Box(Modifier.size(width = 60.dp, height = 52.dp)) {
+            EventPhoto(EventType.SAGA_EPISODE, Modifier.matchParentSize(), roomForNumber = true)
+            Text(
+                "15", fontFamily = caveat, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 24.sp, color = PhotoWriting,
+                modifier = Modifier.align(Alignment.BottomStart).padding(start = 5.dp),
+            )
         }
     }
 }

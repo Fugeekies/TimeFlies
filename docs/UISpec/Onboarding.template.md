@@ -18,6 +18,9 @@
 * **Mention de confidentialité** en bas, en petit : « Ton mois et ton année de naissance restent sur cet appareil. »
 * Sur Android, le retour système quitte l'application sans rien enregistrer ; l'écran revient au lancement suivant.
 
+#### En Polaroïd : le beau tirage (décision du 27/12/2026, jalon 19)
+* Trois tirages en éventail au-dessus du titre (vinyle, planète, manette), purement décoratifs, et un mini-Polaroïd par thème à la place de la pastille.
+
 ### Wireframe ASCII (téléphone)
 ```text
 ┌────────────────────────────────────────┐

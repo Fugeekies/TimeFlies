@@ -18,7 +18,7 @@ Se redimensiona libremente y elige el diseño que cabe:
 | 4 × 2 | la fecha, el número de años, el título, su tipo y año, tu edad |
 | 4 × 3 y mayor | lo mismo, más los dos aniversarios siguientes del día |
 
-- Toma los colores del estilo elegido (Polaroid, VHS o Calendario de taco).
+- Toma los colores del estilo elegido (Polaroid, VHS o Calendario de taco). En Polaroid, el número de años está escrito en una pequeña foto del acontecimiento.
 - **Tocar el widget** abre TimeFlies en Hoy.
 - El botón **›**, abajo a la derecha, pasa al siguiente aniversario del día y luego vuelve al primero. Solo aparece si hay varios.
 - Solo muestra los aniversarios del día, nunca los de los días siguientes. Si hoy no hay ninguno, muestra «Nada hoy. Disfruta, no te haces mayor.»

@@ -31,7 +31,7 @@ Les réglages qui pilotent toute l'application (mois et année de naissance, ré
 
 #### Panneau « Affichage » (eyebrow « AFFICHAGE »)
 * **Style** (jalon 14, décision du 17/11/2026 ; Éphéméride au jalon 15) : « Le style de toute l'application et du widget. Le VHS est toujours sombre. », puis un choix par style livré, chacun avec un aperçu miniature de sa feuille du jour dans ses propres couleurs (voir `UI_DESIGN_SPEC.md` § 1) :
-  * **Polaroïd** (par défaut) ;
+  * **Polaroïd** (par défaut), aperçu : un petit tirage avec sa photo (jalon 19) ;
   * **VHS** ;
   * **Éphéméride**.
   Les trois choix sont côte à côte quand ils tiennent, l'un sous l'autre sur un téléphone étroit.

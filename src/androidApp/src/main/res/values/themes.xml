@@ -4,5 +4,5 @@
     <style name="Theme.TimeFlies" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/polaroid_background</item>
     </style>
-    <color name="polaroid_background">#E8DFD2</color>
+    <color name="polaroid_background">#E4D9C9</color>
 </resources>

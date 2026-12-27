@@ -7,8 +7,12 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.util.TypedValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toArgb
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
+import io.github.fugeekies.timeflies.domain.model.EventType
+import io.github.fugeekies.timeflies.ui.photo.PhotoWriting
+import io.github.fugeekies.timeflies.ui.polaroid.WidgetPrint
 import io.github.fugeekies.timeflies.ui.readResourceFile
 import java.io.File
 import kotlin.math.ceil
@@ -16,14 +20,14 @@ import kotlin.math.ceil
 /**
  * The number of years on the widget's sheet. A widget cannot use the app's fonts in its texts, so the number is
  * drawn into an image with the font of the chosen style, from the same font file as the app: Caveat written by hand
- * on the Polaroïd, Bungee on the VHS label, Big Shoulders Display on the Éphéméride page.
+ * on the photo of the Polaroïd, Bungee on the VHS label, Big Shoulders Display on the Éphéméride page.
  */
 internal object Handwriting {
     /** Loaded fonts, by resource file name. */
     private val typefaces = java.util.concurrent.ConcurrentHashMap<String, Typeface>()
 
     /** [text] in the font of [style] (Caveat bold, Bungee or Big Shoulders Display black) at [sizeSp], in [color], on a transparent background. */
-    suspend fun bitmap(context: Context, text: String, sizeSp: Float, color: Color, style: DisplayStyle = DisplayStyle.POLAROID): Bitmap {
+    suspend fun bitmap(context: Context, text: String, sizeSp: Float, color: Color, style: DisplayStyle): Bitmap {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             typeface = when (style) {
                 DisplayStyle.POLAROID -> font(context, "caveat.ttf", Typeface.BOLD)
@@ -40,6 +44,39 @@ internal object Handwriting {
             Canvas(it).drawText(text, 0f, -metrics.ascent, paint)
         }
     }
+
+    /**
+     * The little Polaroïd of an event of [type], with its number of years written in white on the photo: "25 ans", the
+     * unit smaller. The writing is part of the photo: it does not follow the text size of the system.
+     */
+    suspend fun print(context: Context, type: EventType, number: String, unit: String): Bitmap {
+        val density = context.resources.displayMetrics.density
+        val image = WidgetPrint.image(type, density).asAndroidBitmap()
+        val big = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = font(context, "caveat.ttf", Typeface.BOLD)
+            textSize = PRINT_NUMBER_DP * density
+            color = PhotoWriting.toArgb()
+            setShadowLayer(2f * density, 0f, 0f, 0x8032160A.toInt())
+        }
+        val small = Paint(big).apply { textSize = big.textSize * 0.5f }
+        val area = WidgetPrint.numberArea
+        // Fitted beside the drawing: a number of three digits is written smaller.
+        val fit = (area.width * density / (big.measureText(number) + small.measureText(" $unit"))).coerceAtMost(1f)
+        big.textSize *= fit
+        small.textSize *= fit
+        Canvas(image).apply {
+            rotate(WidgetPrint.TILT, image.width / 2f, image.height / 2f)
+            val x = area.left * density
+            // The digits of Caveat are about 0.62 em high: centred on the photo.
+            val y = area.center.y * density + big.textSize * 0.31f
+            drawText(number, x, y, big)
+            drawText(" $unit", x + big.measureText(number), y, small)
+        }
+        return image
+    }
+
+    /** Size of a two-digit number on the print, before it is fitted beside the drawing. */
+    private const val PRINT_NUMBER_DP = 32f
 
     /** A font of the Compose resources, copied once to the cache folder (Typeface needs a file). */
     private suspend fun font(context: Context, name: String, weight: Int, variation: String? = null): Typeface {

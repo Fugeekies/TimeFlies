@@ -6,7 +6,7 @@
 
 ## Le età in alto
 
-Le stesse di [Quanti anni?](event-ages.md): la tua età, poi **Aggiungi un'età** per una o tre altre persone, ognuna con il suo colore. Toccare un'età la cambia o la toglie (**Rimuovi**). Sotto le età, la differenza con ciascuna persona («20 anni di differenza»).
+Le stesse di [Quanti anni?](event-ages.md): la tua età, poi **Aggiungi un'età** per una o tre altre persone, ognuna con il suo colore. Toccare un'età la cambia o la toglie (**Rimuovi**). Sotto le età, la differenza con ciascuna persona («20 anni di differenza»). In Polaroid, dopo la prima età aggiunta, **Aggiungi un'età** diventa un «+» rotondo e i temi un link sottolineato («Temi: 6 su 6»).
 
 - **Senza età aggiunte**, la schermata ti invita ad aggiungerne una.
 - **Differenza piccola**: sotto i 5 anni, una finestra avverte che le equivalenze potrebbero non essere rappresentative. È consentito comunque.
@@ -17,6 +17,7 @@ Le stesse di [Quanti anni?](event-ages.md): la tua età, poi **Aggiungi un'età*
 - Una scheda per ogni evento della tua vita, dal più recente al più vecchio, con il tipo in alto («Morte di un'icona della musica»).
 - Affiancati, nell'ordine delle età: **il tuo evento**, poi **l'equivalente di ogni persona**, con la sua data e l'età che aveva. Una persona senza equivalente per quell'evento ha un «—».
 - Da tre colonne in su, le schede diventano più compatte (data breve, senza il tipo).
+- In **Polaroid**, ogni persona ha la sua foto con l'età scritta sopra: due foto affiancate, oppure tre o quattro piccole su una sola riga (due per riga se il testo del dispositivo è ingrandito).
 - **Toccare una scheda** apre [Quanti anni?](event-ages.md) sul tuo evento.
 
 ## Temi

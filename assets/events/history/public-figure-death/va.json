@@ -1,0 +1,47 @@
+[
+  {
+    "id": "history-mort-du-pape-jean-paul-ii-2005",
+    "date": "2005-04-02",
+    "title": {
+      "fr": "Mort du pape Jean-Paul II",
+      "en": "Death of Pope John Paul II",
+      "de": "Tod von Papst Johannes Paul II.",
+      "it": "Morte di papa Giovanni Paolo II",
+      "es": "Muerte del papa Juan Pablo II"
+    },
+    "kind": "history",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Jean-Paul_II",
+    "note": "Date de décès selon l'infobox et le texte de l'article. Wikidata Q989 : même date."
+  },
+  {
+    "id": "history-mort-du-pape-emerite-benoit-xvi-2022",
+    "date": "2022-12-31",
+    "title": {
+      "fr": "Mort du pape émérite Benoît XVI",
+      "en": "Death of Pope Emeritus Benedict XVI",
+      "de": "Tod von Papst em. Benedikt XVI.",
+      "it": "Morte di papa emerito Benedetto XVI",
+      "es": "Muerte del papa emérito Benedicto XVI"
+    },
+    "kind": "history",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Benoît_XVI",
+    "note": "Date de décès selon l'infobox et le texte de l'article. Wikidata Q2494 : même date."
+  },
+  {
+    "id": "history-mort-du-pape-francois-2025",
+    "date": "2025-04-21",
+    "title": {
+      "fr": "Mort du pape François",
+      "en": "Death of Pope Francis",
+      "de": "Tod von Papst Franziskus",
+      "it": "Morte di papa Francesco",
+      "es": "Muerte del papa Francisco"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Conclave_de_2025",
+    "note": "Mort du pape François selon le texte de l'article sur le conclave. Wikidata Q133999044 : pas de date pour cet événement."
+  }
+]
