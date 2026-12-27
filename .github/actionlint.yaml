@@ -1,0 +1,6 @@
+# Exceptions of the shared "Checks" workflow.
+paths:
+  .github/workflows/release.yml:
+    ignore:
+      # The Android build-tools folders are version numbers: `ls` is safe there.
+      - "SC2012:"
