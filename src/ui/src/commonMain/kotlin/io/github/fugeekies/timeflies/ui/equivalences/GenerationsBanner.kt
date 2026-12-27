@@ -42,6 +42,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.fugeekies.timeflies.domain.model.EquivalenceSide
 import io.github.fugeekies.timeflies.domain.rules.Generations
+import io.github.fugeekies.timeflies.ui.album.AlbumPeopleBanner
+import io.github.fugeekies.timeflies.ui.album.isAlbum
 import io.github.fugeekies.timeflies.ui.resources.Res
 import io.github.fugeekies.timeflies.ui.resources.cancel
 import io.github.fugeekies.timeflies.ui.resources.equivalences_a11y_none
@@ -126,7 +128,15 @@ internal fun GenerationsBanner(
     val smallGapWarning by viewModel.smallGapWarning.collectAsStateWithLifecycle()
     val colors = MaterialTheme.colorScheme
 
-    Surface(color = colors.surface, shape = RoundedCornerShape(6.dp), shadowElevation = 1.dp, modifier = Modifier.fillMaxWidth()) {
+    if (isAlbum) {
+        AlbumPeopleBanner(
+            generations,
+            onAge = { index -> ageDialog = if (index == 0) AgeDialog.User else AgeDialog.Other(index - 1) },
+            onAdd = { ageDialog = AgeDialog.Add },
+            onClearTemporary = viewModel::clearTemporaryAges,
+            themes = { Column { footer() } },
+        )
+    } else Surface(color = colors.surface, shape = RoundedCornerShape(6.dp), shadowElevation = 1.dp, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 BannerAge(Person.USER, generations.userAge ?: 0) { ageDialog = AgeDialog.User }

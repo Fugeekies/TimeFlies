@@ -76,6 +76,7 @@
     </plurals>
     <string name="equivalences_gap_none">Weniger als ein Jahr Abstand</string>
     <string name="equivalences_themes">Themen</string>
+    <string name="equivalences_themes_short">Themen: %1$d von %2$d</string>
     <plurals name="equivalences_themes_summary">
         <item quantity="one">%1$d Thema von %2$d</item>
         <item quantity="other">%1$d Themen von %2$d</item>
@@ -172,6 +173,7 @@
     <string name="style_polaroid">Polaroid</string>
     <string name="style_vhs">VHS</string>
     <string name="style_ephemeris">Abreißkalender</string>
+    <string name="style_album">Album</string>
     <string name="settings_region">Region</string>
     <string name="settings_language">Sprache</string>
     <string name="region_fr">Frankreich</string>

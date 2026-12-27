@@ -28,6 +28,9 @@ import io.github.fugeekies.timeflies.domain.model.Event
 import io.github.fugeekies.timeflies.domain.model.Family
 import io.github.fugeekies.timeflies.domain.port.DebugTools
 import io.github.fugeekies.timeflies.domain.usecase.ReleaseUpdates
+import io.github.fugeekies.timeflies.ui.album.albumPage
+import io.github.fugeekies.timeflies.ui.album.albumPaper
+import io.github.fugeekies.timeflies.ui.album.isAlbum
 import io.github.fugeekies.timeflies.ui.debug.DebugMode
 import io.github.fugeekies.timeflies.ui.debug.DebugScreen
 import io.github.fugeekies.timeflies.ui.debug.DebugViewModel
@@ -157,14 +160,14 @@ fun App(
         TimeFliesTheme(style = style, darkTheme = systemDark) {
             when (val current = settings) {
                 // Settings not read yet (a few milliseconds): a plain background rather than a flash of the wrong screen.
-                null -> Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+                null -> Box(Modifier.fillMaxSize().stylePage())
                 else -> when {
                     current.onboardingDone && filtersInitializedFor != true ->
-                        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+                        Box(Modifier.fillMaxSize().stylePage())
                     !current.onboardingDone -> {
                         // A screen asked from the tray waits for nothing: the first launch screen comes first.
                         LaunchedEffect(platform.screenRequest) { if (platform.screenRequest != null) platform.onScreenRequestHandled() }
-                        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                        Box(Modifier.fillMaxSize().stylePage()) {
                             OnboardingScreen(
                                 viewModel { OnboardingViewModel(useCases.completeOnboarding, useCases.getEventGroups, useCases.clock) },
                                 Modifier.fillMaxSize().safeDrawingPadding(),
@@ -182,6 +185,10 @@ fun App(
         }
     }
 }
+
+/** The background of a screen: plain, or the paper of the Album. */
+@Composable
+private fun Modifier.stylePage(): Modifier = if (isAlbum) albumPage(albumPaper) else background(MaterialTheme.colorScheme.background)
 
 @Composable
 private fun MainScreens(
@@ -234,7 +241,7 @@ private fun MainScreens(
         },
         containerColor = MaterialTheme.colorScheme.background,
     ) {
-        val content = Modifier.fillMaxSize().safeDrawingPadding()
+        val content = Modifier.fillMaxSize().stylePage().safeDrawingPadding()
         with(useCases) {
             when (current) {
                 Destination.TODAY -> Column(content) {

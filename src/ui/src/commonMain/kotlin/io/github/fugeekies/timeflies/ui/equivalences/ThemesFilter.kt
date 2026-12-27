@@ -25,6 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import io.github.fugeekies.timeflies.domain.model.Family
+import io.github.fugeekies.timeflies.ui.album.AlbumThemesLink
+import io.github.fugeekies.timeflies.ui.album.isAlbum
 import io.github.fugeekies.timeflies.ui.resources.Res
 import io.github.fugeekies.timeflies.ui.resources.equivalences_check_all
 import io.github.fugeekies.timeflies.ui.resources.equivalences_themes
@@ -48,7 +50,7 @@ internal fun ThemesFilter(
     modifier: Modifier = Modifier,
 ) {
     var open by remember { mutableStateOf(false) }
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    if (isAlbum) AlbumThemesLink(checked.size, Family.THEMES.size, onClick = { open = true }, modifier) else Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         OutlinedButton(onClick = { open = true }) { Text(stringResource(Res.string.equivalences_themes)) }
         Text(
             pluralStringResource(Res.plurals.equivalences_themes_summary, checked.size, checked.size, Family.THEMES.size),

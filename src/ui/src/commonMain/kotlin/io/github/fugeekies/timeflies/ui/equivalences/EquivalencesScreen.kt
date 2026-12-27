@@ -36,6 +36,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.fugeekies.timeflies.domain.model.Equivalence
 import io.github.fugeekies.timeflies.domain.model.Event
 import io.github.fugeekies.timeflies.domain.model.Family
+import io.github.fugeekies.timeflies.ui.album.AlbumEquivalence
+import io.github.fugeekies.timeflies.ui.album.isAlbum
 import io.github.fugeekies.timeflies.ui.components.CenteredText
 import io.github.fugeekies.timeflies.ui.components.Message
 import io.github.fugeekies.timeflies.ui.components.ScreenTitle
@@ -133,6 +135,10 @@ private fun EquivalenceCard(card: Equivalence, dates: DateTexts, onClick: () -> 
     val description = buildString {
         append(typeLabel(card.type)).append(". ").append(describeSide(Person.USER, card.user, dates))
         card.others.forEachIndexed { index, side -> append(' ').append(describeSide(Person.other(index), side, dates)) }
+    }
+    if (isAlbum) {
+        AlbumEquivalence(card, dates, description, onClick)
+        return
     }
     // Up to four columns: from three on, the compact sides (smaller title, short date).
     val compact = card.others.size > 1

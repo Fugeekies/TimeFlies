@@ -65,6 +65,33 @@ class ContrastTest {
     fun ephemerisDarkTokensAreAA() = checkScheme("ephemeris dark", EphemerisDark, EphemerisDarkExtras, EphemerisDark.onSecondaryContainer)
 
     @Test
+    fun albumLightTokensAreAA() = checkAlbum("album light", AlbumLight, AlbumLightExtras, AlbumPaper.Light)
+
+    @Test
+    fun albumDarkTokensAreAA() = checkAlbum("album dark", AlbumDark, AlbumDarkExtras, AlbumPaper.Dark)
+
+    /** Everything is written on the page of the Album, from its lit centre to its darker edge. */
+    private fun checkAlbum(name: String, scheme: ColorScheme, extras: StyleExtras, paper: AlbumPaper) {
+        checkScheme(name, scheme, extras)
+        assertEquals(scheme.background, paper.pageCenter)
+        for ((place, page) in listOf("centre" to paper.pageCenter, "edge" to paper.pageEdge)) {
+            assertContrast(text, scheme.onBackground, page, "$name text on the $place")
+            assertContrast(text, scheme.onSurfaceVariant, page, "$name secondary text on the $place")
+            assertContrast(text, scheme.primary, page, "$name pencil on the $place")
+            extras.personColors.forEachIndexed { who, color -> assertContrast(text, color, page, "$name person $who on the $place") }
+        }
+        assertContrast(large, paper.fieldBorder, scheme.surface, "$name border of the search field")
+    }
+
+    @Test
+    fun theAlbumLabelsAndPrintsAreReadable() {
+        assertContrast(text, Color.White, AlbumLabelTop, "red label, top")
+        assertContrast(text, Color.White, AlbumLabelBottom, "red label, bottom")
+        assertContrast(text, AlbumLight.onSurface, PhotoPaper, "international day on its slip of paper")
+        assertContrast(large, AlbumLight.primary, PhotoPaper, "widget number on the print")
+    }
+
+    @Test
     fun theWidgetNumberReadsOnBothEphemerisPages() {
         // Drawn once into an image in the light red, on the white or the dark page following the system.
         assertContrast(large, EphemerisLight.primary, EphemerisLight.surface, "widget number on the light page")

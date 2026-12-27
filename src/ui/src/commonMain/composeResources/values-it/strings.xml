@@ -76,6 +76,7 @@
     </plurals>
     <string name="equivalences_gap_none">Meno di un anno di differenza</string>
     <string name="equivalences_themes">Temi</string>
+    <string name="equivalences_themes_short">Temi: %1$d su %2$d</string>
     <plurals name="equivalences_themes_summary">
         <item quantity="one">%1$d tema su %2$d</item>
         <item quantity="other">%1$d temi su %2$d</item>
@@ -172,6 +173,7 @@
     <string name="style_polaroid">Polaroid</string>
     <string name="style_vhs">VHS</string>
     <string name="style_ephemeris">Calendario a strappo</string>
+    <string name="style_album">Album</string>
     <string name="settings_region">Regione</string>
     <string name="settings_language">Lingua</string>
     <string name="region_fr">Francia</string>

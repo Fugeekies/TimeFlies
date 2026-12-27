@@ -1,5 +1,6 @@
 package io.github.fugeekies.timeflies.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,6 +19,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import io.github.fugeekies.timeflies.ui.album.EmbossedLabel
+import io.github.fugeekies.timeflies.ui.album.isAlbum
 import io.github.fugeekies.timeflies.ui.theme.LocalStyle
 import io.github.fugeekies.timeflies.ui.theme.accent
 
@@ -26,7 +29,7 @@ import io.github.fugeekies.timeflies.ui.theme.accent
 internal fun ScreenTitle(text: String) {
     Text(
         text,
-        style = LocalStyle.current.accent(34f),
+        style = LocalStyle.current.accent(if (isAlbum) 38f else 34f),
         color = MaterialTheme.colorScheme.onBackground,
         modifier = Modifier.semantics { heading() },
     )
@@ -55,6 +58,10 @@ internal fun Message(text: String) {
 /** The small heading above a panel of Settings or of the debug panel. */
 @Composable
 internal fun Eyebrow(text: String) {
+    if (isAlbum) {
+        EmbossedLabel(text, Modifier.padding(top = 10.dp, bottom = 2.dp))
+        return
+    }
     Text(
         text,
         style = MaterialTheme.typography.labelSmall,
@@ -66,10 +73,12 @@ internal fun Eyebrow(text: String) {
 /** A card holding the lines of one group of settings. */
 @Composable
 internal fun Panel(content: @Composable ColumnScope.() -> Unit) {
+    val album = isAlbum
     Surface(
         color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(if (album) 3.dp else 6.dp),
         shadowElevation = 1.dp,
+        border = if (album) BorderStroke(1.dp, MaterialTheme.colorScheme.outline) else null,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
