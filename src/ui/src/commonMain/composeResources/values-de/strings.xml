@@ -117,6 +117,7 @@
     </plurals>
 
     <string name="nav_debug">Debug</string>
+    <string name="debug_unlocked">Debug-Modus aktiviert, bis die App geschlossen wird.</string>
     <string name="debug_title">Debug</string>
     <string name="debug_date">HEUTIGES DATUM</string>
     <string name="debug_date_system">%1$s (Systemuhr)</string>

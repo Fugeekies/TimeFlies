@@ -51,6 +51,7 @@ Valeurs par défaut décidées le 13/11/2026.
 
 #### Panneau « À propos »
 * Nom et version (« TimeFlies v0.1.0 », « version de développement » pour une compilation locale).
+* **Manipulation cachée** (issue #52, décision du 27/12/2026) : 7 touches sur la ligne de version affichent « Mode débogage activé jusqu'à la fermeture de l'application. » sous la version et ajoutent la destination « Débogage » jusqu'à la fermeture de l'application (voir `DEVELOPMENT.md`, « Panneau de débogage »). Sans effet quand le panneau est déjà là.
 * « Inspiré de l'épisode *Bloqués #108 - On est les vieux des jeunes*. »
 * Nombre d'événements de la base (« 412 événements »).
 * Liens : code source (GitHub), signaler une erreur de date (page des issues GitHub), licence GPL v3, licences des polices et bibliothèques.

@@ -186,6 +186,7 @@
 
     <!-- Debug panel, debug builds only (docs/DEVELOPMENT.md, "Panneau de débogage") -->
     <string name="nav_debug">Débogage</string>
+    <string name="debug_unlocked">Mode débogage activé jusqu'à la fermeture de l'application.</string>
     <string name="debug_title">Débogage</string>
     <string name="debug_date">DATE DU JOUR</string>
     <string name="debug_date_system">%1$s (horloge système)</string>

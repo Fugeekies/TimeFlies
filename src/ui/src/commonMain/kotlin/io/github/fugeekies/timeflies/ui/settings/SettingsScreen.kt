@@ -1,6 +1,7 @@
 package io.github.fugeekies.timeflies.ui.settings
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,8 +30,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -48,6 +52,7 @@ import io.github.fugeekies.timeflies.ui.components.BirthFields
 import io.github.fugeekies.timeflies.ui.components.Eyebrow
 import io.github.fugeekies.timeflies.ui.components.Panel
 import io.github.fugeekies.timeflies.ui.components.ScreenTitle
+import io.github.fugeekies.timeflies.ui.debug.DebugMode
 import io.github.fugeekies.timeflies.ui.events.EventFilterTree
 import io.github.fugeekies.timeflies.ui.personal.PersonalEventsPanel
 import io.github.fugeekies.timeflies.ui.personal.PersonalEventsViewModel
@@ -64,6 +69,7 @@ import io.github.fugeekies.timeflies.ui.resources.about_report
 import io.github.fugeekies.timeflies.ui.resources.about_source
 import io.github.fugeekies.timeflies.ui.resources.about_third_party
 import io.github.fugeekies.timeflies.ui.resources.about_version
+import io.github.fugeekies.timeflies.ui.resources.debug_unlocked
 import io.github.fugeekies.timeflies.ui.resources.cancel
 import io.github.fugeekies.timeflies.ui.resources.months
 import io.github.fugeekies.timeflies.ui.resources.region_fr
@@ -117,6 +123,8 @@ private const val THIRD_PARTY_LICENSES_URL = "$REPOSITORY_URL/tree/main/licenses
  * @param showWindowsPanel the Windows app shows the "Notification et démarrage" panel.
  * @param widget the Android app shows the "Écran d'accueil" panel.
  * @param personalEvents the "Mes événements" panel (decision of 19/11/2026); null hides it (previews).
+ * @param onUnlockDebug called after 7 taps on the version line: shows the debug panel for this session (issue #52);
+ *   null when it is already shown or cannot be.
  */
 @Composable
 fun SettingsScreen(
@@ -126,6 +134,7 @@ fun SettingsScreen(
     showWindowsPanel: Boolean = false,
     widget: WidgetPinning? = null,
     personalEvents: PersonalEventsViewModel? = null,
+    onUnlockDebug: (() -> Unit)? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val current = state ?: return
@@ -165,7 +174,7 @@ fun SettingsScreen(
                 Panel { WindowsPanel(current.windows, viewModel) }
             }
             Eyebrow(stringResource(Res.string.settings_about))
-            Panel { AboutPanel(appVersion, current.eventCount, current.availableRelease, current.releaseCheck, viewModel::onReleaseCheck) }
+            Panel { AboutPanel(appVersion, current.eventCount, current.availableRelease, current.releaseCheck, viewModel::onReleaseCheck, onUnlockDebug) }
         }
     }
 }
@@ -309,14 +318,37 @@ private fun AboutPanel(
     availableRelease: AppRelease?,
     releaseCheck: Boolean,
     onReleaseCheck: (Boolean) -> Unit,
+    onUnlockDebug: (() -> Unit)?,
 ) {
     val colors = MaterialTheme.colorScheme
     val uriHandler = LocalUriHandler.current
+    // The hidden way to the debug panel (issue #52): no ripple and nothing for a screen reader.
+    var taps by remember { mutableStateOf(0) }
+    var debugUnlocked by remember { mutableStateOf(false) }
+    val unlock = if (onUnlockDebug == null) Modifier else Modifier.pointerInput(onUnlockDebug) {
+        detectTapGestures {
+            taps++
+            if (taps >= DebugMode.UNLOCK_TAPS) {
+                taps = 0
+                debugUnlocked = true
+                onUnlockDebug()
+            }
+        }
+    }
     Text(
         if (appVersion == null) stringResource(Res.string.about_dev_version) else stringResource(Res.string.about_version, appVersion),
         style = MaterialTheme.typography.titleMedium,
         color = colors.onSurface,
+        modifier = unlock,
     )
+    if (debugUnlocked) {
+        Text(
+            stringResource(Res.string.debug_unlocked),
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.primary,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
+    }
     val episode = stringResource(Res.string.about_inspired_episode)
     val before = stringResource(Res.string.about_inspired_before)
     val after = stringResource(Res.string.about_inspired_after)
