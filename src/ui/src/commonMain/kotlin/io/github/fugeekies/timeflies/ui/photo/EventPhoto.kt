@@ -1,0 +1,80 @@
+package io.github.fugeekies.timeflies.ui.photo
+
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import io.github.fugeekies.timeflies.domain.model.EventType
+import kotlin.math.hypot
+import kotlin.math.max
+
+/** The opaque cream of the lines of a drawing (docs/UI_DESIGN_SPEC.md, § 1, "Le beau tirage"). */
+val PhotoLine = Color(0xFFFFF9EC)
+
+/** The white of what a style writes on the photo, such as the number of years. */
+val PhotoWriting = Color(0xFFFFFDF6)
+
+/** The brown of the drop shadows and of the darkened edges: an old print never turns pure black. */
+private val PhotoShade = Color(0xFF1A0D05)
+
+/**
+ * A photo drawn by the app for an event of [type]: the scenery of its family, the drawing of its type and the ageing
+ * of the print (darkened edges, orange light leak on the left). No picture file, no real work.
+ *
+ * It knows nothing of the display style: no frame, no text, no shape and no size of its own ([modifier] gives them).
+ * Whoever shows it says what it is to screen readers: the photo itself is only an ornament.
+ *
+ * @param roomForNumber the caller writes the number of years at the bottom left: the drawing is smaller and stays in
+ *   the upper part of the photo, down to [DRAWING_BOTTOM] of its height, so the two never overlap.
+ */
+@Composable
+fun EventPhoto(type: EventType, modifier: Modifier = Modifier, roomForNumber: Boolean = false) {
+    Spacer(modifier.clipToBounds().drawBehind { drawEventPhoto(type, roomForNumber) })
+}
+
+/** The photo of [EventPhoto], filling this drawing area: for a bitmap (Android widget) or a larger drawing. */
+fun DrawScope.drawEventPhoto(type: EventType, roomForNumber: Boolean = false) {
+    val colors = PhotoColors.of(type.family)
+    drawScenery(type.family)
+
+    val side = size.height * (if (roomForNumber) 0.57f else 0.72f)
+    val topLeft = Offset((size.width - side) / 2f, size.height * (if (roomForNumber) 0.05f else 0.12f))
+    // The shadow is the same drawing in one colour, made see-through as a whole: its lines and its shapes overlap.
+    val shift = side * 0.03f
+    drawIntoCanvas { canvas ->
+        canvas.saveLayer(Rect(Offset.Zero, size), Paint().apply { alpha = 0.28f })
+        drawTypeDrawing(type, PhotoShade, PhotoShade, topLeft + Offset(shift, shift * 1.35f), side)
+        canvas.restore()
+    }
+    drawTypeDrawing(type, PhotoLine, colors.dark, topLeft, side)
+    drawAgeing()
+}
+
+/** Where the drawing ends at the latest when it leaves room for the number, as a part of the height of the photo. */
+const val DRAWING_BOTTOM = 0.62f
+
+/** The ageing of the print: edges darkened from the centre, and an orange light leak coming from the left. */
+internal fun DrawScope.drawAgeing() {
+    drawRect(
+        Brush.radialGradient(
+            0.55f to PhotoShade.copy(alpha = 0f),
+            1f to PhotoShade.copy(alpha = 0.42f),
+            center = Offset(size.width * 0.5f, size.height * 0.42f),
+            radius = max(hypot(size.width, size.height) * 0.55f, 1f),
+        ),
+    )
+    drawRect(
+        Brush.horizontalGradient(
+            0f to Color(0xFFFF7A2E).copy(alpha = 0.5f),
+            0.2f to Color(0xFFFFB45E).copy(alpha = 0f),
+        ),
+    )
+}

@@ -34,6 +34,8 @@ kotlin {
         getByName("desktopTest").dependencies {
             implementation(kotlin("test"))
             implementation(libs.kotlinx.coroutines.test)
+            // Skia, to really paint the photos (EventPhotoTest).
+            implementation(compose.desktop.currentOs)
         }
     }
 }

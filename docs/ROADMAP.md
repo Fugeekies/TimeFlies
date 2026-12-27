@@ -26,6 +26,17 @@ Points laissés ouverts par des jalons livrés, regroupés ici pour ne pas garde
 - [ ] (Jalon 16) Les quatre âges à voir sur un téléphone : cartes d'Équivalences à quatre colonnes et âges de « Quel âge ? » aux grandes tailles de police.
 - [ ] (Jalon 17) Les cinq langues à voir sur un téléphone (widget compris) et sur l'application installée (menu de l'icône, notification) ; textes allemands et espagnols longs aux grandes tailles de police. Faire relire les traductions par des personnes dont c'est la langue.
 
+### Jalon 19 — Polaroïd : le beau tirage
+Le style par défaut, mieux fini (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 1, « Le beau tirage »).
+- [ ] Trancher les trois points « À valider » de la spec.
+- [ ] Type `public-figure-death` (décision du 27/12/2026) : nom du type dans les cinq langues, et morts de personnalités déplacées de `world-event` vers `assets/events/history/public-figure-death/`, dates inchangées ([`EVENTS_DATA.md`](EVENTS_DATA.md), « Grandes figures »).
+- [ ] Décors de photo par famille, communs aux styles à photo : les quatre de la maquette, puis Séries & télé, Sport et événements personnels.
+- [ ] Dessins des types en trait plein ; buste au bandeau de deuil et une de journal à la place du globe.
+- [ ] Feuille du jour, gommette « Chiffre rond » (cinq langues) et mini-Polaroïds des listes d'Aujourd'hui.
+- [ ] Équivalences en tirages côte à côte, puis « Quel âge ? », le widget et l'aperçu de Réglages.
+- [ ] Thème sombre, `ContrastTest`, texte à 200 %, benchmark des pages.
+- [ ] Captures du site et guide d'utilisation dans les cinq langues.
+
 ## À faire : les données, par thème
 
 Chaque thème est un jalon à part, mené en parallèle du code dès que le jalon 2 (lecture des données) est terminé. Une PR par lot d'une cinquantaine d'événements, pour que les dates restent faciles à relire. Chaque événement est réel, daté au jour près et sourcé ([`EVENTS_DATA.md`](EVENTS_DATA.md)).

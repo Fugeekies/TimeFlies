@@ -68,6 +68,34 @@ Règles du style Polaroïd dans toute l'application :
 
 Jetons de la maquette (clair) : fond `#E8DFD2`, cartes `#FBFAF7`, encre `#2B2420`, texte secondaire `#6A5D52`, accent `#9A4E1C`. Version sombre « chambre noire » et contrastes vérifiés au jalon 9 (décision du 15/11/2026, § 2 et « Accessibilité »). Le Polaroïd reste un tirage clair dans les deux thèmes : son cadre et sa photo gardent leurs couleurs, l'encre manuscrite reste foncée.
 
+##### Le beau tirage (décision du 27/12/2026, jalon 19, pas encore codé)
+
+Le Polaroïd garde son esprit, mais la photo ressemble enfin à une photo. Maquettes : [`TodayPolaroidTirage.png`](maquettes/android/TodayPolaroidTirage.png) et [`EquivalencesPolaroidTirage.png`](maquettes/android/EquivalencesPolaroidTirage.png). Une fois codé, il remplace « Le cadre et la photo » ci-dessous.
+
+- **Photo** : l'aplat de couleur devient un **décor par famille**, en dégradé, sous le dessin du type. Par-dessus, le vieillissement du tirage : bords assombris et fuite de lumière orangée à gauche. Tout reste dessiné par l'application, sans image.
+
+| Famille | Dégradé | Décor |
+|---|---|---|
+| Cinéma | `#EDB24A` → `#A65A10` | faisceau de projecteur, sol sombre |
+| Musique | `#F0799D` → `#9C1F50` | deux projecteurs de scène |
+| Politique & histoire | `#B5A48F` → `#5E5044` | soleil et collines |
+| Jeux vidéo & tech | `#5FB0FF` → `#1B4FA8` | halo et horizon quadrillé |
+| Séries & télé, Sport, événements personnels | à dessiner | à dessiner |
+
+- **Dessin du type** : trait crème opaque `#FFF9EC`, formes remplies de la teinte foncée du décor et ombre portée, au lieu du filigrane à 42 %. Il est centré en haut de la photo et **ne chevauche jamais le nombre d'années**, écrit en blanc en bas à gauche.
+- **Cadre** : le ruban adhésif disparaît, et l'ombre ne laisse plus de double bord. Sous la photo, le titre, puis « 5 décembre 2001, tu avais 10 ans ».
+- **« Chiffre rond »** : une **gommette rouge** ronde (`#C8381F`, texte blanc manuscrit) collée sur le coin en haut à droite du cadre, au lieu de la puce.
+- **Listes** : plus de carte. Chaque ligne a un **mini-Polaroïd** incliné à gauche (décor et dessin de l'événement), le titre et les détails au milieu, le nombre d'années manuscrit à droite.
+- **Fond** : kraft légèrement éclairé au centre (`#F0E8DB` → `#E4D9C9`).
+- **Deux dessins pour les grands événements** : la **mort d'une personnalité** est un buste en grand avec un **bandeau de deuil** noir dans le coin en bas à droite de la photo, par-dessus le buste, jamais en travers de toute la photo ; les autres grands événements sont une **une de journal**. Un type n'ayant qu'un dessin, ces morts ont leur **type à part**, `public-figure-death` (décision du 27/12/2026, [`EVENTS_DATA.md`](EVENTS_DATA.md), « Grandes figures »). La maquette d'Équivalences date d'avant ce choix : la paire Rosa Parks ↔ élection de Léon XIV n'existera plus. Le globe est abandonné : il faisait penser à Internet.
+
+**À valider avant de coder** :
+1. La maquette n'écrit plus la famille (« CINÉMA · 2001 ») ni la nature (« Sortie au cinéma ») sur la feuille du jour. Les garder quelque part, ou seulement dans la description lue par TalkBack et le Narrateur ?
+2. Équivalences avec deux ou trois âges ajoutés : la maquette ne montre que deux tirages côte à côte.
+3. Le thème sombre, « Quel âge ? », Réglages, le widget et la fenêtre Windows n'ont pas de maquette. Proposition : les tirages restent clairs et seul le fond suit la palette « chambre noire ».
+
+Les contrastes du nombre d'années, du dessin et de la gommette sont à ajouter à `ContrastTest`, au point le plus clair du dégradé.
+
 ##### Le cadre et la photo (décision du 17/11/2026, qui remplace celle du 14/11/2026)
 
 - **Le cadre** est blanc cassé pour tous les événements, comme sur la maquette. Les cadres de la couleur de la décennie et le chiffre de la décennie écrit dans le coin (décision du 14/11/2026) sont abandonnés : ce n'était pas beau.

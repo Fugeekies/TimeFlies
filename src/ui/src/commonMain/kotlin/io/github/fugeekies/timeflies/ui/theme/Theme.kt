@@ -11,7 +11,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -377,18 +376,11 @@ data class WidgetPalette(
 /** The big number on the VHS label, a deeper magenta than the accent so it reads on the white label. */
 internal val VhsNumber = Color(0xFFE0177F)
 
-/** The family colour slightly faded, like an old print. */
-fun StyleTokens.photoColor(family: Family): Color = lerp(familyColors.getValue(family), photoFade, 0.12f)
-
 /** Contrast ratio between two colours, from 1 to 21 (WCAG 2): 4.5 for text, 3 for large text. */
 fun contrastRatio(a: Color, b: Color): Float {
     val (light, dark) = if (a.luminance() >= b.luminance()) a to b else b to a
     return (light.luminance() + 0.05f) / (dark.luminance() + 0.05f)
 }
-
-/** Of [first] and [second], the one that reads best on [background]. */
-fun bestInkOn(background: Color, first: Color, second: Color): Color =
-    if (contrastRatio(first, background) >= contrastRatio(second, background)) first else second
 
 /**
  * The theme of the app: the chosen style, light or dark following the system (docs/UI_DESIGN_SPEC.md, § 2). The VHS
