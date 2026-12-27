@@ -139,24 +139,39 @@ Les polices sont **embarquées** dans l'application (ressources Compose, licence
 * **Éphéméride (jalon 15) :** `Big Shoulders Display` (noire pour les chiffres, grasse pour « ans », condensée), le style des chiffres d'éphéméride, pour le grand chiffre, les nombres d'années et les titres d'écran ; les titres de section en `Atkinson Hyperlegible`, petites capitales espacées. Sous licence SIL OFL (`licenses/`).
 * **Échelle (sp)** : grand chiffre 96 (téléphone) / 120 (PC) ; titre d'écran 28 ; titre d'événement 20 ; texte 16 ; libellé 13 (majuscules, espacement des lettres 0,06 em).
 
-### 6. Nom et icône (décision du 15/11/2026)
+### 6. Nom et icône (décisions du 15/11/2026 et du 27/12/2026)
 
-<img src="../assets/icon/timeflies-512.png" alt="Icône TimeFlies : un sablier ailé" width="128">
+<img src="../assets/icon/timeflies-512.png" alt="Icône TimeFlies : un sablier ailé, avec des ailes à plumes arrondies et des ombres" width="128">
 
 - **Nom** affiché sous l'icône, dans la fenêtre et dans l'installeur : **TimeFlies**.
-- **Icône : « le sablier ailé »**, choisie parmi douze pistes. Elle ne suit pas le style Polaroïd de l'interface : c'est un symbole, lisible en 16 px.
-  - Fond violet `#3C3489`, ailes lavande `#EEEDFE`, verre blanc cassé `#FBFAF7`, montures et sable ambre `#E3A83A`.
-  - **Source unique** : `assets/icon/timeflies-icon.svg` (grille 108 × 108). Les autres fichiers en sont tirés :
+- **Icône : « le sablier ailé »**, choisie parmi douze pistes le 15/11/2026, redessinée le 27/12/2026 (« le relief », jalon 18).
+- **Indépendante des styles d'affichage** : ni Polaroïd, ni album, ni cassette, ni feuille de calendrier dans l'icône. C'est un symbole, lisible en 16 px.
+- **Dessin** : ailes à trois plumes arrondies qui touchent le sablier, filet de sable qui coule, montures épaisses.
+- **Relief en aplats**, la lumière venant de la gauche :
 
-  | Fichier | Usage |
-  |---|---|
-  | `assets/icon/timeflies-icon.svg` | Dessin maître (fond en carré arrondi, dessin à l'échelle 0,82) ; favicon du futur site |
-  | `assets/icon/timeflies.ico` | Windows : installeur `.msi`, raccourcis, exécutable (16, 20, 24, 32, 40, 48, 64, 128 et 256 px) |
-  | `assets/icon/timeflies-256.png` | Fenêtre et barre des tâches de l'app PC (copiée au build) |
-  | `assets/icon/timeflies-512.png` | README, documentation, site |
-  | `src/androidApp/src/main/res/` | Icône adaptative Android : fond de couleur, premier plan à l'échelle 0,66 dans la zone sûre, couche monochrome où le verre n'est qu'un contour |
+| Partie | Clair | Ombre |
+|---|---|---|
+| Fond (dégradé, de haut en bas) | `#5A4FC0` | `#2C2570` |
+| Ailes (trois tons) | `#EEEDFE`, `#C4BFF5` | `#A39CE6` |
+| Verre | `#FBFAF7` | `#D9D6F2` |
+| Sable | `#E3A83A` | `#C27F1C` |
+| Montures | `#E3A83A` | `#B87614` |
 
-- Pour modifier l'icône : changer le SVG maître, reporter les tracés dans les deux vecteurs Android, puis régénérer les PNG et le `.ico` (rendu du SVG en 512 px, puis réduction ; méthode dans `assets/icon/README.md`).
+- **Petites tailles (16, 20 et 24 px) : avec les ombres**, le même dessin qu'en grand (choix fait au codage, le 27/12/2026). Les deux versions ont été comparées sur fond sombre et sur fond clair : à plat, le verre et les ailes, presque de la même couleur, forment une seule tache blanche ; avec les ombres, le sable et les montures ressortent et le sablier se détache des ailes.
+- **Android** : fond en dégradé (un `drawable`), étendu sur les 72 dp que le lanceur affiche. Premier plan à l'échelle 0,57, pour que les pointes des ailes restent dans la zone sûre, un cercle de 66 dp. **Couche monochrome** à plat, sans ombre ni dégradé, car le système n'y prend qu'une couleur : le verre n'est qu'un contour et les ailes s'arrêtent juste avant lui, sinon le sablier s'y perdrait.
+- **Source unique** : `assets/icon/timeflies-icon.svg` (grille 108 × 108), repris de la maquette [`maquettes/icone/LogoRelief.svg`](maquettes/icone/LogoRelief.svg). Les autres fichiers en sont tirés :
+
+| Fichier | Usage |
+|---|---|
+| `assets/icon/timeflies-icon.svg` | Dessin maître (fond en carré arrondi, dessin à l'échelle 0,88) |
+| `assets/icon/timeflies.ico` | Windows : installeur, raccourcis, exécutable (16, 20, 24, 32, 40, 48, 64, 128 et 256 px) |
+| `assets/icon/timeflies-256.png` | Fenêtre, barre des tâches et zone de notification de l'app PC (copiée au build) |
+| `assets/icon/timeflies-512.png` | README, documentation |
+| `src/androidApp/src/main/res/drawable/ic_launcher_*.xml` | Icône adaptative Android : fond, premier plan, couche monochrome |
+| `site/favicon.svg`, `site/favicon.ico`, `site/assets/logo.png` | Copies du dessin maître, du `.ico` et du PNG de 512 px pour la page de présentation |
+| `site/social-preview.png` | Image d'aperçu, qui contient l'icône ([`DEVELOPMENT.md`](DEVELOPMENT.md), « Page de présentation ») |
+
+- **Pour modifier l'icône** : changer le SVG maître, reporter les tracés dans les vecteurs Android, puis régénérer les autres fichiers (méthode dans [`assets/icon/README.md`](../assets/icon/README.md)).
 
 ---
 
