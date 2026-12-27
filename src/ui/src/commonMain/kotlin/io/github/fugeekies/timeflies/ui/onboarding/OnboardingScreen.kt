@@ -33,10 +33,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.fugeekies.timeflies.domain.model.DisplayStyle
+import io.github.fugeekies.timeflies.domain.model.EventType
 import io.github.fugeekies.timeflies.domain.model.Family
 import io.github.fugeekies.timeflies.ui.album.EmbossedLabel
 import io.github.fugeekies.timeflies.ui.album.isAlbum
 import io.github.fugeekies.timeflies.ui.components.BirthFields
+import io.github.fugeekies.timeflies.ui.polaroid.MiniPrint
+import io.github.fugeekies.timeflies.ui.polaroid.printTilt
 import io.github.fugeekies.timeflies.ui.resources.Res
 import io.github.fugeekies.timeflies.ui.resources.event_count
 import io.github.fugeekies.timeflies.ui.resources.onboarding_birth
@@ -73,10 +77,10 @@ fun OnboardingScreen(viewModel: OnboardingViewModel, modifier: Modifier = Modifi
                 .padding(horizontal = 24.dp, vertical = 32.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            if (LocalStyle.current.displayStyle == DisplayStyle.POLAROID) PrintFan(Modifier.align(Alignment.CenterHorizontally))
             Text(
                 stringResource(Res.string.onboarding_title),
                 style = LocalStyle.current.accent(48f, lineHeight = 48f),
-                
                 color = colors.primary,
                 modifier = Modifier.semantics { heading() },
             )
@@ -110,6 +114,16 @@ fun OnboardingScreen(viewModel: OnboardingViewModel, modifier: Modifier = Modifi
                 modifier = Modifier.fillMaxWidth(),
             )
         }
+    }
+}
+
+/** Three little prints thrown on the table: what the app is about, before any word. */
+@Composable
+private fun PrintFan(modifier: Modifier = Modifier) {
+    Row(modifier.padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy((-6).dp), verticalAlignment = Alignment.CenterVertically) {
+        MiniPrint(EventType.POP_ALBUM_HIT, -8f, Modifier.padding(top = 10.dp), width = 72.dp)
+        MiniPrint(EventType.SAGA_EPISODE, 2f, Modifier.padding(bottom = 6.dp), width = 72.dp)
+        MiniPrint(EventType.VIDEO_GAME_PHENOMENON, 9f, Modifier.padding(top = 12.dp), width = 72.dp)
     }
 }
 
@@ -151,10 +165,23 @@ private fun ThemeChoices(state: OnboardingUiState, viewModel: OnboardingViewMode
     }
 }
 
-/** A theme: its colour dot, its name, what it holds and its number of events, and a check box; the whole line toggles. */
+/** The type whose photo stands for a theme. */
+private val Family.printType: EventType
+    get() = when (this) {
+        Family.SERIES_TV -> EventType.SITCOM_HIT
+        Family.CINEMA -> EventType.BLOCKBUSTER
+        Family.MUSIC -> EventType.DIVA_HIT
+        Family.SPORT -> EventType.WORLD_CUP_WIN_FRANCE
+        Family.GAMES_TECH -> EventType.NINTENDO_CONSOLE
+        Family.HISTORY -> EventType.WORLD_EVENT
+        Family.PERSONAL -> EventType.PERSONAL
+    }
+
+/** A theme: its colour dot (a little print in the Polaroïd style), its name, what it holds and its number of events, and a check box; the whole line toggles. */
 @Composable
 private fun ThemeLine(family: Family, count: Int, checked: Boolean, onToggle: () -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val polaroid = LocalStyle.current.displayStyle == DisplayStyle.POLAROID
     Row(
         Modifier
             .fillMaxWidth()
@@ -163,13 +190,14 @@ private fun ThemeLine(family: Family, count: Int, checked: Boolean, onToggle: ()
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        if (polaroid) MiniPrint(family.printType, printTilt(family.id), width = 38.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(Modifier.size(12.dp).background(LocalStyle.current.familyColors.getValue(family), CircleShape))
+                if (!polaroid) Box(Modifier.size(12.dp).background(LocalStyle.current.familyColors.getValue(family), CircleShape))
                 Text(familyLabel(family), style = MaterialTheme.typography.titleMedium, color = colors.onSurface, modifier = Modifier.weight(1f, fill = false))
                 Text(pluralStringResource(Res.plurals.event_count, count, count), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
             }
-            Text(familyContents(family), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = 22.dp))
+            Text(familyContents(family), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = if (polaroid) 0.dp else 22.dp))
         }
         Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.padding(12.dp))
     }

@@ -1,6 +1,5 @@
 package io.github.fugeekies.timeflies.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -54,6 +53,7 @@ import io.github.fugeekies.timeflies.ui.settings.SettingsViewModel
 import io.github.fugeekies.timeflies.ui.text.AppLocale
 import io.github.fugeekies.timeflies.ui.text.apply
 import io.github.fugeekies.timeflies.ui.theme.ThemeMode
+import io.github.fugeekies.timeflies.ui.theme.screenBackground
 import io.github.fugeekies.timeflies.ui.theme.TimeFliesIcons
 import io.github.fugeekies.timeflies.ui.theme.TimeFliesTheme
 import io.github.fugeekies.timeflies.ui.theme.isDark
@@ -188,7 +188,7 @@ fun App(
 
 /** The background of a screen: plain, or the paper of the Album. */
 @Composable
-private fun Modifier.stylePage(): Modifier = if (isAlbum) albumPage(albumPaper) else background(MaterialTheme.colorScheme.background)
+private fun Modifier.stylePage(): Modifier = if (isAlbum) albumPage(albumPaper) else screenBackground()
 
 @Composable
 private fun MainScreens(

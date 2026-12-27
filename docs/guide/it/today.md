@@ -11,15 +11,18 @@ Quando oggi non è previsto alcun evento, la schermata mostra una presentazione 
 
 In alto, l'anniversario più sorprendente del giorno: il numero di anni in grande, il titolo dell'evento, il suo tipo e la sua data («Uscita al cinema · 2 novembre 2011») e **Avevi 20 anni.**
 
-- I **numeri tondi** vengono per primi (10, 15, 20, 25 anni…) e portano l'etichetta **Numero tondo**.
+- I **numeri tondi** vengono per primi (10, 15, 20, 25 anni…) e portano l'etichetta **Numero tondo**, un bollino rosso «numero tondo!» in Polaroid.
 - Per un evento precedente alla tua nascita, la tua età è negativa: «Avevi −3 anni.»
 - **Nessun anniversario oggi**: il foglio mostra il primo dei prossimi 7 giorni («Tra 3 giorni») con «compirà 25 anni».
 - Il foglio prende la forma dello stile scelto in [Impostazioni › Visualizzazione](settings.md#visualizzazione): una foto **Polaroid**, una cassetta **VHS**, un foglio di **Calendario a strappo** o una pagina di **Album**. Alla prima apertura del giorno, una breve animazione lo fa apparire (la foto si sviluppa, il contanastro scorre, il foglio di ieri viene strappato o la foto scivola nei suoi angolini), a meno che il dispositivo non chieda meno animazioni.
+- In **Polaroid** e in **Album**, la foto ha uno sfondo del colore del tema e un disegno per il tipo di evento. La natura dell'evento non è scritta sul foglio; TalkBack e l'Assistente vocale la leggono.
 
 ## Sotto
 
 - **Anche oggi**: gli altri anniversari del giorno.
 - **Prossimamente…**: gli anniversari dei prossimi 7 giorni, raggruppati per giorno («Mercoledì 4 novembre · tra 2 giorni»).
+
+In Polaroid, ogni anniversario di questi elenchi ha la sua piccola foto, con il numero di anni a destra.
 
 **Toccare il foglio o una scheda** apre [Quanti anni?](event-ages.md) su quell'evento.
 

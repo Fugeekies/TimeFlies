@@ -18,7 +18,7 @@ Il se redimensionne librement et choisit la mise en page qui tient :
 | 4 × 2 | la date, le nombre d'années, le titre, sa nature et son année, ton âge |
 | 4 × 3 et plus | la même chose, plus les deux anniversaires suivants du jour |
 
-- Il prend les couleurs du style choisi (Polaroïd, VHS, Éphéméride ou Album).
+- Il prend les couleurs du style choisi (Polaroïd, VHS, Éphéméride ou Album). En Polaroïd, le nombre d'années est écrit sur une petite photo de l'événement.
 - **Toucher le widget** ouvre TimeFlies sur Aujourd'hui.
 - Le bouton **›**, en bas à droite, passe à l'anniversaire suivant du jour, puis revient au premier. Il n'apparaît que s'il y en a plusieurs.
 - Il ne montre que les anniversaires du jour, jamais ceux des jours suivants. S'il n'y en a aucun aujourd'hui, il affiche « Rien aujourd'hui. Profite, tu ne vieillis pas. »

@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.Equivalence
 import io.github.fugeekies.timeflies.domain.model.Event
 import io.github.fugeekies.timeflies.domain.model.Family
@@ -138,6 +139,10 @@ private fun EquivalenceCard(card: Equivalence, dates: DateTexts, onClick: () -> 
     }
     if (isAlbum) {
         AlbumEquivalence(card, dates, description, onClick)
+        return
+    }
+    if (LocalStyle.current.displayStyle == DisplayStyle.POLAROID) {
+        EquivalencePrints(card, dates, description, onClick)
         return
     }
     // Up to four columns: from three on, the compact sides (smaller title, short date).

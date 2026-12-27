@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import io.github.fugeekies.timeflies.domain.model.EventType
+import io.github.fugeekies.timeflies.domain.model.Family
 import kotlin.math.hypot
 import kotlin.math.max
 
@@ -50,6 +51,34 @@ fun DrawScope.drawEventPhoto(type: EventType, roomForNumber: Boolean = false) {
 
     val side = size.height * (if (roomForNumber) 0.57f else 0.72f)
     val topLeft = Offset((size.width - side) / 2f, size.height * (if (roomForNumber) 0.05f else 0.12f))
+    drawWithShadow(type, colors, topLeft, side)
+    if (type == EventType.PUBLIC_FIGURE_DEATH) drawMourningRibbon(rise = if (roomForNumber) 0.31f else 0.42f)
+    drawAgeing()
+}
+
+/**
+ * A wide photo, twice as wide as it is high or so: the drawing on the right, and room on the left for the number of
+ * years, down to [WIDE_NUMBER_END] of the width, on a shade that keeps it readable (the small print of the widget).
+ */
+fun DrawScope.drawWideEventPhoto(type: EventType) {
+    drawWideScenery(type.family)
+    val side = size.height * 0.8f
+    drawWithShadow(type, PhotoColors.of(type.family), Offset(size.width - side - size.height * 0.08f, size.height * 0.1f), side)
+    if (type == EventType.PUBLIC_FIGURE_DEATH) drawMourningRibbon(rise = 0.42f)
+}
+
+/** Where the room for the number ends on a wide photo, as a part of its width. */
+const val WIDE_NUMBER_END = 0.56f
+
+/** The scenery of a wide photo, aged and shaded where the number is written, without the drawing. */
+internal fun DrawScope.drawWideScenery(family: Family) {
+    drawScenery(family)
+    drawAgeing()
+    drawRect(Brush.horizontalGradient(0f to PhotoShade.copy(alpha = 0.5f), WIDE_NUMBER_END to PhotoShade.copy(alpha = 0.4f), 0.85f to PhotoShade.copy(alpha = 0f)))
+}
+
+/** The drawing of [type] over its own shadow. */
+private fun DrawScope.drawWithShadow(type: EventType, colors: PhotoColors, topLeft: Offset, side: Float) {
     // The shadow is the same drawing in one colour, made see-through as a whole: its lines and its shapes overlap.
     val shift = side * 0.03f
     drawIntoCanvas { canvas ->
@@ -58,8 +87,6 @@ fun DrawScope.drawEventPhoto(type: EventType, roomForNumber: Boolean = false) {
         canvas.restore()
     }
     drawTypeDrawing(type, PhotoLine, colors.dark, topLeft, side)
-    if (type == EventType.PUBLIC_FIGURE_DEATH) drawMourningRibbon(rise = if (roomForNumber) 0.36f else 0.42f)
-    drawAgeing()
 }
 
 /**

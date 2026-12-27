@@ -6,7 +6,7 @@
 
 ## Las edades de arriba
 
-Las mismas que en [¿Qué edad?](event-ages.md): tu edad, luego **Añadir una edad** para una a tres personas más, cada una con su color. Tocar una edad la cambia o la elimina (**Quitar**). Bajo las edades, la diferencia con cada persona («20 años de diferencia»).
+Las mismas que en [¿Qué edad?](event-ages.md): tu edad, luego **Añadir una edad** para una a tres personas más, cada una con su color. Tocar una edad la cambia o la elimina (**Quitar**). Bajo las edades, la diferencia con cada persona («20 años de diferencia»). En Polaroid, tras añadir la primera edad, **Añadir una edad** se convierte en un «+» redondo y los temas en un enlace subrayado («Temas: 6 de 6»).
 
 - **Sin edad añadida**, la pantalla te invita a añadir una.
 - **Diferencia pequeña**: por debajo de 5 años, una ventana avisa de que las equivalencias pueden no ser representativas. Se permite de todos modos.
@@ -17,6 +17,7 @@ Las mismas que en [¿Qué edad?](event-ages.md): tu edad, luego **Añadir una ed
 - Una tarjeta por cada acontecimiento de tu vida, del más reciente al más antiguo, con su tipo arriba («Muerte de un icono de la música»).
 - Una al lado de otra, en el orden de las edades: **tu acontecimiento**, luego **el equivalente de cada persona**, con su fecha y la edad que tenía. Una persona sin equivalente para ese acontecimiento lleva un «—».
 - A partir de tres columnas, las tarjetas son más compactas (fecha corta, sin el tipo).
+- En **Polaroid**, cada persona tiene su foto con su edad escrita encima: dos fotos frente a frente, o tres o cuatro pequeñas en una sola línea (dos por línea si el texto de tu dispositivo está ampliado).
 - **Tocar una tarjeta** abre [¿Qué edad?](event-ages.md) en tu acontecimiento.
 
 ## Temas

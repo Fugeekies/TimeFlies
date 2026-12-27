@@ -6,7 +6,7 @@
 
 ## The ages at the top
 
-The same as on [How old?](event-ages.md): your age, then **Add an age** for one to three other people, each with its own colour. Tapping an age changes it or takes it away (**Remove**). Under the ages, the gap with each person ("20 years apart").
+The same as on [How old?](event-ages.md): your age, then **Add an age** for one to three other people, each with its own colour. Tapping an age changes it or takes it away (**Remove**). Under the ages, the gap with each person ("20 years apart"). In Polaroid, once the first age is added, **Add an age** becomes a round "+", and the themes an underlined link ("Themes: 6 of 6").
 
 - **With no age added**, the screen invites you to add one.
 - **Small gap**: under 5 years, a window warns that the equivalences may not be representative. It is allowed all the same.
@@ -17,6 +17,7 @@ The same as on [How old?](event-ages.md): your age, then **Add an age** for one 
 - One card per event of your life, from the most recent to the oldest, with its type at the top ("Death of a music icon").
 - Side by side, in the order of the ages: **your event**, then **each person's equivalent**, with its date and how old they were. A person without an equivalent for that event gets a "—".
 - From three columns on, the cards are more compact (short date, no kind).
+- In **Polaroid**, each person has their own photo with their age written on it: two photos face to face, or three to four small ones on one line (two per line if the text of your device is enlarged).
 - **Tapping a card** opens [How old?](event-ages.md) on your event.
 
 ## Themes

@@ -25,6 +25,9 @@ Comme sur Équivalences, aucune personne n'a de nom à l'écran : chacune a sa s
 * Les événements de moins d'un an n'apparaissent pas (décision du 13/11/2026).
 * Toucher une carte d'**Aujourd'hui** (la feuille comprise) ou d'**Équivalences** (l'événement de l'utilisateur) ouvre cet écran avec le titre de l'événement dans la recherche : sa ligne s'affiche aussitôt.
 
+#### En Polaroïd : le beau tirage (décision du 27/12/2026, jalon 19)
+* Le bandeau d'Équivalences (« + » rond, « Thèmes : 6 sur 6 » souligné), le nom de chaque famille écrit à la main, et un **mini-Polaroïd** par événement à la place de la pastille. Le reste de la ligne ne change pas.
+
 #### En style Album (décision du 27/12/2026, jalon 20)
 * Maquette : [`EventAgesAlbum.png`](../maquettes/android/EventAgesAlbum.png).
 * Chaque ligne a un petit tirage à gauche ; les âges sont écrits au crayon, chacun dans la couleur de sa personne. Le titre de la famille est une étiquette rouge.

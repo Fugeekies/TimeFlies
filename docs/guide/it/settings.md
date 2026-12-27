@@ -11,7 +11,7 @@ Ogni impostazione viene salvata appena cambia, senza pulsante di conferma.
 ## Visualizzazione
 
 - **Stile**: lo stile di tutta l'app e del widget, con un'anteprima di ciascuno.
-  - **Polaroid** (predefinito): una foto con la cornice bianca, del colore del tema dell'evento, le età scritte a mano.
+  - **Polaroid** (predefinito): una foto con la cornice bianca, con uno sfondo del colore del tema e un disegno per ogni tipo di evento, le età scritte a mano.
   - **VHS**: una cassetta con la sua etichetta, sempre scura.
   - **Calendario a strappo**: un foglio di calendario, con il numero di anni in una grande cifra rossa.
   - **Album**: una pagina di album di famiglia, vecchie stampe tenute da angolini e annotate a matita; carta nera nel tema scuro, verde salvia in quello chiaro.

@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -23,7 +24,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.Family
 import io.github.fugeekies.timeflies.ui.album.AlbumThemesLink
 import io.github.fugeekies.timeflies.ui.album.isAlbum
@@ -33,6 +36,7 @@ import io.github.fugeekies.timeflies.ui.resources.equivalences_themes
 import io.github.fugeekies.timeflies.ui.resources.equivalences_themes_summary
 import io.github.fugeekies.timeflies.ui.resources.equivalences_uncheck_all
 import io.github.fugeekies.timeflies.ui.resources.ok
+import io.github.fugeekies.timeflies.ui.resources.themes_link
 import io.github.fugeekies.timeflies.ui.text.familyLabel
 import io.github.fugeekies.timeflies.ui.theme.LocalStyle
 import org.jetbrains.compose.resources.pluralStringResource
@@ -50,13 +54,27 @@ internal fun ThemesFilter(
     modifier: Modifier = Modifier,
 ) {
     var open by remember { mutableStateOf(false) }
-    if (isAlbum) AlbumThemesLink(checked.size, Family.THEMES.size, onClick = { open = true }, modifier) else Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        OutlinedButton(onClick = { open = true }) { Text(stringResource(Res.string.equivalences_themes)) }
-        Text(
-            pluralStringResource(Res.plurals.equivalences_themes_summary, checked.size, checked.size, Family.THEMES.size),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    if (isAlbum) {
+        AlbumThemesLink(checked.size, Family.THEMES.size, onClick = { open = true }, modifier)
+    } else if (LocalStyle.current.displayStyle == DisplayStyle.POLAROID) {
+        // A plain underlined line, as on the mock-up (27/12/2026).
+        TextButton(onClick = { open = true }, modifier = modifier, contentPadding = PaddingValues(horizontal = 2.dp)) {
+            Text(
+                stringResource(Res.string.themes_link, checked.size, Family.THEMES.size),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textDecoration = TextDecoration.Underline,
+            )
+        }
+    } else {
+        Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedButton(onClick = { open = true }) { Text(stringResource(Res.string.equivalences_themes)) }
+            Text(
+                pluralStringResource(Res.plurals.equivalences_themes_summary, checked.size, checked.size, Family.THEMES.size),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
     if (open) ThemesDialog(checked, onFamily, onAll, onDismiss = { open = false })
 }

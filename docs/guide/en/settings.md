@@ -11,7 +11,7 @@ Every setting is saved as soon as it changes, with no button to confirm.
 ## Display
 
 - **Style**: the style of the whole app and of the widget, with a preview of each.
-  - **Polaroid** (default): a white-framed photo in the colour of the event's theme, ages written by hand.
+  - **Polaroid** (default): a white-framed photo, with a scenery in the colour of the theme and a drawing for each type of event, ages written by hand.
   - **VHS**: a tape and its label, always dark.
   - **Tear-off calendar**: a calendar page, with the number of years as a big red figure.
   - **Album**: a family album page, old prints held by photo corners with pencil notes; black paper in the dark theme, sage green in the light one.

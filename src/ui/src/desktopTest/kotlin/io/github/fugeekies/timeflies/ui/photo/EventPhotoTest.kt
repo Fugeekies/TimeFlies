@@ -25,7 +25,7 @@ class EventPhotoTest {
     private val width = 284
     private val height = 244
 
-    private fun paint(block: DrawScope.() -> Unit): PixelMap {
+    private fun paint(width: Int = this.width, height: Int = this.height, block: DrawScope.() -> Unit): PixelMap {
         val image = ImageBitmap(width, height)
         CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(image), Size(width.toFloat(), height.toFloat()), block)
         return image.toPixelMap()
@@ -57,6 +57,15 @@ class EventPhotoTest {
     }
 
     @Test
+    fun theNumberReadsOnEveryWidePhoto() {
+        for (family in Family.entries) {
+            val photo = paint { drawWideScenery(family) }
+            val ratio = contrastRatio(PhotoWriting, photo.lightest(0.04f..WIDE_NUMBER_END, 0.1f..0.9f))
+            assertTrue(ratio >= 3f, "number on the wide $family: ${"%.2f".format(ratio)} < 3")
+        }
+    }
+
+    @Test
     fun theLinesOfTheDrawingReadOnTheirShapes() {
         for (family in Family.entries) {
             val ratio = contrastRatio(PhotoLine, PhotoColors.of(family).dark)
@@ -73,6 +82,17 @@ class EventPhotoTest {
                 (0 until (width * 0.6f).toInt()).any { x -> difference(photo[x, y], scenery[x, y]) > 0.02f }
             }
             assertTrue(lowest <= height * DRAWING_BOTTOM, "$type goes down to ${lowest / height.toFloat()}")
+        }
+    }
+
+    @Test
+    fun everyWideDrawingStaysBesideTheNumber() {
+        val (wide, high) = 400 to 200
+        for (type in EventType.entries) {
+            val scenery = paint(wide, high) { drawWideScenery(type.family) }
+            val photo = paint(wide, high) { drawWideEventPhoto(type) }
+            val first = (0 until wide).first { x -> (0 until high).any { y -> difference(photo[x, y], scenery[x, y]) > 0.02f } }
+            assertTrue(first >= wide * WIDE_NUMBER_END, "$type starts at ${first / wide.toFloat()}")
         }
     }
 

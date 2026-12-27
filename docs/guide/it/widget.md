@@ -18,7 +18,7 @@ Si ridimensiona liberamente e sceglie il layout che ci sta:
 | 4 × 2 | la data, il numero di anni, il titolo, il tipo e l'anno, la tua età |
 | 4 × 3 e oltre | lo stesso, più i due anniversari successivi del giorno |
 
-- Prende i colori dello stile scelto (Polaroid, VHS, Calendario a strappo o Album).
+- Prende i colori dello stile scelto (Polaroid, VHS, Calendario a strappo o Album). In Polaroid, il numero di anni è scritto su una piccola foto dell'evento.
 - **Toccare il widget** apre TimeFlies su Oggi.
 - Il pulsante **›**, in basso a destra, passa all'anniversario successivo del giorno, poi torna al primo. Compare solo se ce ne sono diversi.
 - Mostra solo gli anniversari del giorno, mai quelli dei giorni successivi. Se oggi non ce n'è nessuno, mostra «Niente oggi. Goditela, non stai invecchiando.»

@@ -51,7 +51,7 @@ import io.github.fugeekies.timeflies.ui.resources.equivalences_back_to_settings
 import io.github.fugeekies.timeflies.ui.resources.equivalences_gap
 import io.github.fugeekies.timeflies.ui.resources.equivalences_gap_none
 import io.github.fugeekies.timeflies.ui.resources.equivalences_temporary
-import io.github.fugeekies.timeflies.ui.resources.equivalences_themes_short
+import io.github.fugeekies.timeflies.ui.resources.themes_link
 import io.github.fugeekies.timeflies.ui.resources.people_add
 import io.github.fugeekies.timeflies.ui.resources.people_add_hint
 import io.github.fugeekies.timeflies.ui.resources.years_count
@@ -162,7 +162,7 @@ private fun AddAge(onClick: () -> Unit) {
 internal fun AlbumThemesLink(checked: Int, total: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.CenterStart) {
         Text(
-            stringResource(Res.string.equivalences_themes_short, checked, total),
+            stringResource(Res.string.themes_link, checked, total),
             style = MaterialTheme.typography.bodyMedium,
             textDecoration = TextDecoration.Underline,
             color = MaterialTheme.colorScheme.onBackground,

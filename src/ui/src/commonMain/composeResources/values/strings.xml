@@ -14,6 +14,8 @@
     <string name="loading">Chargement…</string>
     <string name="load_error">Impossible de lire les événements.</string>
     <string name="round_chip">Chiffre rond</string>
+    <string name="round_sticker">chiffre\nrond !</string>
+    <string name="polaroid_legend">%1$s, %2$s</string>
     <!-- Ornaments of the VHS tape (docs/UI_DESIGN_SPEC.md, § 1), not read by screen readers. -->
     <string name="vhs_play">▶ PLAY</string>
     <string name="vhs_rec">● REC</string>
@@ -229,7 +231,7 @@
     </plurals>
     <string name="equivalences_gap_none">Moins d'un an d'écart</string>
     <string name="equivalences_themes">Thèmes</string>
-    <string name="equivalences_themes_short">Thèmes : %1$d sur %2$d</string>
+    <string name="themes_link">Thèmes : %1$d sur %2$d</string>
     <plurals name="equivalences_themes_summary">
         <item quantity="one">%1$d thème sur %2$d</item>
         <item quantity="other">%1$d thèmes sur %2$d</item>
