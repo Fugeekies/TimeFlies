@@ -47,11 +47,11 @@ Règles du style Polaroïd dans toute l'application :
 - **Texte lisible** (`Atkinson Hyperlegible`) pour tout le reste : titres et détails des cartes, menus, réglages, boutons. Les menus restent aussi clairs qu'en Éphéméride.
 - Cartes des listes : fond blanc cassé, coins de 6 px, ombre légère, sans bordure.
 
-Jetons de la maquette (clair) : fond `#E8DFD2`, cartes `#FBFAF7`, encre `#2B2420`, texte secondaire `#6A5D52`, accent `#9A4E1C`. Version sombre « chambre noire » et contrastes vérifiés au jalon 9 (décision du 15/11/2026, § 2 et « Accessibilité »). Le Polaroïd reste un tirage clair dans les deux thèmes : son cadre et sa photo gardent leurs couleurs, l'encre manuscrite reste foncée.
+Jetons de la maquette de 2026 (clair, revus au jalon 19, § 2) : fond `#E8DFD2`, cartes `#FBFAF7`, encre `#2B2420`, texte secondaire `#6A5D52`, accent `#9A4E1C`. Version sombre « chambre noire » et contrastes vérifiés au jalon 9 (décision du 15/11/2026, § 2 et « Accessibilité »). Le Polaroïd reste un tirage clair dans les deux thèmes : son cadre et sa photo gardent leurs couleurs, l'encre manuscrite reste foncée.
 
-##### Le beau tirage (décision du 27/12/2026, jalon 19, pas encore codé)
+##### Le beau tirage (décision du 27/12/2026, jalon 19)
 
-Le Polaroïd garde son esprit, mais la photo ressemble enfin à une photo. Maquettes : [`TodayPolaroidTirage.png`](maquettes/android/TodayPolaroidTirage.png) et [`EquivalencesPolaroidTirage.png`](maquettes/android/EquivalencesPolaroidTirage.png). Une fois codé, il remplace « Le cadre et la photo » ci-dessous.
+Le Polaroïd garde son esprit, mais la photo ressemble enfin à une photo. Maquettes : [`TodayPolaroidTirage.png`](maquettes/android/TodayPolaroidTirage.png) et [`EquivalencesPolaroidTirage.png`](maquettes/android/EquivalencesPolaroidTirage.png). Il remplace « Le cadre et la photo » ci-dessous, gardé pour mémoire.
 
 - **Photo** : l'aplat de couleur devient un **décor par famille**, en dégradé, sous le dessin du type. Par-dessus, le vieillissement du tirage : bords assombris et fuite de lumière orangée à gauche. Tout reste dessiné par l'application, sans image.
 
@@ -61,23 +61,25 @@ Le Polaroïd garde son esprit, mais la photo ressemble enfin à une photo. Maque
 | Musique | `#F0799D` → `#9C1F50` | deux projecteurs de scène |
 | Politique & histoire | `#B5A48F` → `#5E5044` | soleil et collines |
 | Jeux vidéo & tech | `#5FB0FF` → `#1B4FA8` | halo et horizon quadrillé |
-| Séries & télé, Sport, événements personnels | à dessiner | à dessiner |
+| Séries & télé | `#A892FF` → `#45289E` | barres d'une mire de télévision, bande sombre en bas |
+| Sport | `#63C98D` → `#0E6238` | projecteurs de stade, ligne de touche |
+| Événements personnels | `#5CCFC4` → `#0B5E59` | guirlande lumineuse |
 
 - **Dessin du type** : trait crème opaque `#FFF9EC`, formes remplies de la teinte foncée du décor et ombre portée, au lieu du filigrane à 42 %. Il est centré en haut de la photo et **ne chevauche jamais le nombre d'années**, écrit en blanc en bas à gauche.
 - **Cadre** : le ruban adhésif disparaît, et l'ombre ne laisse plus de double bord. Sous la photo, le titre, puis « 5 décembre 2001, tu avais 10 ans ».
 - **« Chiffre rond »** : une **gommette rouge** ronde (`#C8381F`, texte blanc manuscrit) collée sur le coin en haut à droite du cadre, au lieu de la puce.
 - **Listes** : plus de carte. Chaque ligne a un **mini-Polaroïd** incliné à gauche (décor et dessin de l'événement), le titre et les détails au milieu, le nombre d'années manuscrit à droite.
-- **Fond** : kraft légèrement éclairé au centre (`#F0E8DB` → `#E4D9C9`).
-- **Deux dessins pour les grands événements** : la **mort d'une personnalité** est un buste en grand avec un **bandeau de deuil** noir dans le coin en bas à droite de la photo, par-dessus le buste, jamais en travers de toute la photo ; les autres grands événements sont une **une de journal**. Un type n'ayant qu'un dessin, ces morts ont leur **type à part**, `public-figure-death` (décision du 27/12/2026, [`EVENTS_DATA.md`](EVENTS_DATA.md), « Grandes figures »). La maquette d'Équivalences date d'avant ce choix : la paire Rosa Parks ↔ élection de Léon XIV n'existera plus. Le globe est abandonné : il faisait penser à Internet.
+- **Fond** : kraft légèrement éclairé au centre (`#F0E8DB` → `#E4D9C9`) ; en sombre, « chambre noire » éclairée de même (`#2B221D` → `#1C1714`). Les tirages, eux, restent clairs dans les deux thèmes.
+- **Deux dessins pour les grands événements** : la **mort d'une personnalité** est un buste en grand avec un **bandeau de deuil** noir dans le coin en bas à droite de la photo, par-dessus le buste, jamais en travers de toute la photo ; les autres grands événements sont une **une de journal**. Un type n'ayant qu'un dessin, ces morts ont leur **type à part**, `public-figure-death` (décision du 27/12/2026, [`EVENTS_DATA.md`](EVENTS_DATA.md), « Grandes figures »). La maquette d'Équivalences date d'avant ce choix : la paire Rosa Parks ↔ élection de Léon XIV n'existe plus. Le globe est abandonné : il faisait penser à Internet.
 
-**À valider avant de coder** :
-1. La maquette n'écrit plus la famille (« CINÉMA · 2001 ») ni la nature (« Sortie au cinéma ») sur la feuille du jour. Les garder quelque part, ou seulement dans la description lue par TalkBack et le Narrateur ?
-2. Équivalences avec deux ou trois âges ajoutés : la maquette ne montre que deux tirages côte à côte.
-3. Le thème sombre, « Quel âge ? », Réglages, le widget et la fenêtre Windows n'ont pas de maquette. Proposition : les tirages restent clairs et seul le fond suit la palette « chambre noire ».
+**Décisions du 27/12/2026**, qui tranchent les points restés ouverts :
+1. **Ni la famille ni la nature** ne sont écrites sur la feuille du jour, comme sur la maquette, mais TalkBack et le Narrateur les lisent toujours. Les listes gardent la nature.
+2. **Équivalences avec deux ou trois âges ajoutés** : tout sur une seule ligne, trois ou quatre petites photos côte à côte. Seule exception, quand le texte du système est agrandi à plus de 130 % : deux tirages par ligne, sinon les titres seraient coupés.
+3. **Écrans sans maquette** (« Quel âge ? », Réglages, premier lancement, widget, fenêtre Windows, thème sombre) : même style étendu, à juger sur les captures. En sombre, les tirages restent clairs et seul le fond suit la palette « chambre noire ».
 
-Les contrastes du nombre d'années, du dessin et de la gommette sont à ajouter à `ContrastTest`, au point le plus clair du dégradé.
+**Dans le code** : les photos sont dans `ui/photo/` (`EventPhoto`, `Scenery.kt`, `TypeDrawings.kt`), sans rien savoir du style, pour servir à d'autres styles à photo ; les cadres sont dans `ui/polaroid/`. Le survol et le toucher s'affichent sur le tirage incliné lui-même. `ContrastTest` et `EventPhotoTest` vérifient la gommette, les encres du cadre, le nombre d'années au point le plus clair de chaque décor, les traits sur leurs formes, et qu'aucun dessin ne descend sur le nombre.
 
-##### Le cadre et la photo (décision du 17/11/2026, qui remplace celle du 14/11/2026)
+##### Le cadre et la photo (décision du 17/11/2026, remplacée par « Le beau tirage » le 27/12/2026)
 
 - **Le cadre** est blanc cassé pour tous les événements, comme sur la maquette. Les cadres de la couleur de la décennie et le chiffre de la décennie écrit dans le coin (décision du 14/11/2026) sont abandonnés : ce n'était pas beau.
 - **La photo** garde la couleur de la famille, avec en filigrane (blanc à 42 %), en haut à droite, **un dessin au trait par type** : pop-corn (blockbuster), crayon et étincelle (film d'animation), masques de théâtre (comédie française), planète et étoiles (épisode de saga). Un type sans dessin prend celui de sa famille : clap, télévision, vinyle, ballon, manette, monument. Les dessins des autres types arrivent avec leurs données. Types de sport ajoutés le 18/11/2026 : couronne de laurier autour d'une étoile (titre mondial), raquette et balle (Grand Chelem), vélo de course (Tour de France).
@@ -95,18 +97,20 @@ L'application suit le thème du système (clair ou sombre). Toutes les couleurs 
 
 | Jeton | Clair | Sombre | Usage |
 |---|---|---|---|
-| `background` | `#E8DFD2` papier kraft | `#1C1714` brun nuit | fond des écrans |
+| `background` | `#E4D9C9` papier kraft, éclairé au centre en `#F0E8DB` | `#1C1714` brun nuit, éclairé au centre en `#2B221D` | fond des écrans |
 | `surface` | `#FBFAF7` blanc cassé | `#2A231F` | cartes (le cadre de la photo reste blanc cassé dans les deux thèmes) |
 | `onSurface` | `#2B2420` encre | `#F1E8DD` crème | texte principal |
-| `onSurfaceVariant` | `#6A5D52` | `#BFAF9F` | libellés, dates, textes secondaires |
-| `primary` | `#9A4E1C` brun cuivré | `#E39A62` cuivre clair | âges manuscrits, onglet actif, boutons principaux |
+| `onSurfaceVariant` | `#5F5347` | `#BFAF9F` | libellés, dates, textes secondaires |
+| `primary` | `#944A19` brun cuivré (`#9A4E1C` sur la maquette, assombri d'un cran pour lire à 4,5:1 sur le kraft, 4,33:1 avant) | `#E39A62` cuivre clair | âges manuscrits, onglet actif, boutons principaux |
+| `secondary` | `#7A3B10` | `#E39A62` | libellé de l'onglet actif |
 | `outline` | `#D6CBBC` | `#4A3F37` | séparateurs |
-| `secondaryContainer` | `#F1E1D3` | `#4A3426` | onglet actif, pastille « Chiffre rond » |
+| `secondaryContainer` | `#F1E1D3` | `#4A3426` | onglet actif |
+| gommette « Chiffre rond » (27/12/2026) | `#C8381F`, texte blanc | les mêmes | coin du cadre |
 | silhouettes des personnes (toi, puis les 3 âges ajoutés, décision du 17/11/2026) | `#B4501E` rouille, `#0E7C7B` bleu canard, `#7A4A9E` prune, `#4F6B12` olive | `#F08A55`, `#4FC3C0`, `#C3A3F0`, `#B5D168` | « Quel âge ? », Équivalences |
 
 Palette sombre « chambre noire » : décision du 15/11/2026. L'application suit le thème du système ; sur Android, la fenêtre prend aussi le fond du thème avant la première image (`values-night/themes.xml`).
 
-La photo du jour prend la couleur de la famille de l'événement (§ 3), légèrement passée.
+La photo du jour prend le décor de la famille de l'événement (§ 1, « Le beau tirage »). Sur un tirage, clair dans les deux thèmes, les silhouettes gardent leurs couleurs du thème clair.
 
 #### VHS (jalon 14, sombre seulement)
 
@@ -156,7 +160,7 @@ Une pastille de couleur (point de 8 dp et puce de filtre) indique la famille de 
 | Politique & histoire | `#8A7F72` taupe |
 
 ### 4. Chiffres ronds
-Un anniversaire rond est signalé par une puce « Chiffre rond » : fond `primary` à 12 %, texte `primary`. Multiples de 10 et de 5 ont la même puce ; l'ordre d'affichage suffit à les distinguer (voir `EVENTS_DATA.md`).
+Un anniversaire rond est signalé par une puce « Chiffre rond » : fond `primary` à 12 %, texte `primary` ; en Polaroïd, par une gommette rouge collée sur le coin du cadre (« chiffre rond ! », décision du 27/12/2026). Multiples de 10 et de 5 ont la même puce ; l'ordre d'affichage suffit à les distinguer (voir `EVENTS_DATA.md`).
 
 ### 5. Typographies (embarquées)
 Les polices sont **embarquées** dans l'application (ressources Compose, licence SIL OFL) : ni Android ni Windows ne les fournissent, et les télécharger serait une connexion réseau.
@@ -219,8 +223,8 @@ Quatre destinations, dans cet ordre (« Quel âge ? » avant Équivalences, déc
 
 ## ♿ Accessibilité
 
-* Contraste AA au minimum sur les deux thèmes (texte 4,5:1, grand chiffre 3:1), vérifié par un test (`ContrastTest`, module `ui`) : jetons clairs et sombres, silhouettes, encres du cadre blanc cassé du Polaroïd. Sur la photo, le grand chiffre et l'étiquette prennent, du blanc ou de l'encre, celle qui se lit le mieux sur la couleur de la famille (jalon 9).
-* Les tailles de police suivent le réglage du système ; à 200 %, les cartes passent sur plusieurs lignes au lieu de couper le texte. Seul le grand chiffre de la photo garde sa taille (il fait déjà 120 dp et la photo ne pourrait pas le contenir), le nombre d'années étant aussi lu par la description.
+* Contraste AA au minimum sur les deux thèmes (texte 4,5:1, grand chiffre 3:1), vérifié par un test (`ContrastTest`, module `ui`) : jetons clairs et sombres, silhouettes, encres du cadre blanc cassé du Polaroïd. Sur la photo, le nombre d'années est toujours blanc : `EventPhotoTest` vérifie qu'il se lit (3:1) au point le plus clair de chaque décor (jalon 19).
+* Les tailles de police suivent le réglage du système ; à 200 %, les cartes passent sur plusieurs lignes au lieu de couper le texte. Seuls le nombre d'années écrit sur la photo et la gommette gardent leur taille (la photo ne pourrait pas les contenir), le nombre d'années étant aussi lu par la description. Dans les listes, il passe sous le texte au-delà de 130 %.
 * Chaque carte a une description pour TalkBack et le Narrateur Windows, par exemple : « Intouchables, sortie au cinéma le 2 novembre 2011, il y a 15 ans. Tu avais 20 ans. »
 * Zones tactiles de 48 dp minimum. Sur Windows, tout se fait aussi au clavier (Tab, Entrée, flèches dans les listes).
 * Animations réduites quand le système le demande (photo ou feuille affichée directement, sans effet) : sur Android, échelle de durée des animations à 0 (« Supprimer les animations ») ; sur Windows, `MinAnimate = 0` dans `HKCUControl PanelDesktopWindowMetrics`, que « Afficher les animations dans Windows » désactivé met aussi à 0 (à confirmer sur un PC).
@@ -229,7 +233,7 @@ Quatre destinations, dans cet ordre (« Quel âge ? » avant Équivalences, déc
 ## ✨ Animation
 
 Une seule animation marquante, à l'ouverture de l'écran Aujourd'hui, une fois par jour (pas à chaque retour sur l'écran) :
-* **Polaroïd (V1)** : la photo du jour **se développe** en 1,6 s : l'aplat de couleur apparaît peu à peu sur le blanc, puis l'écriture (décision du 15/11/2026, codée au jalon 9, à juger à l'écran). Une fois par jour et par lancement de l'application.
+* **Polaroïd (V1)** : la photo du jour **se développe** en 1,6 s : la photo apparaît peu à peu sur le blanc, puis le nombre d'années, l'écriture et la gommette (décision du 15/11/2026, codée au jalon 9, à juger à l'écran). Une fois par jour et par lancement de l'application.
 * **VHS (jalon 14)** : le compteur de bande défile de `00:00:00` jusqu'au nombre d'années en 1,6 s, aux mêmes conditions que la photo du Polaroïd.
 * **Éphéméride (jalon 15)** : la feuille de la veille (avec sa date) s'arrache vers le haut depuis la ligne de perforation, en tournant un peu et en s'effaçant, et laisse apparaître celle du jour : 0,3 s d'attente puis 1,3 s, aux mêmes conditions que la photo du Polaroïd.
 

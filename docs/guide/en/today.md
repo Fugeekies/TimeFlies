@@ -11,15 +11,18 @@ When no event is scheduled today, Today shows a dedicated presentation instead o
 
 At the top, the most striking anniversary of the day: the number of years in large type, the title of the event, its kind and date ("Cinema release · 2 November 2011"), and **You were 20.**
 
-- **Round numbers** come first (10, 15, 20, 25 years…) and carry the **Round number** chip.
+- **Round numbers** come first (10, 15, 20, 25 years…) and carry the **Round number** chip, a red "round number!" sticker in Polaroid.
 - For an event before your birth, your age is negative: "You were −3."
 - **No anniversary today**: the sheet shows the first one of the next 7 days ("In 3 days") with "turns 25".
 - The sheet takes the shape of the style chosen in [Settings › Display](settings.md#display): a **Polaroid** photo, a **VHS** tape or a **Tear-off calendar** page. The first time you open it each day, a short animation brings it in (the photo develops, the tape counter runs or yesterday's page is torn off), unless your device asks for fewer animations.
+- In **Polaroid**, the photo has a scenery in the colour of the theme and a drawing for the type of event. The kind is not written on the sheet; TalkBack and Narrator read it.
 
 ## Below
 
 - **Also today**: the other anniversaries of the day.
 - **Coming up…**: the anniversaries of the next 7 days, grouped by day ("Wednesday 4 November · in 2 days").
+
+In Polaroid, each anniversary in these lists has its own little photo, with the number of years on the right.
 
 **Tapping the sheet or a card** opens [How old?](event-ages.md) on that event.
 

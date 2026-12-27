@@ -28,14 +28,15 @@ Points laissés ouverts par des jalons livrés, regroupés ici pour ne pas garde
 
 ### Jalon 19 — Polaroïd : le beau tirage
 Le style par défaut, mieux fini (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 1, « Le beau tirage »).
-- [ ] Trancher les trois points « À valider » de la spec.
-- [ ] Type `public-figure-death` (décision du 27/12/2026) : nom du type dans les cinq langues, et morts de personnalités déplacées de `world-event` vers `assets/events/history/public-figure-death/`, dates inchangées ([`EVENTS_DATA.md`](EVENTS_DATA.md), « Grandes figures »).
-- [ ] Décors de photo par famille, communs aux styles à photo : les quatre de la maquette, puis Séries & télé, Sport et événements personnels.
-- [ ] Dessins des types en trait plein ; buste au bandeau de deuil et une de journal à la place du globe.
-- [ ] Feuille du jour, gommette « Chiffre rond » (cinq langues) et mini-Polaroïds des listes d'Aujourd'hui.
-- [ ] Équivalences en tirages côte à côte, puis « Quel âge ? », le widget et l'aperçu de Réglages.
-- [ ] Thème sombre, `ContrastTest`, texte à 200 %, benchmark des pages.
-- [ ] Captures du site et guide d'utilisation dans les cinq langues.
+- [x] Trancher les trois points « À valider » de la spec (décisions du 27/12/2026).
+- [x] Type `public-figure-death` (décision du 27/12/2026) : nom du type dans les cinq langues, et morts de personnalités déplacées de `world-event` vers `assets/events/history/public-figure-death/`, dates inchangées ([`EVENTS_DATA.md`](EVENTS_DATA.md), « Grandes figures »).
+- [x] Décors de photo par famille, communs aux styles à photo : les quatre de la maquette, puis Séries & télé, Sport et événements personnels.
+- [x] Dessins des types en trait plein ; buste au bandeau de deuil et une de journal à la place du globe.
+- [x] Feuille du jour, gommette « Chiffre rond » (cinq langues) et mini-Polaroïds des listes d'Aujourd'hui.
+- [x] Équivalences en tirages côte à côte, puis « Quel âge ? », le widget et l'aperçu de Réglages.
+- [x] Thème sombre, `ContrastTest`, texte à 200 %, benchmark des pages.
+- [x] Captures du site et guide d'utilisation dans les cinq langues.
+- [ ] Vérifier le widget sur un téléphone (compilé et dessiné hors écran seulement) et relire les captures avant de fusionner la PR.
 
 ## À faire : les données, par thème
 

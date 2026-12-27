@@ -6,7 +6,7 @@
 
 ## Die Altersangaben oben
 
-Dieselben wie bei [Wie alt?](event-ages.md): dein Alter, dann **Alter hinzufügen** für eine bis drei weitere Personen, jede mit ihrer eigenen Farbe. Ein Tipp auf ein Alter ändert es oder nimmt es weg (**Entfernen**). Unter den Altersangaben der Abstand zu jeder Person („20 Jahre Abstand“).
+Dieselben wie bei [Wie alt?](event-ages.md): dein Alter, dann **Alter hinzufügen** für eine bis drei weitere Personen, jede mit ihrer eigenen Farbe. Ein Tipp auf ein Alter ändert es oder nimmt es weg (**Entfernen**). Unter den Altersangaben der Abstand zu jeder Person („20 Jahre Abstand“). Im Stil Polaroid wird **Alter hinzufügen** nach dem ersten Alter zu einem runden „+“ und die Themen zu einem unterstrichenen Link („Themen: 6 von 6“).
 
 - **Ohne hinzugefügtes Alter** fordert dich der Bildschirm auf, eines hinzuzufügen.
 - **Kleiner Abstand**: Unter 5 Jahren warnt ein Fenster, dass die Entsprechungen nicht unbedingt aussagekräftig sind. Erlaubt ist es trotzdem.
@@ -17,6 +17,7 @@ Dieselben wie bei [Wie alt?](event-ages.md): dein Alter, dann **Alter hinzufüge
 - Eine Karte pro Ereignis deines Lebens, vom neuesten zum ältesten, oben mit seiner Art („Tod einer Musikikone“).
 - Nebeneinander, in der Reihenfolge der Altersangaben: **dein Ereignis**, dann **die Entsprechung jeder Person**, mit Datum und ihrem damaligen Alter. Eine Person ohne Entsprechung für dieses Ereignis erhält ein „—“.
 - Ab drei Spalten werden die Karten kompakter (kurzes Datum, ohne Art).
+- Im Stil **Polaroid** hat jede Person ihr eigenes Foto, auf dem ihr Alter steht: zwei Fotos nebeneinander oder drei bis vier kleine in einer Zeile (zwei pro Zeile, wenn der Text deines Geräts vergrößert ist).
 - **Ein Tipp auf eine Karte** öffnet [Wie alt?](event-ages.md) mit deinem Ereignis.
 
 ## Themen

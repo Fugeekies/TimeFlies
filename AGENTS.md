@@ -37,7 +37,7 @@ Les points marqués **À valider** et les « Questions ouvertes » de ces docume
 - Chaque événement a une date **au jour près** et un **type** précis (sitcom culte, star du foot, mort d'une star de la musique, console…), qui sert à apparier les équivalences.
 - Les événements sont rangés à part du code, dans `assets/events/<famille>/<type>/<origine>[/<sous-catégorie>].json` (décision du 16/11/2026, `docs/EVENTS_DATA.md`) : un fichier par groupe, qui sert aussi au filtre de Réglages. Le type vient du dossier.
 - Une date doit être vérifiée avant d'être ajoutée : ne jamais inventer une date ou un événement.
-- **Chaque type a son dessin au trait** pour la photo du Polaroïd (`TypeDrawings.kt`, décision du 17/11/2026) : ajouter un type, c'est aussi lui dessiner un motif simple, sans logo ni œuvre réelle. Le `when` sur `EventType` n'a pas de cas par défaut : un type sans dessin ne compile pas.
+- **Chaque type a son dessin au trait** pour les photos (`ui/photo/TypeDrawings.kt`, décision du 17/11/2026 ; en trait plein sur un décor par famille, `Scenery.kt`, décision du 27/12/2026) : ajouter un type, c'est aussi lui dessiner un motif simple, sans logo ni œuvre réelle. Le `when` sur `EventType` n'a pas de cas par défaut : un type sans dessin ne compile pas.
 
 ## Distribution
 

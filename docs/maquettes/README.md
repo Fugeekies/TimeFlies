@@ -21,7 +21,7 @@ Les cadres de la couleur de la décennie, avec leur chiffre écrit à la main (1
 
 ### Polaroïd : le beau tirage (décision du 27/12/2026, jalon 19)
 
-Ces maquettes remplaceront le Polaroïd actuel. Journée du samedi 5 décembre 2026, avec de vrais événements de la base.
+Codé au jalon 19 pour tous les écrans ; les autres n'ont pas de maquette (décisions du 27/12/2026, [`UI_DESIGN_SPEC.md`](../UI_DESIGN_SPEC.md) § 1). La paire Rosa Parks ↔ élection de Léon XIV n'existe plus depuis le type `public-figure-death`. Journée du samedi 5 décembre 2026, avec de vrais événements de la base.
 
 | Aujourd'hui | Équivalences |
 |---|---|
