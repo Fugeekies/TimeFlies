@@ -21,6 +21,14 @@ Les cadres de la couleur de la décennie, avec leur chiffre écrit à la main (1
 
 Les écrans ci-dessous sont dessinés en Éphéméride. Leur **mise en page** vaut pour la V1 ; en V1, ils prennent les couleurs du Polaroïd et ses âges manuscrits sur le bandeau de gauche des cartes (voir [`UI_DESIGN_SPEC.md`](../UI_DESIGN_SPEC.md) § 1). Ils ne seront pas redessinés avant le code.
 
+### Album (décision du 27/12/2026, jalon 20)
+
+Nouveau style, à coder après le beau tirage du Polaroïd. Journée du samedi 5 décembre 2026, avec de vrais événements de la base.
+
+| Aujourd'hui | Quel âge ? | Équivalences | Aujourd'hui, thème clair |
+|---|---|---|---|
+| ![Aujourd'hui, Album](android/TodayAlbum.png) | ![Quel âge ?, Album](android/EventAgesAlbum.png) | ![Équivalences, Album](android/EquivalencesAlbum.png) | ![Aujourd'hui, Album clair](android/TodayAlbumLight.png) |
+
 ## Android (mise en page, dessinée en Éphéméride)
 
 | Premier lancement | Équivalences | Mon équivalent (remplacé par « Quel âge ? », décision du 15/11/2026) | Réglages | Widget |

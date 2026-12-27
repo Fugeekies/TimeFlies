@@ -25,6 +25,11 @@ Comme sur Équivalences, aucune personne n'a de nom à l'écran : chacune a sa s
 * Les événements de moins d'un an n'apparaissent pas (décision du 13/11/2026).
 * Toucher une carte d'**Aujourd'hui** (la feuille comprise) ou d'**Équivalences** (l'événement de l'utilisateur) ouvre cet écran avec le titre de l'événement dans la recherche : sa ligne s'affiche aussitôt.
 
+#### En style Album (décision du 27/12/2026, jalon 20)
+* Maquette : [`EventAgesAlbum.png`](../maquettes/android/EventAgesAlbum.png).
+* Chaque ligne a un petit tirage à gauche ; les âges sont écrits au crayon, chacun dans la couleur de sa personne. Le titre de la famille est une étiquette rouge.
+* **À valider** : la place du bouton « i » des sources, absent de la maquette.
+
 #### Sans mois et année de naissance
 * En haut, à la place du bandeau : « Indique ton mois et ton année de naissance pour voir ton âge à chaque événement. », le bouton **« Ouvrir les réglages »** et le bouton secondaire « Choisir des âges » (ton âge à la volée). La recherche et la liste restent utilisables, sans les âges.
 

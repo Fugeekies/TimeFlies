@@ -9,13 +9,14 @@ Ce document définit l'identité visuelle, la charte graphique et l'ergonomie de
 ## 🎨 Identité & charte graphique
 
 ### 1. Styles d'affichage (décisions du 13/11/2026)
-Trois styles sont prévus. Chaque style a son propre jeu de jetons (couleurs, polices, ornements) ; la mise en page des écrans, elle, est la même dans tous. Maquettes : [`maquettes/`](maquettes/README.md).
+Quatre styles sont prévus. Chaque style a son propre jeu de jetons (couleurs, polices, ornements) ; la mise en page des écrans, elle, est la même dans tous. Maquettes : [`maquettes/`](maquettes/README.md).
 
 | Style | Version | Pourquoi |
 |---|---|---|
 | **Polaroïd** | **V1**, seul style livré (décision du 13/11/2026, qui remplace celle donnant l'Éphéméride en V1) | Le plus beau pour la feuille du jour ; les âges écrits à la main sur les bandeaux. |
 | **Éphéméride** | Jalon 15, après le VHS | Le plus clair pour les menus et les listes. |
 | **VHS** | Jalon 14, avancé avant l'Éphéméride (décision du 17/11/2026) | L'ambiance cassette des années 80-90, comme sur la maquette. |
+| **Album** | Jalon 20, après le beau tirage du Polaroïd (décision du 27/12/2026) | De vieilles photos collées dans un album, annotées au crayon. |
 
 Depuis le VHS (jalon 14), l'utilisateur choisit dans **Réglages › Affichage** (Polaroïd par défaut), et le style s'applique aussitôt à toute l'application et au widget. Chaque style est un jeu de jetons (`StyleTokens`, `ColorScheme`) : l'ajout de l'Éphéméride (jalon 15) n'a pas touché à la mise en page des écrans.
 
@@ -39,6 +40,24 @@ Règles du style VHS dans toute l'application :
 - Cartes des listes : fond `#1B1824`, bordure fine `#2E2940`, coins de 10 dp, sans ombre.
 - Les ornements (« ● REC », « ▶ PLAY », chevrons) ne sont pas lus par TalkBack et le Narrateur.
 
+#### Album (jalon 20, décision du 27/12/2026, pas encore codé)
+Une page d'album de famille : de vieux tirages collés sur du papier épais et annotés au crayon. Maquettes : [`TodayAlbum.png`](maquettes/android/TodayAlbum.png), [`TodayAlbumLight.png`](maquettes/android/TodayAlbumLight.png), [`EventAgesAlbum.png`](maquettes/android/EventAgesAlbum.png) et [`EquivalencesAlbum.png`](maquettes/android/EquivalencesAlbum.png).
+
+- **Un style à part**, qui ne remplace pas le Polaroïd (toujours par défaut).
+- **La page** : papier noir en sombre, vert sauge en clair, selon le thème du système. **Pas de reliure** ni de spirale.
+- **Les photos** : tirages à **bord blanc dentelé**, sans la bande épaisse du Polaroïd, tenus par quatre **coins photo** noirs, à peine inclinés. Le décor par famille et le dessin du type sont ceux du beau tirage du Polaroïd (jalon 19).
+- **L'écriture** : tout est écrit sur la page, jamais sur la photo. Nombres d'années, titres d'écran et légende du jour au crayon (`Caveat`) ; titres et détails des listes en `Atkinson Hyperlegible`.
+- **Les étiquettes** : titres de section et « Chiffre rond » sur une bande rouge en relief, comme sortie d'une étiqueteuse (capitales blanches espacées, `Atkinson Hyperlegible` gras).
+- **La feuille du jour** : le nombre d'années en très grand au-dessus de la photo, avec une flèche au crayon vers elle.
+- **Exception à la mise en page commune** (décision du 27/12/2026) : le nombre d'années est hors de la photo, et « Aussi aujourd'hui » est en **deux colonnes**.
+- La flèche et les coins photo sont des ornements, non lus par TalkBack et le Narrateur.
+
+**À valider avant de coder** :
+1. Aux grandes tailles de police : proposition, repasser « Aussi aujourd'hui » et Équivalences sur une colonne.
+2. Équivalences avec deux ou trois âges ajoutés : la maquette n'en montre qu'un.
+3. L'animation d'ouverture. Aucune n'est dessinée.
+4. Réglages, premier lancement, widget, fenêtre et notification Windows, encart des journées internationales, bouton « i » des sources : pas de maquette.
+
 #### Polaroïd (V1, maquette validée le 13/11/2026)
 La feuille du jour devient un **Polaroïd** : cadre blanc cassé (`#FBFAF7`, comme sur la maquette) avec bande épaisse en bas, où le titre et la légende (« sorti le 2 novembre 2011, tu avais 20 ans ») sont écrits à la main ; à la place de la photo, un aplat de la couleur de la famille de l'événement, légèrement passé, qui porte le nombre d'années en grand et en blanc. La photo est inclinée, un ruban adhésif la tient en haut. Ambiance claire et chaude.
 
@@ -55,9 +74,9 @@ Jetons de la maquette (clair) : fond `#E8DFD2`, cartes `#FBFAF7`, encre `#2B2420
 - **La photo** garde la couleur de la famille, avec en filigrane (blanc à 42 %), en haut à droite, **un dessin au trait par type** : pop-corn (blockbuster), crayon et étincelle (film d'animation), masques de théâtre (comédie française), planète et étoiles (épisode de saga). Un type sans dessin prend celui de sa famille : clap, télévision, vinyle, ballon, manette, monument. Les dessins des autres types arrivent avec leurs données. Types de sport ajoutés le 18/11/2026 : couronne de laurier autour d'une étoile (titre mondial), raquette et balle (Grand Chelem), vélo de course (Tour de France).
 - Tout est dessiné par l'application (vectoriel) : aucune image, aucun droit, aucun poids ajouté.
 
-#### Règles communes aux trois styles
+#### Règles communes à tous les styles
 - Contraste AA dans les trois, en clair et en sombre (VHS peut ne proposer que le sombre).
-- Les couleurs des familles (§ 3) et la puce « Chiffre rond » (§ 4) gardent leur sens dans les trois styles.
+- Les couleurs des familles (§ 3) et la puce « Chiffre rond » (§ 4) gardent leur sens dans tous les styles.
 - Aucune image photographique d'une œuvre réelle (affiche, pochette) : les styles n'utilisent que des formes dessinées et du texte.
 
 ### 2. Palettes (clair et sombre)
@@ -115,6 +134,24 @@ Couleurs de la maquette ([`maquettes/android/TodayVhs.html`](maquettes/android/T
 
 Contrastes vérifiés par `ContrastTest`. Sur le widget, le nombre est dessiné une fois en `#D3243B`, lisible sur la feuille claire et la feuille sombre (au moins 3:1).
 
+#### Album (jalon 20, clair et sombre selon le système)
+
+Couleurs des maquettes du 27/12/2026, à vérifier par `ContrastTest` au codage.
+
+| Jeton | Clair | Sombre | Usage |
+|---|---|---|---|
+| `background` (du centre au bord) | `#D8DCCB` → `#C6CCB6` vert sauge | `#3A332E` → `#25201C` papier noir | page de l'album |
+| `surface` | `#EEF0E6` | `#1B1714` | champ de recherche, barre de navigation |
+| `onSurface` | `#24261D` | `#F7F1E6` | texte principal, crayon blanc |
+| `onSurfaceVariant` | `#474B3C` | `#CFC3B4` | dates, textes secondaires |
+| `primary` | `#8A2C12` crayon rouge | `#FFD66B` crayon jaune | nombres d'années, flèches, onglet actif |
+| `secondaryContainer` | `#D3D9C1` | `#443623` | onglet actif |
+| `outline` | `#A9B094` | `#40372F` | séparateurs |
+| silhouettes : toi, puis le premier âge ajouté | `#8E3A10`, `#0B5A59` | `#F59A68`, `#5FCFCC` | « Quel âge ? », Équivalences ; les deux dernières couleurs restent à choisir |
+| étiquettes | `#C7362B` → `#A9241B`, texte blanc | idem | titres de section, « Chiffre rond » |
+| coins photo | `#2B2E22` | `#0F0C0A` | ornement |
+| bord du tirage | `#FBFAF7` | idem | ornement |
+
 ### 3. Couleurs des familles d'événements
 Une pastille de couleur (point de 8 dp et puce de filtre) indique la famille de chaque événement. Couleurs choisies pour rester lisibles sur les deux fonds et ne pas reprendre le rouge `primary`.
 
@@ -137,6 +174,7 @@ Les polices sont **embarquées** dans l'application (ressources Compose, licence
 * **Polaroïd (V1) :** `Caveat` (manuscrite) pour les nombres d'années, le titre et la légende de la photo, le nom de l'application et les titres de section. Jamais en dessous de 20 sp, pour rester lisible.
 * **VHS (jalon 14) :** `Bungee` (capitales d'enseigne) pour les nombres d'années, le nom de l'application et les titres d'écran ; `VT323` (police de terminal) pour le compteur, « ● REC », « ▶ PLAY », la date de l'étiquette, la puce « CHIFFRE ROND » et les titres de section ; `Permanent Marker` (feutre) pour le titre de l'étiquette. Bungee et VT323 sous licence SIL OFL, Permanent Marker sous licence Apache 2.0 (`licenses/`).
 * **Éphéméride (jalon 15) :** `Big Shoulders Display` (noire pour les chiffres, grasse pour « ans », condensée), le style des chiffres d'éphéméride, pour le grand chiffre, les nombres d'années et les titres d'écran ; les titres de section en `Atkinson Hyperlegible`, petites capitales espacées. Sous licence SIL OFL (`licenses/`).
+* **Album (jalon 20) :** `Caveat` pour l'écriture au crayon et `Atkinson Hyperlegible` pour le reste, étiquettes comprises. Aucune nouvelle police.
 * **Échelle (sp)** : grand chiffre 96 (téléphone) / 120 (PC) ; titre d'écran 28 ; titre d'événement 20 ; texte 16 ; libellé 13 (majuscules, espacement des lettres 0,06 em).
 
 ### 6. Nom et icône (décision du 15/11/2026)
