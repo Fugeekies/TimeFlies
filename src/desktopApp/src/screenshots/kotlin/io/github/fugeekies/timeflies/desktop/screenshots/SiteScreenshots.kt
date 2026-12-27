@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Density
 import io.github.fugeekies.timeflies.data.events.JsonEventRepository
+import io.github.fugeekies.timeflies.data.personal.WithPersonalEvents
 import io.github.fugeekies.timeflies.domain.model.AppLanguage
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.PersonalEvent
@@ -68,6 +69,7 @@ fun main(args: Array<String>) {
         tap("Equivalences")
         capture("equivalences.png")
     }
+    session(output, phone, DisplayStyle.POLAROID, listOf(SAMPLE_PERSONAL_EVENT)) { capture("my-events.png") }
     session(output, phone, DisplayStyle.VHS) { capture("today-vhs.png") }
     session(output, phone, DisplayStyle.EPHEMERIS) { capture("today-ephemeris.png") }
     session(output, phone, DisplayStyle.ALBUM) { capture("today-album.png") }
@@ -81,6 +83,9 @@ private class Frame(val widthDp: Int, val heightDp: Int, val density: Float)
 private val TODAY = LocalDate(2026, 12, 5)
 private const val TODAY_EVENT = "Harry Potter and the Philosopher"
 
+/** A date a user could add in Settings › My events, ten years before [TODAY]. */
+private val SAMPLE_PERSONAL_EVENT = PersonalEvent("sample", "Our wedding", LocalDate(2016, 12, 5))
+
 /** Settings kept in memory: nothing is read from or written to the user's own %APPDATA%\TimeFlies. */
 private class MemorySettings(initial: Settings) : SettingsRepository {
     private val state = MutableStateFlow(initial)
@@ -88,9 +93,9 @@ private class MemorySettings(initial: Settings) : SettingsRepository {
     override suspend fun update(transform: (Settings) -> Settings) = state.update(transform)
 }
 
-/** No personal events on the screenshots: only the real base (and nothing read from the user's own files). */
-private object NoPersonalEvents : PersonalEventRepository {
-    override val events = MutableStateFlow(emptyList<PersonalEvent>())
+/** The personal events of one screenshot, kept in memory: nothing is read from the user's own files. */
+private class MemoryPersonalEvents(sample: List<PersonalEvent>) : PersonalEventRepository {
+    override val events = MutableStateFlow(sample)
     override suspend fun add(title: String, date: LocalDate) = Unit
     override suspend fun update(id: String, title: String, date: LocalDate) = Unit
     override suspend fun remove(id: String) = Unit
@@ -117,12 +122,20 @@ private class Session(private val test: ComposeUiTest, private val output: File)
 }
 
 @OptIn(ExperimentalTestApi::class, ExperimentalComposeUiApi::class, InternalComposeUiApi::class)
-private fun session(output: File, frame: Frame, style: DisplayStyle, steps: Session.() -> Unit) {
+private fun session(
+    output: File,
+    frame: Frame,
+    style: DisplayStyle,
+    personalEvents: List<PersonalEvent> = emptyList(),
+    steps: Session.() -> Unit,
+) {
     val clock = Clock { TODAY }
     val settings = MemorySettings(
         Settings(birth = YearMonth(1991, 5), onboardingDone = true, displayStyle = style, language = AppLanguage.ENGLISH),
     )
-    val events = JsonEventRepository(readFile = ::readResourceFile, clock = clock, excludedGroups = { settings.settings.first().excludedEventGroups })
+    val personal = MemoryPersonalEvents(personalEvents)
+    val base = JsonEventRepository(readFile = ::readResourceFile, clock = clock, excludedGroups = { settings.settings.first().excludedEventGroups })
+    val events = WithPersonalEvents(base, personal)
     runDesktopComposeUiTest(width = (frame.widthDp * frame.density).toInt(), height = (frame.heightDp * frame.density).toInt()) {
         setContent {
             // Light, whatever the theme of the PC that renders them (the VHS stays dark).
@@ -138,7 +151,7 @@ private fun session(output: File, frame: Frame, style: DisplayStyle, steps: Sess
                         completeOnboarding = CompleteOnboarding(settings, clock),
                         countEvents = CountEvents(events),
                         getEventGroups = GetEventGroups(events),
-                        personalEvents = PersonalEvents(NoPersonalEvents, clock),
+                        personalEvents = PersonalEvents(personal, clock),
                         clock = clock,
                     ),
                 )
