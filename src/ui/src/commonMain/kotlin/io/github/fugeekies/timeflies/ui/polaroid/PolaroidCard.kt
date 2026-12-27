@@ -4,7 +4,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,7 +28,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -37,6 +35,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.fugeekies.timeflies.domain.model.Anniversary
+import io.github.fugeekies.timeflies.ui.photo.EventPhoto
+import io.github.fugeekies.timeflies.ui.photo.PhotoWriting
 import io.github.fugeekies.timeflies.ui.resources.Res
 import io.github.fugeekies.timeflies.ui.resources.family_and_year
 import io.github.fugeekies.timeflies.ui.resources.round_chip
@@ -45,13 +45,9 @@ import io.github.fugeekies.timeflies.ui.text.familyLabel
 import io.github.fugeekies.timeflies.ui.text.shownTitle
 import io.github.fugeekies.timeflies.ui.theme.LocalStyle
 import io.github.fugeekies.timeflies.ui.theme.PhotoPaper
-import io.github.fugeekies.timeflies.ui.theme.bestInkOn
-import io.github.fugeekies.timeflies.ui.theme.photoColor
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-internal val PhotoInk = Color(0xFFFFFDF6)
-internal val PhotoLabel = Color(0xFF1E1408)
 internal val FrameInk = Color(0xFF2B2420)
 internal val FrameInkSoft = Color(0xFF55493F)
 
@@ -81,10 +77,7 @@ fun PolaroidCard(
 ) {
     val style = LocalStyle.current
     val event = anniversary.event
-    val photo = style.photoColor(event.family)
-    // White or ink, whichever reads best on the family colour: 3:1 at least for the big number (docs/UI_DESIGN_SPEC.md).
-    val photoInk = bestInkOn(photo, PhotoInk, FrameInk)
-    val photoLabel = bestInkOn(photo, PhotoLabel, PhotoInk)
+    val photoInk = PhotoWriting
 
     // The photo develops (docs/UI_DESIGN_SPEC.md, "Animation"): the colour rises on the white paper, then the writing.
     val progress = remember { Animatable(if (develop) 0f else 1f) }
@@ -94,9 +87,8 @@ fun PolaroidCard(
             onDeveloped()
         }
     }
-    val colorStep = FastOutSlowInEasing.transform((progress.value / COLOR_PART).coerceIn(0f, 1f))
+    val photoAlpha = FastOutSlowInEasing.transform((progress.value / COLOR_PART).coerceIn(0f, 1f))
     val inkAlpha = ((progress.value - INK_START) / (1f - INK_START)).coerceIn(0f, 1f)
-    val shownPhoto = lerp(style.photoFade, photo, colorStep)
 
     // The big number is part of the photo: it keeps its size when the system text is enlarged, the photo would not hold it.
     val density = LocalDensity.current
@@ -113,13 +105,13 @@ fun PolaroidCard(
                 .background(PhotoPaper)
                 .padding(start = 16.dp, end = 16.dp, top = 16.dp),
         ) {
-            Box(Modifier.fillMaxWidth().height(236.dp).background(shownPhoto)) {
-                Canvas(Modifier.matchParentSize().alpha(inkAlpha)) { drawTypeDrawing(event.type, photoInk.copy(alpha = 0.42f)) }
+            Box(Modifier.fillMaxWidth().height(236.dp)) {
+                EventPhoto(event.type, Modifier.matchParentSize().alpha(photoAlpha), roomForNumber = true)
                 Column(Modifier.matchParentSize().padding(14.dp).alpha(inkAlpha), verticalArrangement = Arrangement.SpaceBetween) {
                     Text(
                         stringResource(Res.string.family_and_year, familyLabel(event.family).uppercase(), anniversary.eventDate.year),
                         style = MaterialTheme.typography.labelSmall,
-                        color = photoLabel,
+                        color = photoInk,
                         maxLines = 1,
                     )
                     Row(verticalAlignment = Alignment.Bottom) {
