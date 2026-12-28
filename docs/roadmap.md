@@ -174,7 +174,7 @@ Issu de l'analyse du 16/11/2026 (corrections dans la PR [#24](https://github.com
 ### Jalon 13 — Releases — 16/11/2026 · PR [#22](https://github.com/Fugeekies/TimeFlies/pull/22)
 Après une bonne version en débogage sur PC (releases à la fin, décision du 14/11/2026).
 - [x] Clé de signature Android générée (16/11/2026, RSA 4096, valable jusqu'en 2056) et stockée dans les secrets du dépôt ; une sauvegarde gardée hors du dépôt ([`development.md`](development.md), « Releases »).
-- [x] `release.yml` (décision du 16/11/2026 : comme LMU-DeltaRacing, sans WiX) : lancé à la main (Majeur, Mineur, Patch), version tirée du dernier tag, APK signée et installeur **Inno Setup** (`scripts/installer.iss`, sur le dossier `createDistributable`), tag et release avec les notes des PR fusionnées ; « Publier » décoché pour un essai. Version passée à l'APK (`versionName`, `versionCode`) et à l'application Windows (Réglages › À propos).
+- [x] `release.yml` (décision du 16/11/2026 : comme LMU-DeltaRacing, sans WiX) : lancé à la main (Majeur, Mineur, Patch), version tirée du dernier tag, APK signée et installeur **Inno Setup** (`packaging/windows/installer.iss`, sur le dossier `createDistributable`), tag et release avec les notes des PR fusionnées ; « Publier » décoché pour un essai. Version passée à l'APK (`versionName`, `versionCode`) et à l'application Windows (Réglages › À propos).
 - [x] Premier essai sans publier, puis première version publiée : [v0.1.0](https://github.com/Fugeekies/TimeFlies/releases/tag/v0.1.0) (16/11/2026, APK de 11 Mo, installeur de 51 Mo).
 - [x] README : section Installation (APK, installeur Windows, avertissement SmartScreen).
 
@@ -232,7 +232,7 @@ Les réglages enregistrés, et l'âge de l'utilisateur sur Aujourd'hui.
 ### Jalon — CI des tests et benchmarks — 14/11/2026 · PR [#8](https://github.com/Fugeekies/TimeFlies/pull/8)
 Avancé après le jalon 3, à la demande (décision du 14/11/2026).
 - [x] `.github/workflows/ci.yml` : sur chaque PR prête (pas les brouillons) et sur `main`, `./gradlew check` (tests et validation des fichiers d'événements), compilation des applications PC et Android, rapports de tests en artefact si échec.
-- [x] Module `src/benchmarks` (`./gradlew :benchmarks:benchmark`, hors de `check`) : chargement complet, requêtes par jour, par type et par titre, calcul de la page Aujourd'hui, sur les fichiers réels et sur des jeux synthétiques de 500 à 10 000 événements.
+- [x] Module `benchmarks` (`./gradlew :benchmarks:benchmark`, hors de `check`) : chargement complet, requêtes par jour, par type et par titre, calcul de la page Aujourd'hui, sur les fichiers réels et sur des jeux synthétiques de 500 à 10 000 événements.
 - [x] Rapport Markdown dans le résumé du run de CI et en artefact ; premier rapport dans [`benchmarks/2026-11-14-premier-rapport.md`](benchmarks/2026-11-14-premier-rapport.md) (5 000 événements : chargement complet ≈ 24 ms sur un PC de développement).
 
 ### Jalon 3 — Première interface : Aujourd'hui — 14/11/2026 · PR [#7](https://github.com/Fugeekies/TimeFlies/pull/7)

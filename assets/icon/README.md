@@ -5,7 +5,7 @@ Choisie le 15/11/2026, redessinée le 27/12/2026 (« le relief », `docs/design/
 | Fichier | Usage |
 |---|---|
 | `timeflies-icon.svg` | Dessin maître, grille 108 × 108, fond en carré arrondi. Copié dans `site/favicon.svg`. |
-| `timeflies.ico` | Windows : installeur (`scripts/installer.iss`), raccourcis, exécutable (`windows.iconFile` dans `src/desktopApp/build.gradle.kts`). 9 tailles, de 16 à 256 px, en PNG compressé. Copié dans `site/favicon.ico`. |
+| `timeflies.ico` | Windows : installeur (`packaging/windows/installer.iss`), raccourcis, exécutable (`windows.iconFile` dans `src/desktopApp/build.gradle.kts`). 9 tailles, de 16 à 256 px, en PNG compressé. Copié dans `site/favicon.ico`. |
 | `timeflies-256.png` | Fenêtre, barre des tâches et zone de notification de l'app PC, copiée dans les ressources au build. |
 | `timeflies-512.png` | README, documentation. Copié dans `site/assets/logo.png`, qui sert aussi à l'image d'aperçu. |
 

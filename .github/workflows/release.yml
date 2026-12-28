@@ -152,7 +152,7 @@ jobs:
         env:
           VERSION: ${{ needs.version.outputs.version }}
         run: |
-          iscc "/DAppVersion=$env:VERSION" "scripts/installer.iss"
+          iscc "/DAppVersion=$env:VERSION" "packaging/windows/installer.iss"
           Move-Item output/TimeFlies-Setup.exe "output/TimeFlies-$env:VERSION-Setup.exe"
 
       - uses: actions/upload-artifact@v7.0.2

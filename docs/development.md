@@ -32,10 +32,10 @@
 ./gradlew :desktopApp:siteScreenshots # captures de la page de présentation dans site/assets/
 ```
 
-Les benchmarks mesurent le chargement de la base et le calcul de chaque page, sur les fichiers réels et sur des jeux synthétiques de 500 à 10 000 événements. Les mesures s'écrivent dans `src/benchmarks/build/reports/benchmarks/mesures.json`, au format commun de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/benchmark-report). La CI en fait un rapport, dans le résumé du run et en artefact. Pour l'obtenir sur son PC (Git Bash) :
+Les benchmarks mesurent le chargement de la base et le calcul de chaque page, sur les fichiers réels et sur des jeux synthétiques de 500 à 10 000 événements. Les mesures s'écrivent dans `benchmarks/build/reports/benchmarks/mesures.json`, au format commun de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/benchmark-report). La CI en fait un rapport, dans le résumé du run et en artefact. Pour l'obtenir sur son PC (Git Bash) :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Fugeekies/CI-Tools/v2/actions/benchmark-report/report.pl | perl - src/benchmarks/build/reports/benchmarks/mesures.json > rapport.md
+curl -fsSL https://raw.githubusercontent.com/Fugeekies/CI-Tools/v2/actions/benchmark-report/report.pl | perl - benchmarks/build/reports/benchmarks/mesures.json > rapport.md
 ```
 
 Une PR ne committe un rapport que si elle vise les performances : `docs/benchmarks/AAAA-MM-JJ-sujet.md`, avec l'avant et l'après mesurés à la suite sur le même PC (décision du 28/12/2026). Deux exécutions du même code peuvent varier du simple au double : comparer des rapports éloignés ne prouve rien. Les anciens rapports `performance-*.md` restent tels quels.
@@ -144,7 +144,7 @@ Avant de publier, passer la section `## [Unreleased]` du `CHANGELOG.md` sous le 
 ```bash
 ./gradlew :androidApp:assembleRelease -Ptimeflies.version=0.1.0     # APK réduite par R8, signée avec la clé de débogage sans les variables de la clé
 ./gradlew :desktopApp:createDistributable -Ptimeflies.version=0.1.0 # src/desktopApp/build/compose/binaries/main/app/TimeFlies/
-iscc /DAppVersion=0.1.0 scripts\installer.iss                       # output\TimeFlies-Setup.exe (Inno Setup 6 installé)
+iscc /DAppVersion=0.1.0 packaging\windows\installer.iss                       # output\TimeFlies-Setup.exe (Inno Setup 6 installé)
 ```
 Sans `-Ptimeflies.version`, l'application affiche « version de développement » et ne cherche jamais de nouvelle version. Avec une version plus ancienne que la dernière publiée (`-Ptimeflies.version=0.0.9`), le bandeau « Nouvelle version » apparaît sur Aujourd'hui : c'est ainsi qu'il se teste.
 

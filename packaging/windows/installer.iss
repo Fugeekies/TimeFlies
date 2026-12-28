@@ -2,13 +2,13 @@
 ; LMU-DeltaRacing: no WiX. It packs the app folder made by `./gradlew :desktopApp:createDistributable` (jpackage
 ; app-image, with its own Java) and installs it for the current user, without administrator rights.
 ;
-; Local build: iscc /DAppVersion=0.1.0 scripts\installer.iss (output in output\TimeFlies-Setup.exe).
+; Local build: iscc /DAppVersion=0.1.0 packaging\windows\installer.iss (output in output\TimeFlies-Setup.exe).
 
 #ifndef AppVersion
   #define AppVersion "0.0.0"
 #endif
 
-#define AppFolder "..\src\desktopApp\build\compose\binaries\main\app\TimeFlies"
+#define AppFolder "..\..\src\desktopApp\build\compose\binaries\main\app\TimeFlies"
 
 [Setup]
 ; Never change the AppId: Windows recognises an update of the same application by it.
@@ -22,11 +22,11 @@ AppSupportURL=https://github.com/Fugeekies/TimeFlies/issues
 DefaultDirName={localappdata}\Programs\TimeFlies
 DefaultGroupName=TimeFlies
 DisableProgramGroupPage=yes
-SetupIconFile=..\assets\icon\timeflies.ico
+SetupIconFile=..\..\assets\icon\timeflies.ico
 UninstallDisplayIcon={app}\TimeFlies.exe
 UninstallDisplayName=TimeFlies
 VersionInfoVersion={#AppVersion}
-OutputDir=..\output
+OutputDir=..\..\output
 OutputBaseFilename=TimeFlies-Setup
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
