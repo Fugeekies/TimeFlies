@@ -46,6 +46,17 @@ Les règles de compilation communes aux modules (version de Java, versions d'And
 | `androidApp` | `AppGraph` (assemblage), `MainActivity`, widget Glance, Workers, `BroadcastReceiver` de date et de démarrage. | `domain`, `data`, `ui` |
 | `desktopApp` | `AppGraph`, `main()`, fenêtre, `Tray`, notification, clé de démarrage Windows. | `domain`, `data`, `ui` |
 
+Dans `ui`, les paquets suivent leur rôle :
+
+| Paquet | Contient |
+|---|---|
+| `screens/` | un dossier par écran, avec son ViewModel : `today`, `eventages`, `equivalences`, `settings`, `personal`, `onboarding`, `debug` |
+| `styles/` | un dossier par style d'affichage : `polaroid`, `vhs`, `ephemeris`, `album` |
+| `components/` | ce que plusieurs écrans partagent, dont `generations` (bandeau des âges, bouton Thèmes) et `photo` (dessins par type) |
+| `theme/`, `text/` | jetons de couleurs et polices ; textes et formats de dates |
+
+`styles`, `components`, `theme` et `text` ne dépendent jamais de `screens`.
+
 Points de conception :
 - **Le widget Android et l'icône Windows sont des interfaces comme les écrans** : ils appellent le même `GetDailyShock` que l'écran Aujourd'hui, avec la même instance créée par `AppGraph`. Ils affichent donc toujours le même coup de vieux.
 - **Les cas d'usage restent fins** : même quand l'un ne fait que relayer un appel, il est gardé, pour que `ui` ne touche jamais `data`.

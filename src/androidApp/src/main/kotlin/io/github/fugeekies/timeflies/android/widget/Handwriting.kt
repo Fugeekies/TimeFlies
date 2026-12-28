@@ -13,9 +13,9 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toArgb
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.model.EventType
-import io.github.fugeekies.timeflies.ui.photo.PhotoWriting
-import io.github.fugeekies.timeflies.ui.polaroid.WidgetPrint
+import io.github.fugeekies.timeflies.ui.components.photo.PhotoWriting
 import io.github.fugeekies.timeflies.ui.readResourceFile
+import io.github.fugeekies.timeflies.ui.styles.polaroid.WidgetPrint
 import java.io.File
 import kotlin.math.ceil
 import kotlin.math.roundToInt

@@ -2,14 +2,14 @@ package io.github.fugeekies.timeflies.ui.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
-import io.github.fugeekies.timeflies.ui.polaroid.FrameInk
-import io.github.fugeekies.timeflies.ui.polaroid.FrameInkSoft
-import io.github.fugeekies.timeflies.ui.polaroid.StickerInk
-import io.github.fugeekies.timeflies.ui.polaroid.StickerRed
-import io.github.fugeekies.timeflies.ui.vhs.VhsLabelDate
-import io.github.fugeekies.timeflies.ui.vhs.VhsLabelSoft
-import io.github.fugeekies.timeflies.ui.vhs.VhsRed
-import io.github.fugeekies.timeflies.ui.vhs.VhsYellow
+import io.github.fugeekies.timeflies.ui.styles.polaroid.FrameInk
+import io.github.fugeekies.timeflies.ui.styles.polaroid.FrameInkSoft
+import io.github.fugeekies.timeflies.ui.styles.polaroid.StickerInk
+import io.github.fugeekies.timeflies.ui.styles.polaroid.StickerRed
+import io.github.fugeekies.timeflies.ui.styles.vhs.VhsLabelDate
+import io.github.fugeekies.timeflies.ui.styles.vhs.VhsLabelSoft
+import io.github.fugeekies.timeflies.ui.styles.vhs.VhsRed
+import io.github.fugeekies.timeflies.ui.styles.vhs.VhsYellow
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

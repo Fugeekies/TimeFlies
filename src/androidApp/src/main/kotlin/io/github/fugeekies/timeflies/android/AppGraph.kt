@@ -23,8 +23,8 @@ import io.github.fugeekies.timeflies.domain.usecase.ReleaseUpdates
 import io.github.fugeekies.timeflies.domain.usecase.SearchEvents
 import io.github.fugeekies.timeflies.domain.usecase.UpdateSettings
 import io.github.fugeekies.timeflies.ui.AppUseCases
-import io.github.fugeekies.timeflies.ui.debug.DebugMode
 import io.github.fugeekies.timeflies.ui.readResourceFile
+import io.github.fugeekies.timeflies.ui.screens.debug.DebugMode
 import kotlinx.coroutines.flow.first
 import okio.FileSystem
 import okio.Path.Companion.toOkioPath

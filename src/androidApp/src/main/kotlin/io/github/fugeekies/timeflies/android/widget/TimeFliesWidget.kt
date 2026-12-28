@@ -52,12 +52,12 @@ import io.github.fugeekies.timeflies.android.MainActivity
 import io.github.fugeekies.timeflies.android.TimeFliesApplication
 import io.github.fugeekies.timeflies.domain.model.DisplayStyle
 import io.github.fugeekies.timeflies.domain.rules.Generations
-import io.github.fugeekies.timeflies.ui.polaroid.WidgetPrint
+import io.github.fugeekies.timeflies.ui.styles.polaroid.WidgetPrint
 import io.github.fugeekies.timeflies.ui.text.AppLocale
+import io.github.fugeekies.timeflies.ui.text.apply
 import io.github.fugeekies.timeflies.ui.text.WidgetContent
 import io.github.fugeekies.timeflies.ui.text.WidgetSheet
 import io.github.fugeekies.timeflies.ui.text.WidgetTexts
-import io.github.fugeekies.timeflies.ui.text.apply
 import io.github.fugeekies.timeflies.ui.theme.WidgetPalette
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first

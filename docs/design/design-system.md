@@ -94,7 +94,7 @@ Le Polaroïd garde son esprit, mais la photo ressemble enfin à une photo. Maque
 2. **Équivalences avec deux ou trois âges ajoutés** : tout sur une seule ligne, trois ou quatre petites photos côte à côte. Seule exception, quand le texte du système est agrandi à plus de 130 % : deux tirages par ligne, sinon les titres seraient coupés.
 3. **Écrans sans maquette** (« Quel âge ? », Réglages, premier lancement, widget, fenêtre Windows, thème sombre) : même style étendu, à juger sur les captures. En sombre, les tirages restent clairs et seul le fond suit la palette « chambre noire ».
 
-**Dans le code** : les photos sont dans `ui/photo/` (`EventPhoto`, `Scenery.kt`, `TypeDrawings.kt`), sans rien savoir du style, pour servir à d'autres styles à photo ; les cadres sont dans `ui/polaroid/`. Le survol et le toucher s'affichent sur le tirage incliné lui-même. `ContrastTest` et `EventPhotoTest` vérifient la gommette, les encres du cadre, le nombre d'années au point le plus clair de chaque décor, les traits sur leurs formes, et qu'aucun dessin ne descend sur le nombre.
+**Dans le code** : les photos sont dans `ui/components/photo/` (`EventPhoto`, `Scenery.kt`, `TypeDrawings.kt`), sans rien savoir du style, pour servir à d'autres styles à photo ; les cadres sont dans `ui/styles/polaroid/`. Le survol et le toucher s'affichent sur le tirage incliné lui-même. `ContrastTest` et `EventPhotoTest` vérifient la gommette, les encres du cadre, le nombre d'années au point le plus clair de chaque décor, les traits sur leurs formes, et qu'aucun dessin ne descend sur le nombre.
 
 ##### Le cadre et la photo (décision du 17/11/2026, remplacée par « Le beau tirage » le 27/12/2026)
 
