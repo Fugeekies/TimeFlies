@@ -11,15 +11,6 @@ La **V1** = les jalons de code 1 à 10 et le palier 1 de chaque thème de donné
 
 ## À faire
 
-### Jalon 18 — Nouvelle icône « le relief »
-Le sablier ailé, mieux dessiné (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 6). Indépendant des autres jalons.
-- [x] Dessin maître `assets/icon/timeflies-icon.svg` repris de la maquette, puis PNG et `.ico` régénérés ([`assets/icon/README.md`](../assets/icon/README.md)).
-- [x] Icône adaptative Android : fond en dégradé, premier plan, couche monochrome à plat.
-- [x] Petites tailles (16 à 24 px) : avec les ombres, plus lisibles qu'à plat (27/12/2026).
-- [x] Site : favicons, logo et image d'aperçu.
-- [x] § 6 de `UI_DESIGN_SPEC.md` et `assets/icon/README.md` : la nouvelle version remplace l'ancienne description.
-- [ ] À la main : téléverser la nouvelle image d'aperçu (`site/social-preview.png`) dans les réglages du dépôt GitHub, et voir l'icône sur un téléphone et dans la barre des tâches de Windows.
-
 ### Jalon — Restes des jalons terminés
 Points laissés ouverts par des jalons livrés, regroupés ici pour ne pas garder ces jalons ouverts.
 - [ ] (CI) Rendre le job « Tests et compilation » obligatoire avant fusion dans la règle de protection de `main`.
@@ -34,18 +25,8 @@ Points laissés ouverts par des jalons livrés, regroupés ici pour ne pas garde
 - [ ] (Jalon 15) Widget en style Éphéméride à voir sur l'émulateur (clair et sombre), et l'arrachage de la feuille à juger à l'écran.
 - [ ] (Jalon 16) Les quatre âges à voir sur un téléphone : cartes d'Équivalences à quatre colonnes et âges de « Quel âge ? » aux grandes tailles de police.
 - [ ] (Jalon 17) Les cinq langues à voir sur un téléphone (widget compris) et sur l'application installée (menu de l'icône, notification) ; textes allemands et espagnols longs aux grandes tailles de police. Faire relire les traductions par des personnes dont c'est la langue.
-
-### Jalon 19 — Polaroïd : le beau tirage
-Le style par défaut, mieux fini (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 1, « Le beau tirage »).
-- [x] Trancher les trois points « À valider » de la spec (décisions du 27/12/2026).
-- [x] Type `public-figure-death` (décision du 27/12/2026) : nom du type dans les cinq langues, et morts de personnalités déplacées de `world-event` vers `assets/events/history/public-figure-death/`, dates inchangées ([`EVENTS_DATA.md`](EVENTS_DATA.md), « Grandes figures »).
-- [x] Décors de photo par famille, communs aux styles à photo : les quatre de la maquette, puis Séries & télé, Sport et événements personnels.
-- [x] Dessins des types en trait plein ; buste au bandeau de deuil et une de journal à la place du globe.
-- [x] Feuille du jour, gommette « Chiffre rond » (cinq langues) et mini-Polaroïds des listes d'Aujourd'hui.
-- [x] Équivalences en tirages côte à côte, puis « Quel âge ? », le widget et l'aperçu de Réglages.
-- [x] Thème sombre, `ContrastTest`, texte à 200 %, benchmark des pages.
-- [x] Captures du site et guide d'utilisation dans les cinq langues.
-- [ ] Vérifier le widget sur un téléphone (compilé et dessiné hors écran seulement) et relire les captures avant de fusionner la PR.
+- [ ] (Jalon 18) À la main : téléverser la nouvelle image d'aperçu (`site/social-preview.png`) dans les réglages du dépôt GitHub, et voir l'icône sur un téléphone et dans la barre des tâches de Windows.
+- [ ] (Jalon 19) Vérifier le widget sur un téléphone (compilé et dessiné hors écran seulement) et relire les captures avant de fusionner la PR.
 
 ### Jalon — Données par thème
 Chaque thème est mené en parallèle du code dès que le jalon 2 (lecture des données) est terminé. Une PR par lot d'une cinquantaine d'événements, pour que les dates restent faciles à relire. Chaque événement est réel, daté au jour près et sourcé ([`EVENTS_DATA.md`](EVENTS_DATA.md)).
@@ -108,6 +89,25 @@ Quatrième style d'affichage (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`](UI_
 - [x] Aujourd'hui, « Quel âge ? », Équivalences, Réglages (quatrième aperçu) et premier lancement.
 - [x] Widget Android et fenêtre Windows.
 - [x] Textes et guide d'utilisation dans les cinq langues, capture du site.
+
+### Jalon 19 — Polaroïd : le beau tirage — 27/12/2026 · PR [#62](https://github.com/Fugeekies/TimeFlies/pull/62)
+Le style par défaut, mieux fini (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 1, « Le beau tirage »).
+- [x] Trancher les trois points « À valider » de la spec (décisions du 27/12/2026).
+- [x] Type `public-figure-death` (décision du 27/12/2026) : nom du type dans les cinq langues, et morts de personnalités déplacées de `world-event` vers `assets/events/history/public-figure-death/`, dates inchangées ([`EVENTS_DATA.md`](EVENTS_DATA.md), « Grandes figures »).
+- [x] Décors de photo par famille, communs aux styles à photo : les quatre de la maquette, puis Séries & télé, Sport et événements personnels.
+- [x] Dessins des types en trait plein ; buste au bandeau de deuil et une de journal à la place du globe.
+- [x] Feuille du jour, gommette « Chiffre rond » (cinq langues) et mini-Polaroïds des listes d'Aujourd'hui.
+- [x] Équivalences en tirages côte à côte, puis « Quel âge ? », le widget et l'aperçu de Réglages.
+- [x] Thème sombre, `ContrastTest`, texte à 200 %, benchmark des pages.
+- [x] Captures du site et guide d'utilisation dans les cinq langues.
+
+### Jalon 18 — Nouvelle icône « le relief » — 27/12/2026 · PR [#61](https://github.com/Fugeekies/TimeFlies/pull/61)
+Le sablier ailé, mieux dessiné (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 6). Indépendant des autres jalons.
+- [x] Dessin maître `assets/icon/timeflies-icon.svg` repris de la maquette, puis PNG et `.ico` régénérés ([`assets/icon/README.md`](../assets/icon/README.md)).
+- [x] Icône adaptative Android : fond en dégradé, premier plan, couche monochrome à plat.
+- [x] Petites tailles (16 à 24 px) : avec les ombres, plus lisibles qu'à plat (27/12/2026).
+- [x] Site : favicons, logo et image d'aperçu.
+- [x] § 6 de `UI_DESIGN_SPEC.md` et `assets/icon/README.md` : la nouvelle version remplace l'ancienne description.
 
 ### Jalon — Événements personnels — 19/11/2026 · PR [#39](https://github.com/Fugeekies/TimeFlies/pull/39)
 - [x] Réglages › Mes événements : ajouter, modifier et supprimer ses propres dates (titre, date au jour près), gardées dans `personal-events.json` à côté des réglages.
