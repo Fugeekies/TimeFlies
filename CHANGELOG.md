@@ -51,6 +51,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Changed
 
+- CI : le calcul de la prochaine version de la release vient de l'action commune `next-version` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/next-version). Le numéro obtenu ne change pas.
 - Page de présentation : Mes événements (avec une capture), journées internationales, source de chaque date, bouton du widget et nombre d'événements à jour.
 - Polaroïd, le beau tirage : la photo a un décor par thème et un dessin en trait plein, sans ruban adhésif ; gommette rouge « chiffre rond ! » ; un petit Polaroïd par événement sur Aujourd'hui, « Quel âge ? » et au premier lancement ; Équivalences en photos côte à côte, jusqu'à quatre sur une ligne ; fond kraft éclairé au centre, en clair et en sombre. L'aperçu de Réglages et le widget Android suivent.
 - Grands événements : une une de journal remplace le globe ; les morts de personnalités ont un buste au bandeau de deuil.

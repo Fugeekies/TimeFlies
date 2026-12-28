@@ -35,16 +35,14 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
-      previous_tag: ${{ steps.version.outputs.previous_tag }}
+      previous_tag: ${{ steps.version.outputs.previous-tag }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0 # Tags are needed to find the latest version
 
-      - name: Version suivante
-        id: version
+      - name: Branche publiée
         env:
-          BUMP: ${{ inputs.bump }}
           PUBLISH: ${{ inputs.publish }}
           REF: ${{ github.ref }}
         run: |
@@ -52,22 +50,12 @@ jobs:
             echo "::error::Une release se publie depuis main seulement (branche choisie : $REF)."
             exit 1
           fi
-          latest=$(git tag --list 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
-          if [[ -n "$latest" ]]; then
-            IFS=. read -r major minor patch <<< "${latest#v}"
-          else
-            major=0; minor=0; patch=0
-          fi
-          case "$BUMP" in
-            Majeur) major=$((major + 1)); minor=0; patch=0 ;;
-            Mineur) minor=$((minor + 1)); patch=0 ;;
-            Patch) patch=$((patch + 1)) ;;
-            *) echo "::error::Type de version inconnu : $BUMP"; exit 1 ;;
-          esac
-          version="$major.$minor.$patch"
-          echo "Dernier tag : ${latest:-aucun} -> v$version ($BUMP)"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "previous_tag=$latest" >> "$GITHUB_OUTPUT"
+
+      - name: Version suivante
+        id: version
+        uses: Fugeekies/CI-Tools/next-version@v1
+        with:
+          bump: ${{ inputs.bump }}
 
   android:
     name: APK Android
