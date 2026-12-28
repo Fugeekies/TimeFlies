@@ -180,50 +180,18 @@ jobs:
           path: output
           merge-multiple: true
 
-      - name: Notes de version à partir des PR fusionnées
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PREVIOUS_TAG: ${{ needs.version.outputs.previous_tag }}
-          RELEASE_TAG: v${{ needs.version.outputs.version }}
-        run: |
-          range="HEAD"
-          if [[ -n "$PREVIOUS_TAG" ]]; then
-            range="$PREVIOUS_TAG..HEAD"
-          fi
-          # Squash merges end with "(#N)", merge commits start with "Merge pull request #N".
-          numbers=$(git log --first-parent --format=%s "$range" |
-            sed -nE 's/.*\(#([0-9]+)\)$/\1/p; s/^Merge pull request #([0-9]+).*/\1/p')
-          {
-            echo "## Installation"
-            echo
-            echo "- **Android** : télécharge \`TimeFlies-${RELEASE_TAG#v}.apk\` depuis le téléphone et ouvre-le (autorise l'installation d'applications inconnues si Android le demande)."
-            echo "- **Windows** : télécharge et lance \`TimeFlies-${RELEASE_TAG#v}-Setup.exe\` ; si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires » puis « Exécuter quand même » (l'installeur n'est pas signé)."
-            echo
-            echo "Une nouvelle version s'installe par-dessus l'ancienne et garde tes réglages."
-            echo
-            echo "## Changements"
-            echo
-            if [[ -z "$numbers" ]]; then
-              echo "Aucune PR fusionnée depuis la version précédente."
-            else
-              for number in $numbers; do
-                gh pr view "$number" --json number,title --template '- {{.title}} (#{{.number}}){{"\n"}}'
-              done
-            fi
-            if [[ -n "$PREVIOUS_TAG" ]]; then
-              echo
-              echo "**Tous les changements :** https://github.com/${{ github.repository }}/compare/$PREVIOUS_TAG...$RELEASE_TAG"
-            fi
-          } > release-notes.md
-          cat release-notes.md
+      # Pinned to a commit: this action writes to the repository.
+      - name: Notes de version, tag et release
+        uses: Fugeekies/CI-Tools/publish-release@c057fb7a61250f2004eb8b93e8a2891c2822e72c74bb34dbf7e1b2e671ed6bb0
+        with:
+          tag: v${{ needs.version.outputs.version }}
+          previous-tag: ${{ needs.version.outputs.previous_tag }}
+          title: TimeFlies v${{ needs.version.outputs.version }}
+          files: output/*
+          introduction: |
+            ## Installation
 
-      - name: Tag et release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: v${{ needs.version.outputs.version }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag "$RELEASE_TAG"
-          git push origin "refs/tags/$RELEASE_TAG"
-          gh release create "$RELEASE_TAG" output/* --title "TimeFlies $RELEASE_TAG" --notes-file release-notes.md
+            - **Android** : télécharge `TimeFlies-${{ needs.version.outputs.version }}.apk` depuis le téléphone et ouvre-le (autorise l'installation d'applications inconnues si Android le demande).
+            - **Windows** : télécharge et lance `TimeFlies-${{ needs.version.outputs.version }}-Setup.exe` ; si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires » puis « Exécuter quand même » (l'installeur n'est pas signé).
+
+            Une nouvelle version s'installe par-dessus l'ancienne et garde tes réglages.
