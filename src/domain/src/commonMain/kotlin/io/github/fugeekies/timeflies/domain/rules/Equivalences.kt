@@ -9,7 +9,7 @@ import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import kotlin.math.abs
 
-/** Pairing rules of the equivalences (docs/EVENTS_DATA.md, "Règles d'appariement des équivalences"). */
+/** Pairing rules of the equivalences (docs/domain/events-data.md, "Règles d'appariement des équivalences"). */
 object Equivalences {
     /** A candidate must be less than this many years from the target date (decision of 13/11/2026). */
     const val TOLERANCE_YEARS = 2

@@ -24,7 +24,7 @@ data class EquivalencesUiState(
 )
 
 /**
- * State of the Equivalences screen (docs/UISpec/Equivalences.template.md). The banner comes from
+ * State of the Equivalences screen (docs/design/screens/equivalences.md). The banner comes from
  * [GenerationsViewModel]; the themes are saved as settings.
  */
 class EquivalencesViewModel(

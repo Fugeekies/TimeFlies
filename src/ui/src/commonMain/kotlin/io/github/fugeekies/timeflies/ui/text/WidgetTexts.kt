@@ -17,7 +17,7 @@ import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 
 /**
- * One sheet of the Android widget (docs/UISpec/AndroidWidget.template.md, "Contenu").
+ * One sheet of the Android widget (docs/design/screens/android-widget.md, "Contenu").
  *
  * @property eyebrow "LUNDI 2 NOVEMBRE", the date of today.
  * @property years "15 ans", on the VHS label and the calendar page, and what screen readers say.

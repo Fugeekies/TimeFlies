@@ -30,7 +30,7 @@ import kotlinx.coroutines.launch
 data class EventLine(val event: Event, val ages: EventAges?)
 
 /**
- * What the "Quel âge ?" screen shows (docs/UISpec/EventAges.template.md): every line carries the ages side by side, no need to
+ * What the "Quel âge ?" screen shows (docs/design/screens/event-ages.md): every line carries the ages side by side, no need to
  * touch it (decision of 15/11/2026).
  *
  * @property results search results; null while the query has fewer than 2 characters (the list by family shows).

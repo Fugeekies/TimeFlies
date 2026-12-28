@@ -6,7 +6,7 @@ import org.jetbrains.compose.resources.MissingResourceException
 
 /**
  * Reads a file shipped in `composeResources/files`, or returns null when it does not exist.
- * Handed by the apps to the data layer, which stays independent of Compose (docs/ARCHITECTURE.md).
+ * Handed by the apps to the data layer, which stays independent of Compose (docs/architecture.md).
  */
 @OptIn(ExperimentalResourceApi::class)
 suspend fun readResourceFile(path: String): ByteArray? =

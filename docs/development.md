@@ -17,7 +17,7 @@
 - Gradle n'est pas à installer : le wrapper (`gradlew`) télécharge la bonne version.
 - **Pendant le développement** : tout se compile et se lance en local, en débogage, depuis l'IDE ou Gradle.
 - **CI** : chaque PR prête (pas en brouillon) lance les tests, la compilation des deux applications et les benchmarks sur GitHub Actions (`.github/workflows/ci.yml`).
-- **Publier une version** : workflow « Release » lancé à la main, qui produit l'APK et l'installeur Windows (voir « Releases » plus bas et [`ARCHITECTURE.md`](ARCHITECTURE.md), « Distribution »).
+- **Publier une version** : workflow « Release » lancé à la main, qui produit l'APK et l'installeur Windows (voir « Releases » plus bas et [`architecture.md`](architecture.md), « Distribution »).
 - **Développer et déboguer** : un IDE en local. **Android Studio** (gratuit) est recommandé : il gère Kotlin Multiplatform, l'émulateur, Logcat et la cible PC. IntelliJ IDEA convient aussi.
 
 ## Commandes
@@ -35,7 +35,7 @@
 Les benchmarks mesurent le chargement de la base et le calcul de chaque page, sur les fichiers réels et sur des jeux synthétiques de 500 à 10 000 événements. Les mesures s'écrivent dans `src/benchmarks/build/reports/benchmarks/mesures.json`, au format commun de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/benchmark-report). La CI en fait un rapport, dans le résumé du run et en artefact. Pour l'obtenir sur son PC (Git Bash) :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Fugeekies/CI-Tools/v1/benchmark-report/report.pl | perl - src/benchmarks/build/reports/benchmarks/mesures.json > rapport.md
+curl -fsSL https://raw.githubusercontent.com/Fugeekies/CI-Tools/v2/actions/benchmark-report/report.pl | perl - src/benchmarks/build/reports/benchmarks/mesures.json > rapport.md
 ```
 
 Une PR ne committe un rapport que si elle vise les performances : `docs/benchmarks/AAAA-MM-JJ-sujet.md`, avec l'avant et l'après mesurés à la suite sur le même PC (décision du 28/12/2026). Deux exécutions du même code peuvent varier du simple au double : comparer des rapports éloignés ne prouve rien. Les anciens rapports `performance-*.md` restent tels quels.

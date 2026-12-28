@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 
 /**
- * Ages picked in the banner, never saved and forgotten when the app closes (docs/UISpec/Equivalences.template.md,
+ * Ages picked in the banner, never saved and forgotten when the app closes (docs/design/screens/equivalences.md,
  * decisions of 13/11/2026 and 17/11/2026).
  *
  * @property user the user's age picked on the fly instead of their birth ("Âges temporaires"); null: the settings.
@@ -30,7 +30,7 @@ import kotlinx.datetime.LocalDate
 data class TemporaryAges(val user: Int? = null, val others: List<Int> = emptyList())
 
 /**
- * The ages of the banner, shared by the "Quel âge ?" and Equivalences screens (docs/UISpec/EventAges.template.md).
+ * The ages of the banner, shared by the "Quel âge ?" and Equivalences screens (docs/design/screens/event-ages.md).
  * One instance per app, kept in memory only.
  */
 class TemporaryAgesStore {
@@ -38,7 +38,7 @@ class TemporaryAgesStore {
 }
 
 /**
- * The people of the banner (docs/UISpec/Equivalences.template.md, "Bandeau des âges"): the user, then the ages added.
+ * The people of the banner (docs/design/screens/equivalences.md, "Bandeau des âges"): the user, then the ages added.
  *
  * @property userAge the user's age shown; null in reduced mode (no birth and no temporary age).
  * @property temporary the user's age was picked on the fly.

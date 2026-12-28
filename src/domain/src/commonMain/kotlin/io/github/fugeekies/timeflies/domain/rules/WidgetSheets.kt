@@ -4,7 +4,7 @@ import io.github.fugeekies.timeflies.domain.model.Anniversary
 import io.github.fugeekies.timeflies.domain.model.DailyShock
 
 /**
- * What the Android widget goes through (docs/UISpec/AndroidWidget.template.md, "Interaction"): only today's
+ * What the Android widget goes through (docs/design/screens/android-widget.md, "Interaction"): only today's
  * anniversaries (issue #51); the "next" button shows the following one, in the usual order, then comes back to the first.
  */
 object WidgetSheets {

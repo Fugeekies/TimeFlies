@@ -31,7 +31,7 @@ kotlin {
     }
 }
 
-// The JVM tests also validate the real event files shipped with the app (assets/events, docs/EVENTS_DATA.md).
+// The JVM tests also validate the real event files shipped with the app (assets/events, docs/domain/events-data.md).
 val eventsDir = rootProject.layout.projectDirectory.dir("assets/events")
 tasks.withType<Test>().configureEach {
     inputs.dir(eventsDir).withPathSensitivity(PathSensitivity.RELATIVE).optional()

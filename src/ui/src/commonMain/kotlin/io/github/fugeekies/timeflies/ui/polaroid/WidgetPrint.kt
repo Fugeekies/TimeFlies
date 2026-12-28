@@ -19,7 +19,7 @@ import io.github.fugeekies.timeflies.ui.theme.PhotoPaper
 
 /**
  * The small wide print of the Android widget, drawn into an image: a widget cannot use the Compose drawings
- * (docs/UISpec/AndroidWidget.template.md). The number of years is written on it by the widget, inside [numberArea].
+ * (docs/design/screens/android-widget.md). The number of years is written on it by the widget, inside [numberArea].
  */
 object WidgetPrint {
     /** Size of the image in dp: the print, and the room for its tilt and its shadow. */

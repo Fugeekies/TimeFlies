@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.datetime.LocalDate
 
 /**
- * The system clock, whose date can be replaced by a fake one from the debug panel (docs/DEVELOPMENT.md); never saved.
+ * The system clock, whose date can be replaced by a fake one from the debug panel (docs/development.md); never saved.
  * A fake date stays the same after midnight: the debug panel moves it by hand.
  */
 class AdjustableClock(private val system: Clock) : Clock {

@@ -98,7 +98,7 @@ import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 
-/** Label shown under an event title (docs/EVENTS_DATA.md, "Natures"). */
+/** Label shown under an event title (docs/domain/events-data.md, "Natures"). */
 @Composable
 fun kindLabel(kind: EventKind): String = stringResource(kindResource(kind))
 
@@ -175,7 +175,7 @@ data class DatePatterns(val long: String, val dayAndMonth: String, val withDayNa
 
 /**
  * Dates in the interface language: "2 novembre 2011", "lundi 2 novembre 2026", "1er mai 1991". Names and the order of
- * the parts come from the string resources, so the same code serves every language (docs/ARCHITECTURE.md).
+ * the parts come from the string resources, so the same code serves every language (docs/architecture.md).
  */
 class DateTexts(
     private val months: List<String>,
@@ -185,7 +185,7 @@ class DateTexts(
 ) {
     fun long(date: LocalDate): String = fill(patterns.long, date)
 
-    /** Short date of the lists: "02/11/2011" (docs/UI_DESIGN_SPEC.md, "Langues et formats"). */
+    /** Short date of the lists: "02/11/2011" (docs/design/design-system.md, "Langues et formats"). */
     fun short(date: LocalDate): String = fill(patterns.short, date)
 
     /** Day and month in figures, on the calendar page of an international day: "05 · 12". */

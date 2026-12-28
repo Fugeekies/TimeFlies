@@ -16,7 +16,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * The drawing of [type], one per type (docs/UI_DESIGN_SPEC.md, § 1, "Le beau tirage"): thick opaque lines and shapes
+ * The drawing of [type], one per type (docs/design/design-system.md, § 1, "Le beau tirage"): thick opaque lines and shapes
  * filled with the dark shade of the scenery. Drawn on a 100 × 100 grid of [side] pixels from [topLeft]: simple shapes,
  * never a logo nor a real work.
  *

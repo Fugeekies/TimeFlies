@@ -7,7 +7,7 @@ import io.github.fugeekies.timeflies.domain.model.MonthDay
 import io.github.fugeekies.timeflies.domain.model.Region
 
 /**
- * How well the base covers the year and the types (docs/EVENTS_DATA.md, "Volume visé").
+ * How well the base covers the year and the types (docs/domain/events-data.md, "Volume visé").
  * Informative only: it never fails a build.
  */
 data class CoverageReport(

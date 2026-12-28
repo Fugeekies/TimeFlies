@@ -17,7 +17,7 @@ import okio.FileSystem
 import okio.Path
 
 /**
- * Settings in a JSON file through DataStore, the same on Android and Windows (docs/ARCHITECTURE.md, "Réglages"):
+ * Settings in a JSON file through DataStore, the same on Android and Windows (docs/architecture.md, "Réglages"):
  * atomic writes, exposed as a [Flow]. A file that cannot be read is replaced by the defaults.
  *
  * Only one instance may use a given [file] in a process (a DataStore rule): the app's composition root builds it once.

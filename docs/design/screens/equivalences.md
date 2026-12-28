@@ -1,6 +1,6 @@
 ## 3. ⇄ Équivalences (`EquivalencesScreen`)
 
-> Spécification de conception (13/11/2026), avant le code. Règles d'appariement dans [`EVENTS_DATA.md`](../EVENTS_DATA.md) ; les points marqués **À valider** ne sont pas tranchés. Décisions du 17/11/2026 (jalon 16) : jusqu'à trois âges ajoutés, côte à côte, et l'écran passe en troisième position, après « Quel âge ? ».
+> Spécification de conception (13/11/2026), avant le code. Règles d'appariement dans [`events-data.md`](../../domain/events-data.md) ; les points marqués **À valider** ne sont pas tranchés. Décisions du 17/11/2026 (jalon 16) : jusqu'à trois âges ajoutés, côte à côte, et l'écran passe en troisième position, après « Quel âge ? ».
 
 ### Description
 Le principe de l'épisode : pour une autre personne de l'âge choisi, quels événements ont la même place dans sa vie que tels autres dans la vie de l'utilisateur. **Pas de phrase générée** (décision du 13/11/2026) : chaque carte montre les événements, leurs dates et l'âge de chacun.
@@ -10,7 +10,7 @@ Le principe de l'épisode : pour une autre personne de l'âge choisi, quels év�
 ### Spécifications fonctionnelles
 
 #### Les personnes : un pictogramme de couleur, sans nom (décisions du 15/11/2026 et du 17/11/2026)
-* Aucun nom à l'écran, ni « jeune » ni « vieux » ni « toi » : chaque personne est représentée par un **pictogramme de personne** (silhouette) placé devant son âge, chacune avec **sa couleur** : l'utilisateur, puis les trois âges qu'on peut ajouter, quatre couleurs par style (`UI_DESIGN_SPEC.md` § 2). On reconnaît qui est qui à la couleur et à l'ordre, toujours celui du bandeau.
+* Aucun nom à l'écran, ni « jeune » ni « vieux » ni « toi » : chaque personne est représentée par un **pictogramme de personne** (silhouette) placé devant son âge, chacune avec **sa couleur** : l'utilisateur, puis les trois âges qu'on peut ajouter, quatre couleurs par style (`design-system.md` § 2). On reconnaît qui est qui à la couleur et à l'ordre, toujours celui du bandeau.
 * Le pictogramme est dessiné comme les autres icônes de l'application, pas un emoji (un emoji ne se colore pas et ne s'affiche pas pareil sur Android et Windows). Les couleurs sont prises dans la palette et vérifiées par `ContrastTest`.
 * Lecture d'écran : le pictogramme de l'utilisateur se lit « Toi », les autres « Personne 2 », « Personne 3 », « Personne 4 », pour ne pas dépendre de la couleur seule.
 
@@ -22,7 +22,7 @@ Le principe de l'épisode : pour une autre personne de l'âge choisi, quels év�
 * Les âges ajoutés **ne sont pas enregistrés** (décision du 17/11/2026, qui remplace l'âge de l'autre personne enregistré avec « Modifier ») : partagés entre « Quel âge ? » et Équivalences, ils sont oubliés à la fermeture de l'application. Ils ne se règlent ni dans Réglages ni au premier lancement.
 * **Petit écart** (décision du 15/11/2026) : un écart de moins de 5 ans, dans un sens ou dans l'autre, est permis. Une fenêtre prévient alors : « Attention : avec un écart aussi petit, les équivalences ne sont pas forcément représentatives. » (bouton « OK »). Elle s'affiche quand un âge choisi donne un tel écart, et à l'ouverture de l'écran si un écart est déjà sous 5 ans (une fois par lancement de l'application).
 * **Âge de l'utilisateur à la volée** (décision du 13/11/2026) : toucher son âge ouvre un curseur de 1 à 100 ans ; la liste se recalcule aussitôt. Tant qu'il est actif, le bandeau porte la mention « Âges temporaires » et un bouton **« Revenir à mes réglages »**, qui rend l'âge calculé depuis la naissance (les âges ajoutés restent). Il marche aussi sans mois et année de naissance enregistrés : « Choisir des âges » part alors de 35 ans (l'âge de l'exemple des maquettes).
-* Un âge donné au curseur correspond à une naissance le même jour de l'année que celle de l'utilisateur (aujourd'hui moins cet âge sans naissance de l'utilisateur, décision du 19/11/2026, voir `Settings.template.md`, « Calcul des âges et de l'écart »).
+* Un âge donné au curseur correspond à une naissance le même jour de l'année que celle de l'utilisateur (aujourd'hui moins cet âge sans naissance de l'utilisateur, décision du 19/11/2026, voir `settings.md`, « Calcul des âges et de l'écart »).
 
 #### Ordre des colonnes (décision du 17/11/2026, qui remplace le bouton « Inverser » du 13/11/2026)
 * Première colonne pour l'utilisateur, puis une colonne par âge ajouté, dans l'ordre du bandeau. Tri par les événements de l'utilisateur.
@@ -33,7 +33,7 @@ Le principe de l'épisode : pour une autre personne de l'âge choisi, quels év�
 * Le choix est **partagé avec « Quel âge ? »**, qui a le même bouton. Il revient à tous les thèmes à la fermeture de l'application (décision du 11/12/2026) ; le filtre détaillé de Réglages › Événements reste mémorisé.
 
 #### En style Album (décision du 27/12/2026, jalon 20)
-* Maquette : [`EquivalencesAlbum.png`](../maquettes/android/EquivalencesAlbum.png), avec un seul âge ajouté.
+* Maquette : [`equivalences-album.png`](../mockups/android/equivalences-album.png), avec un seul âge ajouté.
 * Le nom du type est une étiquette rouge ; en dessous, **un tirage par personne**, puis son âge au crayon, le titre et la date. Deux flèches au crayon relient les colonnes.
 * Avec deux ou trois âges ajoutés, tout tient **sur une seule ligne** : 3 ou 4 petites photos côte à côte, titre plus petit et date courte, sans les flèches (décision du 27/12/2026). Une personne sans équivalent garde quatre coins vides et « — ».
 * À partir de 130 % de taille de police, une personne par ligne, la photo à gauche du texte.
@@ -52,7 +52,7 @@ Le principe de l'épisode : pour une autre personne de l'âge choisi, quels év�
 * Lecture d'écran, une phrase par carte : « Mort d'une icône de la musique. Toi : Barbara, Mort, 24 novembre 1997, 6 ans. Personne 2 : Johnny Hallyday, Mort, 5 décembre 2017, 6 ans. Personne 3 : pas d'équivalent. »
 
 #### En Polaroïd : le beau tirage (décision du 27/12/2026, jalon 19)
-* Maquette : [`EquivalencesPolaroidTirage.png`](../maquettes/android/EquivalencesPolaroidTirage.png), avec un seul âge ajouté.
+* Maquette : [`equivalences-polaroid-tirage.png`](../mockups/android/equivalences-polaroid-tirage.png), avec un seul âge ajouté.
 * Plus de carte : sous le nom du type, écrit à la main, **un Polaroïd par personne**, légèrement incliné. L'âge est écrit en blanc sur la photo ; sous la photo, le pictogramme de couleur, le titre et la date. Une pastille ⇄ relie les deux tirages.
 * Bandeau plus compact : les âges et un bouton rond « + » sur une ligne, l'écart et « Thèmes : 6 sur 6 » sur la suivante. Le bouton « + » se lit « Ajouter un âge ».
 * **Deux ou trois âges ajoutés** (décision du 27/12/2026) : tout sur une seule ligne, trois ou quatre petites photos côte à côte, sans pastille, avec la date courte puis le titre. À quatre sur un téléphone, le pictogramme passe au-dessus de la date. Seule exception : texte du système agrandi à plus de 130 %, deux tirages par ligne.

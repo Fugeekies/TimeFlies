@@ -3,7 +3,7 @@ package io.github.fugeekies.timeflies.desktop
 import co.touchlab.kermit.Logger
 
 /**
- * Starting TimeFlies with Windows (docs/UISpec/Settings.template.md, "Notification et démarrage"): a value under
+ * Starting TimeFlies with Windows (docs/design/screens/settings.md, "Notification et démarrage"): a value under
  * `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, current user, no administrator rights, written with
  * `reg.exe`. Windows then launches the app with [BACKGROUND_ARGUMENT]: window hidden, tray icon only.
  */

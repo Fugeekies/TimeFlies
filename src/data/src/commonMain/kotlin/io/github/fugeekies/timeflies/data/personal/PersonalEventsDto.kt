@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 /**
  * The user's own events as stored in `personal-events.json` and as exported to change phones (decision of 19/11/2026,
- * docs/ARCHITECTURE.md, "Événements personnels"). The exported file is the same, without the ids.
+ * docs/architecture.md, "Événements personnels"). The exported file is the same, without the ids.
  *
  * @property format always [FORMAT]: an import refuses any other JSON file.
  * @property version a file of a newer version is refused rather than half read.

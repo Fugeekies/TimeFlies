@@ -17,7 +17,7 @@ import io.github.fugeekies.timeflies.domain.model.Family
 import kotlin.math.hypot
 import kotlin.math.max
 
-/** The opaque cream of the lines of a drawing (docs/UI_DESIGN_SPEC.md, § 1, "Le beau tirage"). */
+/** The opaque cream of the lines of a drawing (docs/design/design-system.md, § 1, "Le beau tirage"). */
 val PhotoLine = Color(0xFFFFF9EC)
 
 /** The white of what a style writes on the photo, such as the number of years. */

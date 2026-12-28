@@ -59,7 +59,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The first launch screen (docs/UISpec/Onboarding.template.md), shown before Today until "C'est parti" or
+ * The first launch screen (docs/design/screens/onboarding.md), shown before Today until "C'est parti" or
  * "Plus tard". It asks for the birth month and year only (decision of 15/11/2026). On Windows the content is
  * centred in a 480 dp column. Leaving the app without choosing saves nothing: the screen comes back at the
  * next launch.

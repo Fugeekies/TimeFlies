@@ -10,7 +10,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** Event titles follow the language of the interface, French when a language has none (docs/EVENTS_DATA.md). */
+/** Event titles follow the language of the interface, French when a language has none (docs/domain/events-data.md). */
 class EventTitlesTest {
 
     private val event = Event(

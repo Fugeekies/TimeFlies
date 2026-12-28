@@ -36,7 +36,7 @@ import io.github.fugeekies.timeflies.ui.resources.vt323
 import org.jetbrains.compose.resources.Font
 
 /**
- * Tokens of a display style (docs/UI_DESIGN_SPEC.md, § 1 and 2): Polaroïd, VHS, Éphéméride or Album, the layout of the
+ * Tokens of a display style (docs/design/design-system.md, § 1 and 2): Polaroïd, VHS, Éphéméride or Album, the layout of the
  * screens being the same in all of them.
  *
  * @property handwriting the hand-written font of the sheet of the day: Caveat on the Polaroïd, Permanent Marker on
@@ -83,7 +83,7 @@ fun StyleTokens.accent(size: Float, lineHeight: Float? = null): TextStyle = Text
     lineHeight = lineHeight?.let { (it * accentScale).sp } ?: TextUnit.Unspecified,
 )
 
-/** Family colours (docs/UI_DESIGN_SPEC.md, § 3), shared by every style. */
+/** Family colours (docs/design/design-system.md, § 3), shared by every style. */
 internal val FamilyColors = mapOf(
     Family.SERIES_TV to Color(0xFF7C5CFF),
     Family.CINEMA to Color(0xFFE09F1F),
@@ -96,14 +96,14 @@ internal val FamilyColors = mapOf(
 )
 
 /**
- * Colours of a style that are not Material roles (docs/UI_DESIGN_SPEC.md, § 2), one set per theme.
+ * Colours of a style that are not Material roles (docs/design/design-system.md, § 2), one set per theme.
  *
  * @property personColors pictogram colours on the "Quel âge ?" and Equivalences screens: the user, then the three
  *   other ages (decisions of 15/11/2026 and 17/11/2026).
  */
 internal data class StyleExtras(val personColors: List<Color>)
 
-// Polaroïd, light (docs/UI_DESIGN_SPEC.md, § 2).
+// Polaroïd, light (docs/design/design-system.md, § 2).
 internal val PolaroidLight: ColorScheme = lightColorScheme(
     background = Color(0xFFE4D9C9),
     onBackground = Color(0xFF2B2420),
@@ -157,7 +157,7 @@ internal val PolaroidDarkExtras = StyleExtras(listOf(Color(0xFFF08A55), Color(0x
 internal val PolaroidGlowLight = Color(0xFFF0E8DB)
 internal val PolaroidGlowDark = Color(0xFF2B221D)
 
-// VHS, dark only: the colours of the mock-up (docs/maquettes/android/TodayVhs.html, decision of 17/11/2026).
+// VHS, dark only: the colours of the mock-up (docs/design/mockups/android/today-vhs.html, decision of 17/11/2026).
 internal val VhsDark: ColorScheme = darkColorScheme(
     background = Color(0xFF0E0B16),
     onBackground = Color(0xFFF2ECFF),
@@ -184,7 +184,7 @@ internal val VhsExtras = StyleExtras(listOf(Color(0xFFFFE14D), Color(0xFF3EE6FF)
 /** The cyan of the tape counter and of the section titles of the VHS. */
 internal val VhsCyan = Color(0xFF3EE6FF)
 
-// Éphéméride, light (docs/UI_DESIGN_SPEC.md, § 2). The red is a shade darker than the #D7263D of the mock-up, so
+// Éphéméride, light (docs/design/design-system.md, § 2). The red is a shade darker than the #D7263D of the mock-up, so
 // that it reads at 4.5:1 on the paper-grey background too (4.42:1 before).
 internal val EphemerisLight: ColorScheme = lightColorScheme(
     background = Color(0xFFF3F2EE),
@@ -209,7 +209,7 @@ internal val EphemerisLight: ColorScheme = lightColorScheme(
 
 internal val EphemerisLightExtras = StyleExtras(listOf(Color(0xFFD3243B), Color(0xFF1F6FB2), Color(0xFF2E7D32), Color(0xFF7B4FA0)))
 
-// Éphéméride, dark (docs/UI_DESIGN_SPEC.md, § 2).
+// Éphéméride, dark (docs/design/design-system.md, § 2).
 internal val EphemerisDark: ColorScheme = darkColorScheme(
     background = Color(0xFF16141A),
     onBackground = Color(0xFFEDEAF2),
@@ -237,7 +237,7 @@ internal val EphemerisDarkExtras = StyleExtras(listOf(Color(0xFFFF5C6C), Color(0
 internal val EphemerisRingLight = Color(0xFFC9C4CF)
 internal val EphemerisRingDark = Color(0xFF4A4452)
 
-// Album, light: a sage green page, red and dark pencils (docs/UI_DESIGN_SPEC.md, § 2, decision of 27/12/2026).
+// Album, light: a sage green page, red and dark pencils (docs/design/design-system.md, § 2, decision of 27/12/2026).
 // The background is the lit centre of the page; [AlbumPage] draws it down to its darker edge.
 internal val AlbumLight: ColorScheme = lightColorScheme(
     background = Color(0xFFD8DCCB),
@@ -263,7 +263,7 @@ internal val AlbumLight: ColorScheme = lightColorScheme(
 
 internal val AlbumLightExtras = StyleExtras(listOf(Color(0xFF8E3A10), Color(0xFF0B5A59), Color(0xFF6A3A8C), Color(0xFF45560F)))
 
-// Album, dark: black paper, white and yellow pencils (docs/UI_DESIGN_SPEC.md, § 2).
+// Album, dark: black paper, white and yellow pencils (docs/design/design-system.md, § 2).
 internal val AlbumDark: ColorScheme = darkColorScheme(
     background = Color(0xFF3A332E),
     onBackground = Color(0xFFF7F1E6),
@@ -288,7 +288,7 @@ internal val AlbumDark: ColorScheme = darkColorScheme(
 internal val AlbumDarkExtras = StyleExtras(listOf(Color(0xFFF59A68), Color(0xFF5FCFCC), Color(0xFFCDB0FA), Color(0xFFB9D66E)))
 
 /**
- * What only the Album draws (docs/UI_DESIGN_SPEC.md, § 1, "Album"): the page darkens from [pageCenter] to
+ * What only the Album draws (docs/design/design-system.md, § 1, "Album"): the page darkens from [pageCenter] to
  * [pageEdge]; the photo corners are [corner] with a thin [cornerFold]; [fieldBorder] outlines the search field.
  */
 @Immutable
@@ -305,15 +305,15 @@ internal val AlbumLabelBottom = Color(0xFFA9241B)
 
 /**
  * The photo paper. A Polaroïd stays a light print in both themes, so the handwriting on its frame keeps a dark ink
- * (docs/UI_DESIGN_SPEC.md, § 1).
+ * (docs/design/design-system.md, § 1).
  */
 internal val PhotoPaper = Color(0xFFFBFAF7)
 
-/** The white label stuck on the VHS tape, and its ink (docs/UI_DESIGN_SPEC.md, § 1). */
+/** The white label stuck on the VHS tape, and its ink (docs/design/design-system.md, § 1). */
 internal val VhsLabel = Color(0xFFF4F1E8)
 internal val VhsLabelInk = Color(0xFF16121F)
 
-/** The VHS has no light version (docs/UI_DESIGN_SPEC.md, § 1): it is always dark. The others follow the system. */
+/** The VHS has no light version (docs/design/design-system.md, § 1): it is always dark. The others follow the system. */
 fun DisplayStyle.isDark(systemDark: Boolean): Boolean = when (this) {
     DisplayStyle.POLAROID, DisplayStyle.EPHEMERIS, DisplayStyle.ALBUM -> systemDark
     DisplayStyle.VHS -> true
@@ -321,7 +321,7 @@ fun DisplayStyle.isDark(systemDark: Boolean): Boolean = when (this) {
 
 /**
  * Colours of the Android widget, taken from the tokens of the chosen style so it matches the app: Glance draws with
- * its own views and cannot use the Compose theme (docs/UISpec/AndroidWidget.template.md).
+ * its own views and cannot use the Compose theme (docs/design/screens/android-widget.md).
  *
  * @property paper the sheet of the day: the Polaroïd photo paper, or the label of the VHS tape.
  * @property ink the writing on [paper].
@@ -400,7 +400,7 @@ fun contrastRatio(a: Color, b: Color): Float {
 }
 
 /**
- * The theme of the app: the chosen style, light or dark following the system (docs/UI_DESIGN_SPEC.md, § 2). The VHS
+ * The theme of the app: the chosen style, light or dark following the system (docs/design/design-system.md, § 2). The VHS
  * is always dark.
  *
  * @param style the display style chosen in Settings › Affichage.
@@ -522,7 +522,7 @@ fun Modifier.screenBackground(): Modifier {
 }
 
 /**
- * Light or dark: the system's choice, or forced from the debug panel to try both themes (docs/DEVELOPMENT.md,
+ * Light or dark: the system's choice, or forced from the debug panel to try both themes (docs/development.md,
  * "Panneau de débogage"). Never saved.
  */
 enum class ThemeMode {

@@ -54,8 +54,8 @@ private const val TEAR_DELAY_MILLIS = 300
 private const val TEAR_MILLIS = 1300
 
 /**
- * A page of a tear-off calendar for an anniversary (docs/UI_DESIGN_SPEC.md, § 1), as on the mock-up
- * (docs/maquettes/android/Today.html): two binding rings and a perforated line on top, then the day, the number of
+ * A page of a tear-off calendar for an anniversary (docs/design/design-system.md, § 1), as on the mock-up
+ * (docs/design/mockups/android/today.html): two binding rings and a perforated line on top, then the day, the number of
  * years in big red figures instead of the day of the month, the title, the legend, the user's age, the "Chiffre rond"
  * chip and the family.
  *
@@ -173,7 +173,7 @@ private fun Perforation(color: Color, modifier: Modifier = Modifier) {
 }
 
 /**
- * Yesterday's page over today's, torn off from the perforated line (docs/UI_DESIGN_SPEC.md, "Animation"): it goes up,
+ * Yesterday's page over today's, torn off from the perforated line (docs/design/design-system.md, "Animation"): it goes up,
  * turning a little from its left corner, and fades away at the end.
  */
 @Composable

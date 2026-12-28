@@ -103,13 +103,13 @@ import org.jetbrains.compose.resources.stringResource
 /** A card touched: opens "Quel âge ?" on its event. */
 private val LocalOpenEvent = staticCompositionLocalOf<(Event) -> Unit> { {} }
 
-/** Whether the main photo develops this time, and what to call once it has (docs/UI_DESIGN_SPEC.md, "Animation"). */
+/** Whether the main photo develops this time, and what to call once it has (docs/design/design-system.md, "Animation"). */
 private class Develop(val enabled: Boolean, val onDeveloped: () -> Unit)
 
 private val LocalDevelop = staticCompositionLocalOf { Develop(false) {} }
 
 /**
- * The Today screen (docs/UISpec/Today.template.md), in the chosen style: Polaroïd, VHS tape, Éphéméride page or Album page.
+ * The Today screen (docs/design/screens/today.md), in the chosen style: Polaroïd, VHS tape, Éphéméride page or Album page.
  *
  * @param onOpenEvent a card touched: "Quel âge ?" on its event.
  */
@@ -454,7 +454,7 @@ private fun AnniversaryCard(anniversary: Anniversary, dates: DateTexts) {
     val userAge = userAgeText(anniversary.userAge)
     val description = describe(anniversary, dates, userAge)
     val open = LocalOpenEvent.current
-    // Polaroïd: no card, a little print. VHS and Éphéméride: a card with a thin border, as on their mock-ups, without a perforation (docs/UI_DESIGN_SPEC.md, § 1).
+    // Polaroïd: no card, a little print. VHS and Éphéméride: a card with a thin border, as on their mock-ups, without a perforation (docs/design/design-system.md, § 1).
     if (style.displayStyle == DisplayStyle.POLAROID) {
         AnniversaryLine(anniversary, userAge, description) { open(event) }
         return
@@ -498,7 +498,7 @@ private fun AnniversaryCard(anniversary: Anniversary, dates: DateTexts) {
 }
 
 /**
- * A line of the lists in the Polaroïd style (docs/UI_DESIGN_SPEC.md, § 1, "Le beau tirage"): the little print, the
+ * A line of the lists in the Polaroïd style (docs/design/design-system.md, § 1, "Le beau tirage"): the little print, the
  * title and its details, the number of years by hand on the right, or under the text when the system text is large.
  */
 @Composable

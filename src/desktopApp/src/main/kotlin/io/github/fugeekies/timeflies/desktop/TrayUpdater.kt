@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 
 /**
- * Keeps the tray icon up to date (docs/UISpec/WindowsTray.template.md): the notification once when TimeFlies starts,
+ * Keeps the tray icon up to date (docs/design/screens/windows-tray.md): the notification once when TimeFlies starts,
  * the tooltip when the day, the settings or the user's own events change, and the daily look for a new version.
  *
  * Nothing runs on a timer while TimeFlies waits in the taskbar (decision of 20/11/2026): it wakes up at midnight, when

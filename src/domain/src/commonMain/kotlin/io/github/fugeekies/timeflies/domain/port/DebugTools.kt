@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.datetime.LocalDate
 
 /**
- * What the debug panel can do (docs/DEVELOPMENT.md, "Panneau de débogage"). Built by the apps in debug builds
+ * What the debug panel can do (docs/development.md, "Panneau de débogage"). Built by the apps in debug builds
  * only, never in a release: the panel does not exist when there is no instance.
  */
 interface DebugTools {

@@ -28,14 +28,14 @@ import io.github.fugeekies.timeflies.ui.resources.years_count
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 
-/** A notification: a title and a text (docs/UISpec/WindowsTray.template.md, "Notification du matin"). */
+/** A notification: a title and a text (docs/design/screens/windows-tray.md, "Notification du matin"). */
 data class ShockMessage(val title: String, val text: String)
 
-/** Texts of the tray menu, in the order of docs/UISpec/WindowsTray.template.md. */
+/** Texts of the tray menu, in the order of docs/design/screens/windows-tray.md. */
 data class TrayMenuTexts(val open: String, val dailyShock: String, val settings: String, val quit: String)
 
 /**
- * Texts of the Windows tray icon and notification, read outside of Compose (docs/UISpec/WindowsTray.template.md).
+ * Texts of the Windows tray icon and notification, read outside of Compose (docs/design/screens/windows-tray.md).
  * They live here because the string resources belong to the `ui` module.
  */
 object ShockMessages {

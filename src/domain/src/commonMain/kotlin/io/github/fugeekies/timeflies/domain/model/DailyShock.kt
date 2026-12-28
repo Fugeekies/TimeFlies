@@ -25,7 +25,7 @@ data class Anniversary(
 data class UpcomingDay(val date: LocalDate, val inDays: Int, val anniversaries: List<Anniversary>)
 
 /**
- * The "coup de vieux du jour" (docs/UISpec/Today.template.md).
+ * The "coup de vieux du jour" (docs/design/screens/today.md).
  *
  * @property main the anniversary shown on the sheet: today's first, or the first of the next 7 days; null when none.
  * @property mainInDays 0 when [main] is today, otherwise the number of days until it.

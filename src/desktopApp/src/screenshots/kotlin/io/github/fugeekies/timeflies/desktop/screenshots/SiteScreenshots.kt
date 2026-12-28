@@ -46,7 +46,7 @@ import java.io.File
 import javax.imageio.ImageIO
 
 /**
- * Screenshots of the presentation page (site/, docs/DEVELOPMENT.md, "Page de présentation"): the real screens,
+ * Screenshots of the presentation page (site/, docs/development.md, "Page de présentation"): the real screens,
  * rendered off screen in English with the real event base, on a fixed date and for a sample birth (May 1991, as in
  * the mockups), so they can be made again after a change of the screens.
  *

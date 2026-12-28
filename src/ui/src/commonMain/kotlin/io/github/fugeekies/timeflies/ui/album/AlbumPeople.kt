@@ -66,7 +66,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The banner of the ages written straight on the page (docs/UISpec/EventAges.template.md, "En style Album"): the ages
+ * The banner of the ages written straight on the page (docs/design/screens/event-ages.md, "En style Album"): the ages
  * in pencil, each in its colour, and a dashed "+"; under them the gaps on the left and [themes] on the right.
  *
  * @param onAge an age touched: 0 is the user, then the ages added.
@@ -171,7 +171,7 @@ internal fun AlbumThemesLink(checked: Int, total: Int, onClick: () -> Unit, modi
 }
 
 /**
- * An event of the user and its equivalents (docs/UISpec/Equivalences.template.md, "En style Album"): the type on a red
+ * An event of the user and its equivalents (docs/design/screens/equivalences.md, "En style Album"): the type on a red
  * label, then one print per person, all on one line, two to four of them; one under the other when the system text is
  * large (decisions of 27/12/2026). An age without an equivalent keeps its empty corners.
  */

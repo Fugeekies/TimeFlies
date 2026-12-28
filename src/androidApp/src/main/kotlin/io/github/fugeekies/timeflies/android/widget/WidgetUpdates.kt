@@ -39,7 +39,7 @@ class TimeFliesWidgetReceiver : GlanceAppWidgetReceiver() {
 }
 
 /**
- * When the widget is computed again (docs/UISpec/AndroidWidget.template.md, "Mise à jour"): just after each local
+ * When the widget is computed again (docs/design/screens/android-widget.md, "Mise à jour"): just after each local
  * midnight, at the phone's start, when the date or the time zone changes, when the settings change in the app, and
  * from the debug panel.
  */

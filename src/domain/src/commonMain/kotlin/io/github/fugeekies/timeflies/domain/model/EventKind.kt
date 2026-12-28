@@ -1,6 +1,6 @@
 package io.github.fugeekies.timeflies.domain.model
 
-/** Nature of an event, which gives the label shown under its title (docs/EVENTS_DATA.md, "Natures"). */
+/** Nature of an event, which gives the label shown under its title (docs/domain/events-data.md, "Natures"). */
 enum class EventKind(val id: String) {
     FILM_RELEASE("film-release"),
     SERIES_PREMIERE("series-premiere"),

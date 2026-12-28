@@ -51,12 +51,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Changed
 
-- CI : le rapport de performance vient de l'action commune `benchmark-report` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/benchmark-report), au même format dans tous les projets. Un rapport n'est plus committé que par une PR qui vise les performances.
-- CI : le guide d'utilisation est aussi vérifié par le contrôle commun `guide-check` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/guide-check) (pages, sélecteur de langue, liens, images et ancres).
+- Documentation rangée selon la structure commune à tous les projets : règles métier dans `docs/domain/`, identité visuelle, écrans et maquettes dans `docs/design/`, décisions d'architecture dans `docs/adr/`, noms en minuscules avec des tirets. La CI vérifie maintenant les liens de tous les documents et suit la version 2 de [CI-Tools](https://github.com/Fugeekies/CI-Tools).
+- CI : le rapport de performance vient de l'action commune `benchmark-report` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/actions/benchmark-report), au même format dans tous les projets. Un rapport n'est plus committé que par une PR qui vise les performances.
+- CI : le guide d'utilisation est aussi vérifié par le contrôle commun `guide-check` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/actions/guide-check) (pages, sélecteur de langue, liens, images et ancres).
 - Feuille de route au format commun repris de LMU-DeltaRacing : un seul « À faire », jalons terminés du plus récent au plus ancien ; les jalons 18 à 20 (icône, beau tirage, Album) y passent dans les terminés, et leurs vérifications à la main dans « Restes des jalons terminés ».
 - CI : la page de présentation est publiée par le workflow commun `pages.yml` de [CI-Tools](https://github.com/Fugeekies/CI-Tools#pagesyml). Son contenu ne change pas.
-- CI : les notes de version, le tag et la release sont créés par l'action commune `publish-release` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/publish-release). Leur contenu ne change pas.
-- CI : le calcul de la prochaine version de la release vient de l'action commune `next-version` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/next-version). Le numéro obtenu ne change pas.
+- CI : les notes de version, le tag et la release sont créés par l'action commune `publish-release` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/actions/publish-release). Leur contenu ne change pas.
+- CI : le calcul de la prochaine version de la release vient de l'action commune `next-version` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/actions/next-version). Le numéro obtenu ne change pas.
 - Page de présentation : Mes événements (avec une capture), journées internationales, source de chaque date, bouton du widget et nombre d'événements à jour.
 - Polaroïd, le beau tirage : la photo a un décor par thème et un dessin en trait plein, sans ruban adhésif ; gommette rouge « chiffre rond ! » ; un petit Polaroïd par événement sur Aujourd'hui, « Quel âge ? » et au premier lancement ; Équivalences en photos côte à côte, jusqu'à quatre sur une ligne ; fond kraft éclairé au centre, en clair et en sombre. L'aperçu de Réglages et le widget Android suivent.
 - Grands événements : une une de journal remplace le globe ; les morts de personnalités ont un buste au bandeau de deuil.
@@ -83,7 +84,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 ### Performance
 
 - Équivalences : la recherche de la correspondance la plus proche s'arrête dès qu'aucun événement plus éloigné ne peut la battre, au lieu de parcourir toute la fenêtre de cinq ans.
-- Recherche de « Quel âge ? » : les titres sont mis en minuscules et sans accents une seule fois, et non plus à chaque lettre tapée ; 20 recherches sur la vraie base en 5,5 ms au lieu de 20,5 ms (`docs/benchmarks/performance-2026-11-20-revue.md`). Les listes d'Équivalences et de « Quel âge ? » demandent directement les événements d'au moins un an au lieu de tout lire puis filtrer.
+- Recherche de « Quel âge ? » : les titres sont mis en minuscules et sans accents une seule fois, et non plus à chaque lettre tapée ; 20 recherches sur la vraie base en 5,5 ms au lieu de 20,5 ms (`docs/benchmarks/2026-11-20-revue.md`). Les listes d'Équivalences et de « Quel âge ? » demandent directement les événements d'au moins un an au lieu de tout lire puis filtrer.
 - APK Android réduite par R8 : 2,7 Mo au lieu de 11 Mo.
 - Widget Android : recalculé seulement quand ce qu'il affiche change (naissance, région, premier lancement, style), plus à chaque réglage d'Équivalences.
 

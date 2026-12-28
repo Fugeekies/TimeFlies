@@ -29,7 +29,7 @@ kotlin {
             implementation(libs.kotlinx.coroutines.core)
             api(libs.kermit)
         }
-        // Contrast of the colour tokens (docs/UI_DESIGN_SPEC.md, "Accessibilité"), translations, user guide and view
+        // Contrast of the colour tokens (docs/design/design-system.md, "Accessibilité"), translations, user guide and view
         // models, on the JVM only.
         getByName("desktopTest").dependencies {
             implementation(kotlin("test"))
@@ -41,7 +41,7 @@ kotlin {
 }
 
 // The event base lives apart from the code, in assets/events/<family>/<type>/<origin>[/<subcategory>].json
-// (docs/EVENTS_DATA.md, decision of 16/11/2026). It is copied into the app resources as files/events/, with
+// (docs/domain/events-data.md, decision of 16/11/2026). It is copied into the app resources as files/events/, with
 // index.txt listing every file: an app cannot list a folder of its resources. A custom directory replaces the
 // module's composeResources folder, so both are gathered into one generated folder.
 val eventsSource = rootProject.layout.projectDirectory.dir("assets/events")

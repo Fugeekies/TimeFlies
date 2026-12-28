@@ -1,6 +1,6 @@
 # Icône TimeFlies : le sablier ailé
 
-Choisie le 15/11/2026, redessinée le 27/12/2026 (« le relief », `docs/UI_DESIGN_SPEC.md`, § 6). `timeflies-icon.svg` est la **seule source** : les autres fichiers en sont tirés.
+Choisie le 15/11/2026, redessinée le 27/12/2026 (« le relief », `docs/design/design-system.md`, § 6). `timeflies-icon.svg` est la **seule source** : les autres fichiers en sont tirés.
 
 | Fichier | Usage |
 |---|---|
@@ -26,4 +26,4 @@ L'icône Android est dans `src/androidApp/src/main/res/drawable/` :
    où `page.html` affiche `timeflies-icon.svg` en 1024 px, sans marge.
 2. Réduire ce PNG aux tailles du tableau (rééchantillonnage bicubique) et assembler le `.ico` avec des entrées PNG : n'importe quel outil d'icônes convient (le 27/12/2026, un script PowerShell avec `System.Drawing`).
 3. Reporter tout changement de tracé ou de couleur dans les vecteurs Android.
-4. Refaire les copies du site (tableau ci-dessus), puis `site/social-preview.png` (`docs/DEVELOPMENT.md`, « Page de présentation »).
+4. Refaire les copies du site (tableau ci-dessus), puis `site/social-preview.png` (`docs/development.md`, « Page de présentation »).

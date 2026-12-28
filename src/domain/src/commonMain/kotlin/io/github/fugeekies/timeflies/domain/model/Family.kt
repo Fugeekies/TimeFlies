@@ -2,7 +2,7 @@ package io.github.fugeekies.timeflies.domain.model
 
 /**
  * Theme an event belongs to. Drives the theme filters of the Equivalences screen and the first folder of the event
- * base (assets/events/<family>/…, docs/EVENTS_DATA.md).
+ * base (assets/events/<family>/…, docs/domain/events-data.md).
  *
  * @property id the folder name: "series", "cinema", "games-tech"…
  */

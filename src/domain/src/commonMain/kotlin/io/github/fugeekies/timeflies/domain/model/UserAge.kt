@@ -1,6 +1,6 @@
 package io.github.fugeekies.timeflies.domain.model
 
-/** How old a person was on the date of an event (docs/UISpec/Today.template.md, decisions of 15/11/2026). */
+/** How old a person was on the date of an event (docs/design/screens/today.md, decisions of 15/11/2026). */
 sealed interface UserAge {
     /** "Tu avais −3 ans." (decision of 15/11/2026): before the birth, [years] is minus the age in completed years, at least 1. */
     data class BeforeBirth(val years: Int) : UserAge

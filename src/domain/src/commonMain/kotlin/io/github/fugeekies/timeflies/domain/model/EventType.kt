@@ -2,7 +2,7 @@ package io.github.fugeekies.timeflies.domain.model
 
 /**
  * Broad type used to pair equivalences: two events are paired only if they share the same type
- * (decision of 13/11/2026, docs/EVENTS_DATA.md, "Types").
+ * (decision of 13/11/2026, docs/domain/events-data.md, "Types").
  */
 enum class EventType(val id: String, val family: Family) {
     // Series & TV

@@ -63,7 +63,7 @@ data class SettingsUiState(
 }
 
 /**
- * State of the Settings screen (docs/UISpec/Settings.template.md). Every change is saved at once.
+ * State of the Settings screen (docs/design/screens/settings.md). Every change is saved at once.
  * The other ages are not set here but in the banner of "Quel âge ?" and Equivalences (decision of 17/11/2026).
  */
 class SettingsViewModel(

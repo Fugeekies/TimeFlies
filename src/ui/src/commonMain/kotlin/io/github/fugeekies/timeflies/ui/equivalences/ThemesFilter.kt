@@ -44,7 +44,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The "Thèmes" button, how many are ticked, and the dialog to tick them. Shared by Equivalences and "Quel âge ?", which
- * share the same saved choice too (decision of 18/11/2026, docs/UISpec/Equivalences.template.md, "Filtres").
+ * share the same saved choice too (decision of 18/11/2026, docs/design/screens/equivalences.md, "Filtres").
  */
 @Composable
 internal fun ThemesFilter(

@@ -9,7 +9,7 @@ import io.github.fugeekies.timeflies.domain.port.EventRepository
 import io.github.fugeekies.timeflies.domain.rules.Equivalences
 
 /**
- * The events the user can choose on the "Quel âge ?" screen (docs/UISpec/EventAges.template.md, "Recherche").
+ * The events the user can choose on the "Quel âge ?" screen (docs/design/screens/event-ages.md, "Recherche").
  * Events less than a year old are left out, as everywhere (decision of 13/11/2026).
  */
 class SearchEvents(

@@ -4,7 +4,7 @@ import io.github.fugeekies.timeflies.domain.model.WindowsSettings
 import kotlinx.datetime.LocalDate
 
 /**
- * When the Windows notification is sent (docs/UISpec/WindowsTray.template.md, decision of 20/11/2026): when TimeFlies
+ * When the Windows notification is sent (docs/design/screens/windows-tray.md, decision of 20/11/2026): when TimeFlies
  * starts, with Windows or by hand, and only once a day. No chosen time and no check every minute any more: simpler,
  * and the app does nothing while it waits in the taskbar.
  */

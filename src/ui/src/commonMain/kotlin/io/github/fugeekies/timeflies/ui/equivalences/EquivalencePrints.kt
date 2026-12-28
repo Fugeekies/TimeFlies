@@ -64,7 +64,7 @@ private val TILTS = floatArrayOf(-2f, 1.6f, -1.4f, 1.8f)
 private val MAX_PRINT = 210.dp
 
 /**
- * An equivalence in the Polaroïd style (docs/UISpec/Equivalences.template.md, "En Polaroïd"): the type by hand, then one
+ * An equivalence in the Polaroïd style (docs/design/screens/equivalences.md, "En Polaroïd"): the type by hand, then one
  * print per person, in the order of the banner. Two prints face each other around a "⇄"; three or four are smaller and
  * stay on one line (decision of 27/12/2026), two per line when the system text is enlarged.
  */

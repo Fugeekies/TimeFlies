@@ -46,7 +46,7 @@ fun main(args: Array<String>) {
     // Debug panel shown from the start: `./gradlew :desktopApp:run '-Dtimeflies.debug=true'`; in the installer, after 7
     // taps on the version in Settings › À propos, until the app is closed (issue #52).
     val debug = System.getProperty("timeflies.debug") == "true"
-    // Launched by Windows at startup: tray icon only, window hidden (docs/UISpec/WindowsTray.template.md).
+    // Launched by Windows at startup: tray icon only, window hidden (docs/design/screens/windows-tray.md).
     val background = WindowsStartup.BACKGROUND_ARGUMENT in args
     Logging.setUp(debug)
     Logger.withTag("App").i { "TimeFlies démarre${if (debug) " (débogage)" else ""}${if (background) " (au démarrage de Windows)" else ""}" }
@@ -128,7 +128,7 @@ fun main(args: Array<String>) {
                 val windows = settings?.windows
                 val current = tray
                 // A debug run quits when its window closes: hidden in the tray, it would keep the debugger's port
-                // and the next launch from the IDE would fail at once (docs/DEVELOPMENT.md).
+                // and the next launch from the IDE would fail at once (docs/development.md).
                 if (!debug && current != null && windows?.keepInTray != false) {
                     visible = false
                     if (windows?.trayHintShown == false) {

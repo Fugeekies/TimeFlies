@@ -116,7 +116,7 @@ private sealed interface AgeDialog {
 }
 
 /**
- * The banner of the ages (docs/UISpec/Equivalences.template.md, "Bandeau des âges"), shared by "Quel âge ?" and
+ * The banner of the ages (docs/design/screens/equivalences.md, "Bandeau des âges"), shared by "Quel âge ?" and
  * Equivalences: the user's age, then up to three ages added with "+", each with its colour (decision of 17/11/2026);
  * the gap with each, the temporary ages and the dialogs.
  *

@@ -75,13 +75,13 @@ Catalogue initial, à compléter pendant la saisie de la base :
 | Jeux vidéo & tech | `nintendo-console`, `playstation-console`, `xbox-console`, `sega-console`, `handheld-console`, `video-game-phenomenon`, `phone-launch`, `social-network-launch`, `software-launch` (logiciels, applications et services web), `music-format` (cassette, CD, MP3, streaming) |
 | Politique & histoire | `french-president-elected`, `us-president-elected`, `actor-turned-politician`, `world-event`, `public-figure-death` (mort d'une personnalité, décision du 27/12/2026), `royal-event` |
 
-Le type `personal`, de la famille `personal`, est réservé aux événements que l'utilisateur ajoute dans Réglages (décision du 19/11/2026, [`ARCHITECTURE.md`](ARCHITECTURE.md), « Événements personnels ») : aucun fichier de la base ne peut être rangé dans `assets/events/personal/`, et ces événements n'ont pas d'équivalence.
+Le type `personal`, de la famille `personal`, est réservé aux événements que l'utilisateur ajoute dans Réglages (décision du 19/11/2026, [`architecture.md`](../architecture.md), « Événements personnels ») : aucun fichier de la base ne peut être rangé dans `assets/events/personal/`, et ces événements n'ont pas d'équivalence.
 
 Exemples tirés de l'épisode, qui guident la saisie : Friends ↔ Happy Days (`sitcom-hit`), la mort de Tupac ↔ la mort d'Elvis (`music-icon-death`), Zidane ↔ Platini (`football-star-peak`), Céline Dion ↔ Cher (`diva-hit`), Schwarzenegger ↔ Reagan (`actor-turned-politician`).
 
 ## Règles d'appariement des équivalences
 
-Notations : deux personnes `A` et `B` (l'utilisateur et l'autre personne, dans un ordre ou dans l'autre), nées aux dates `n_A` et `n_B`. Les dates de naissance sont calculées comme indiqué dans [`UISpec/Settings.template.md`](UISpec/Settings.template.md) (mois et année de l'utilisateur, âge de l'autre personne). L'autre personne peut être plus jeune ou plus âgée que l'utilisateur, et l'écart peut être de moins de 5 ans (décision du 15/11/2026, l'écran prévient alors que les équivalences ne sont pas forcément représentatives).
+Notations : deux personnes `A` et `B` (l'utilisateur et l'autre personne, dans un ordre ou dans l'autre), nées aux dates `n_A` et `n_B`. Les dates de naissance sont calculées comme indiqué dans [`screens/settings.md`](../design/screens/settings.md) (mois et année de l'utilisateur, âge de l'autre personne). L'autre personne peut être plus jeune ou plus âgée que l'utilisateur, et l'écart peut être de moins de 5 ans (décision du 15/11/2026, l'écran prévient alors que les équivalences ne sont pas forcément représentatives).
 
 - Pour un événement `E` de la vie de `A`, l'événement correspondant dans la vie de `B` est un événement `F` :
   - de **même type** que `E` ;
@@ -167,7 +167,7 @@ Environ **400 événements**, pour que presque chaque jour de l'année ait au mo
 - **Règles d'origine** pour les cas mixtes (16/11/2026) : un groupe prend le pays où il s'est formé (Kaoma → `fr`, Fleetwood Mac → `gb`) ; un film prend le pays du studio qui le porte (Harry Potter et Le Seigneur des anneaux → `us`, Casino Royale, produit par Eon → `gb`) ; Porto Rico a son propre code (`pr`).
 - Chaque fichier est un tableau d'événements au format ci-dessus, **sans** `type` (le dossier le donne). À la compilation, `assets/events/` est copié dans les ressources de l'application (`files/events/`), avec `index.txt` qui liste les fichiers : une application ne peut pas lister un dossier de ses ressources.
 - **Filtre** : chaque fichier est un « groupe » qu'on peut décocher dans Réglages › Événements (arbre famille › type › origine › sous-catégorie) ou, plus largement, au premier lancement (thèmes et origines). Un groupe décoché n'apparaît plus nulle part : Aujourd'hui, widget, notification Windows, Équivalences, « Quel âge ? ». Les chemins des groupes décochés sont gardés dans `settings.json` (`excludedEventGroups`).
-- Les fichiers sont lus au démarrage et gardés **en mémoire**, avec des index par jour de l'année et par type (voir [`ARCHITECTURE.md`](ARCHITECTURE.md), « Base d'événements »).
+- Les fichiers sont lus au démarrage et gardés **en mémoire**, avec des index par jour de l'année et par type (voir [`architecture.md`](../architecture.md), « Base d'événements »).
 - **À 5 000 événements**, on mesure et on décide s'il faut passer à une base SQLite précompilée, construite à la compilation à partir des mêmes fichiers. Les fichiers JSON restent alors la source éditée par les humains.
 
 ## Validation automatique (tests du module `data`)

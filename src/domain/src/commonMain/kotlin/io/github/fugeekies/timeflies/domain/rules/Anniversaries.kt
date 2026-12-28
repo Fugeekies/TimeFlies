@@ -11,7 +11,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.number
 import kotlinx.datetime.plus
 
-/** Rules of the "coup de vieux du jour" (docs/EVENTS_DATA.md, "Règles du coup de vieux du jour"). */
+/** Rules of the "coup de vieux du jour" (docs/domain/events-data.md, "Règles du coup de vieux du jour"). */
 object Anniversaries {
     const val UPCOMING_DAYS = 7
     const val MAX_UPCOMING = 10

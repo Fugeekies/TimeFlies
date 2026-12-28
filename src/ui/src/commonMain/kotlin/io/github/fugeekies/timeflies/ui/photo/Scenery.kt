@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import io.github.fugeekies.timeflies.domain.model.Family
 
 /**
- * The gradient of the photos of a family (docs/UI_DESIGN_SPEC.md, § 1, "Le beau tirage").
+ * The gradient of the photos of a family (docs/design/design-system.md, § 1, "Le beau tirage").
  *
  * @property light top of the photo.
  * @property dark bottom of the photo, also the shade that fills the shapes of the drawing.

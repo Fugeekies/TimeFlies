@@ -12,7 +12,7 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 /**
- * Logs of the Windows app (docs/DEVELOPMENT.md, "Logs et plantages"): console, plus one file per day in
+ * Logs of the Windows app (docs/development.md, "Logs et plantages"): console, plus one file per day in
  * `%APPDATA%\TimeFlies\logs\`, the last [KEPT_DAYS] days kept. Never any personal data (neither the birth month
  * nor the year). An uncaught exception is written to the logs before the app stops.
  */

@@ -47,6 +47,6 @@
 
 ---
 
-*Developers / Développeurs : [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/ROADMAP.md](docs/ROADMAP.md). Kotlin and Compose Multiplatform: one code base for Android and Windows.*
+*Developers / Développeurs : [docs/development.md](docs/development.md) · [docs/architecture.md](docs/architecture.md) · [docs/roadmap.md](docs/roadmap.md). Kotlin and Compose Multiplatform: one code base for Android and Windows.*
 
 *Copyright © 2026 TimeFlies — [GNU General Public License v3.0](LICENSE). Embedded fonts under the SIL Open Font License 1.1: [Caveat](licenses/OFL-Caveat.txt), [Atkinson Hyperlegible](licenses/OFL-AtkinsonHyperlegible.txt), [Bungee](licenses/OFL-Bungee.txt), [VT323](licenses/OFL-VT323.txt), [Big Shoulders Display](licenses/OFL-BigShouldersDisplay.txt); under the Apache License 2.0: [Permanent Marker](licenses/Apache-2.0-PermanentMarker.txt).*

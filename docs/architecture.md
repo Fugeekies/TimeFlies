@@ -2,6 +2,8 @@
 
 > Document de conception écrit avant le code (13/11/2026, architecture Clean décidée le 14/11/2026). Les décisions sont datées ; un choix marqué **À valider** n'est pas encore tranché.
 
+Les choix de fond ont chacun leur fichier dans `adr/` : [Clean Architecture](adr/0001-clean-architecture.md), [événements en JSON](adr/0002-json-events-in-memory.md), [assemblage à la main](adr/0003-manual-dependency-injection.md).
+
 ## Principes
 
 - **Un seul code, deux plateformes.** Kotlin Multiplatform (cibles `androidTarget()` et `jvm("desktop")`) et Compose Multiplatform : règles, données et écrans sont écrits une fois pour Android et Windows. Seul ce qui n'existe que sur une plateforme est écrit à part : widget Android, icône de barre des tâches et notification Windows.
@@ -95,8 +97,8 @@ class GetDailyShock(
 
 ## Base d'événements (décision du 14/11/2026)
 
-- **Fichiers JSON chargés en mémoire**, pas de base SQL : la base est en lecture seule et petite au départ. Format dans [`EVENTS_DATA.md`](EVENTS_DATA.md).
-- **Un fichier par groupe** (décision du 16/11/2026, qui remplace « un fichier par famille ») : `assets/events/<famille>/<type>/<origine>[/<sous-catégorie>].json`, à part du code, copié dans les ressources de `ui` à la compilation avec un `index.txt` (tâche `gatherResources`). Rangement et règles dans [`EVENTS_DATA.md`](EVENTS_DATA.md), « Fichiers et stockage ». Chaque fichier est un groupe du **filtre** : les groupes décochés (`Settings.excludedEventGroups`) sont écartés de toutes les requêtes par `JsonEventRepository`, qui lit les réglages à chaque requête.
+- **Fichiers JSON chargés en mémoire**, pas de base SQL : la base est en lecture seule et petite au départ. Format dans [`events-data.md`](domain/events-data.md).
+- **Un fichier par groupe** (décision du 16/11/2026, qui remplace « un fichier par famille ») : `assets/events/<famille>/<type>/<origine>[/<sous-catégorie>].json`, à part du code, copié dans les ressources de `ui` à la compilation avec un `index.txt` (tâche `gatherResources`). Rangement et règles dans [`events-data.md`](domain/events-data.md), « Fichiers et stockage ». Chaque fichier est un groupe du **filtre** : les groupes décochés (`Settings.excludedEventGroups`) sont écartés de toutes les requêtes par `JsonEventRepository`, qui lit les réglages à chaque requête.
 - **Port** `EventRepository` dans `domain` :
 
   ```kotlin
@@ -113,13 +115,13 @@ class GetDailyShock(
 
 ## Règles de calcul
 
-Détaillées dans [`EVENTS_DATA.md`](EVENTS_DATA.md) (format et types) et dans les spécifications d'écran (`UISpec/`). En résumé :
+Détaillées dans [`events-data.md`](domain/events-data.md) (format et types) et dans les spécifications d'écran (`screens/`). En résumé :
 
 - **Naissance** : l'utilisateur ne donne que son **mois et son année** (jamais le jour, décision du 13/11/2026) ; la date retenue est le 1er du mois. Celle de chaque âge ajouté dans « Quel âge ? » et Équivalences (jusqu'à 3, plus jeunes ou plus âgés, décisions du 15/11/2026 et du 17/11/2026) tombe le même jour de l'année que celle de l'utilisateur, pour que l'écart soit la différence des âges affichés (décision du 19/11/2026) ; sans naissance de l'utilisateur, aujourd'hui moins cet âge.
 - **Âge à une date** : années civiles révolues entre la date de naissance et la date, comme un âge réel (on ne prend pas d'année de 365,25 jours).
 - **Date d'un événement** : `regionalDates[région] ?: date` (date de référence : la date française, décision du 14/11/2026).
 - **Anniversaire** : même jour et même mois qu'une date d'événement, au moins un an après. Un événement du 29 février est fêté le 28 février les années non bissextiles (décision du 13/11/2026).
-- **Écart d'âge** : différence au jour près entre la date de naissance de l'utilisateur et celle de chaque âge ajouté, dans un sens ou dans l'autre (voir `UISpec/Settings.template.md`).
+- **Écart d'âge** : différence au jour près entre la date de naissance de l'utilisateur et celle de chaque âge ajouté, dans un sens ou dans l'autre (voir `screens/settings.md`).
 - **Équivalence** : événement de **même type** (types larges), décalé de l'écart d'âge, à ±2 ans près (décision du 13/11/2026).
 
 ## Réglages (décision du 14/11/2026)
@@ -158,13 +160,13 @@ L'utilisateur ajoute ses propres dates dans Réglages › Mes événements : un 
 
 ## Logs
 
-Kermit : Logcat sur Android ; console et fichier `%APPDATA%\TimeFlies\logs\` sur Windows. **Aucune donnée personnelle** dans les logs (ni mois ni année de naissance) : seulement des identifiants d'événements, des durées et des erreurs. Pas d'outil de rapport de plantage en ligne : la trace est écrite dans les logs. Débogage : [`DEVELOPMENT.md`](DEVELOPMENT.md).
+Kermit : Logcat sur Android ; console et fichier `%APPDATA%\TimeFlies\logs\` sur Windows. **Aucune donnée personnelle** dans les logs (ni mois ni année de naissance) : seulement des identifiants d'événements, des durées et des erreurs. Pas d'outil de rapport de plantage en ligne : la trace est écrite dans les logs. Débogage : [`development.md`](development.md).
 
 ## Distribution
 
 - **`ci.yml`** (en place depuis le 14/11/2026), sur chaque PR prête (pas en brouillon) et sur `main`, deux jobs sur Ubuntu avec un JDK 21 :
   - « Tests et compilation » : `./gradlew check` (tests de `domain` et `data`, dont la validation de la base), puis compilation de `desktopApp` et de l'APK de débogage (installe la plateforme Android 37) ;
-  - « Benchmarks » : `./gradlew :benchmarks:benchmark`, puis l'action commune `benchmark-report` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/benchmark-report) : rapport dans le résumé du run et en artefact (décision du 28/12/2026).
+  - « Benchmarks » : `./gradlew :benchmarks:benchmark`, puis l'action commune `benchmark-report` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/actions/benchmark-report) : rapport dans le résumé du run et en artefact (décision du 28/12/2026).
 - **Benchmarks** (`src/benchmarks`, module JVM, hors de `check`) : chargement complet de la base, requêtes de l'`EventRepository`, calcul de chaque page (Aujourd'hui pour l'instant), sur les fichiers réels et sur des jeux synthétiques de 500 à 10 000 événements. Purement informatifs : aucun seuil ne fait échouer la CI. Ils serviront à la décision des 5 000 événements.
 - **`release.yml`** (jalon 13, décision du 16/11/2026 : même méthode que LMU-DeltaRacing, sans WiX), **lancé à la main** depuis l'onglet Actions, sur `main`, avec le type de version (Majeur, Mineur, Patch) :
   - la version suivante est calculée à partir du dernier tag `vX.Y.Z` ;

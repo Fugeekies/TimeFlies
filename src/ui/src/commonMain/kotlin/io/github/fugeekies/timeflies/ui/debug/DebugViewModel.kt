@@ -34,7 +34,7 @@ data class DebugUiState(
 )
 
 /**
- * State of the debug panel (docs/DEVELOPMENT.md, "Panneau de débogage"). A developer tool, present in debug builds
+ * State of the debug panel (docs/development.md, "Panneau de débogage"). A developer tool, present in debug builds
  * only: it talks to [DebugTools] directly and writes settings without the checks of the screens.
  */
 class DebugViewModel(

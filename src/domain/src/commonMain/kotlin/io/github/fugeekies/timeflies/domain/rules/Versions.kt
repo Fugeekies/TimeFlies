@@ -1,6 +1,6 @@
 package io.github.fugeekies.timeflies.domain.rules
 
-/** Versions "X.Y.Z" of the releases (docs/ARCHITECTURE.md, "Distribution"). */
+/** Versions "X.Y.Z" of the releases (docs/architecture.md, "Distribution"). */
 object Versions {
     /** "1.2.3" or "v1.2.3" as three numbers; null for anything else. */
     fun parse(text: String): List<Int>? {
