@@ -32,7 +32,13 @@
 ./gradlew :desktopApp:siteScreenshots # captures de la page de présentation dans site/assets/
 ```
 
-Les benchmarks mesurent le chargement de la base et le calcul de chaque page, sur les fichiers réels et sur des jeux synthétiques de 500 à 10 000 événements. Le rapport s'écrit dans `src/benchmarks/build/reports/benchmarks/performance-report.md` ; une PR qui touche au chargement des données ou au calcul d'une page en committe une copie dans `docs/benchmarks/`. Les durées dépendent de la machine : comparer des rapports faits sur le même PC (ou sur la CI).
+Les benchmarks mesurent le chargement de la base et le calcul de chaque page, sur les fichiers réels et sur des jeux synthétiques de 500 à 10 000 événements. Les mesures s'écrivent dans `src/benchmarks/build/reports/benchmarks/mesures.json`, au format commun de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/benchmark-report). La CI en fait un rapport, dans le résumé du run et en artefact. Pour l'obtenir sur son PC (Git Bash) :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Fugeekies/CI-Tools/v1/benchmark-report/report.pl | perl - src/benchmarks/build/reports/benchmarks/mesures.json > rapport.md
+```
+
+Une PR ne committe un rapport que si elle vise les performances : `docs/benchmarks/AAAA-MM-JJ-sujet.md`, avec l'avant et l'après mesurés à la suite sur le même PC (décision du 28/12/2026). Deux exécutions du même code peuvent varier du simple au double : comparer des rapports éloignés ne prouve rien. Les anciens rapports `performance-*.md` restent tels quels.
 
 Le test `RealEventFilesTest` lit les vrais fichiers de `assets/events/` (chemins compris : famille, type, origine) : une entrée invalide le fait échouer, avec la liste des raisons ; la couverture (événements par thème, jours sans anniversaire, types trop pauvres) s'affiche dans la sortie du test.
 

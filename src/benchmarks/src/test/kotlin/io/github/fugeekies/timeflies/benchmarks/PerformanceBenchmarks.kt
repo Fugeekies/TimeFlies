@@ -21,15 +21,23 @@ import kotlinx.datetime.Month
 import kotlinx.datetime.YearMonth
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.addJsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
 import java.io.File
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
 /**
  * Loading of the event base and computations behind each page, on the real files and on made-up sets
- * up to 10 000 events. Writes a Markdown report (path in the `timeflies.benchmarkReport` property).
+ * up to 10 000 events. Writes the measures as JSON (path in the `timeflies.benchmarkMeasures` property).
  * Informative only: no threshold fails the build.
  */
 class PerformanceBenchmarks {
@@ -53,7 +61,7 @@ class PerformanceBenchmarks {
     private fun syntheticFiles(count: Int): Map<String, ByteArray> =
         SyntheticEvents.files(count)
 
-    private class Section(val title: String, val details: String, val rows: List<Measurement>)
+    private class Section(val title: String, val details: String, val measurements: List<Measurement>)
 
     @Test
     fun benchmarks() {
@@ -67,10 +75,10 @@ class PerformanceBenchmarks {
             sections += Section(title, "$count événements, ${"%.1f".format(java.util.Locale.ROOT, bytes / 1024.0)} Ko de JSON", measureSet(files))
         }
 
-        val report = report(sections)
-        println(report)
-        System.getProperty("timeflies.benchmarkReport")?.let { path ->
-            File(path).apply { parentFile.mkdirs() }.writeText(report)
+        val measures = measuresJson(sections)
+        println(measures)
+        System.getProperty("timeflies.benchmarkMeasures")?.let { path ->
+            File(path).apply { parentFile.mkdirs() }.writeText(measures)
         }
         assertTrue(sections.isNotEmpty())
     }
@@ -173,22 +181,24 @@ class PerformanceBenchmarks {
         override fun decode(text: String): PersonalEventRepository.Decoded? = null
     }
 
-    private fun report(sections: List<Section>): String = buildString {
-        appendLine("# Rapport de performance TimeFlies")
-        appendLine()
-        appendLine("- Date : ${ZonedDateTime.now().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)}")
-        appendLine("- JVM : ${System.getProperty("java.vm.name")} ${System.getProperty("java.version")}, ${Runtime.getRuntime().availableProcessors()} processeurs, ${System.getProperty("os.name")}")
-        appendLine("- Durées en millisecondes : médiane, 95e centile et minimum, après 5 exécutions de chauffe.")
-        appendLine("- Les jeux synthétiques sont inventés (benchmarks seulement) pour voir comment le chargement évolue vers le seuil des 5 000 événements.")
-        for (section in sections) {
-            appendLine()
-            appendLine("## ${section.title}")
-            appendLine()
-            appendLine(section.details)
-            appendLine()
-            appendLine("| Mesure | Médiane | P95 | Min |")
-            appendLine("|---|---:|---:|---:|")
-            section.rows.forEach { appendLine(it.row()) }
+    /** The measures in the common format of CI-Tools, whose `benchmark-report` action writes the report. */
+    private fun measuresJson(sections: List<Section>): String {
+        val measures = buildJsonObject {
+            put("project", "TimeFlies")
+            put("date", ZonedDateTime.now().truncatedTo(ChronoUnit.SECONDS).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME))
+            put("runtime", "${System.getProperty("java.vm.name")} ${System.getProperty("java.version")}")
+            put("os", System.getProperty("os.name"))
+            put("processors", Runtime.getRuntime().availableProcessors())
+            putJsonArray("sections") {
+                sections.forEach { section ->
+                    addJsonObject {
+                        put("title", section.title)
+                        put("details", section.details)
+                        put("measures", JsonArray(section.measurements.map { it.toJson() }))
+                    }
+                }
+            }
         }
+        return Json { prettyPrint = true }.encodeToString(JsonObject.serializer(), measures)
     }
 }

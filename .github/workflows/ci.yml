@@ -66,11 +66,8 @@ jobs:
       - name: Benchmarks de chargement des données et des pages
         run: ./gradlew :benchmarks:benchmark --console=plain
 
-      # The report is shown on the run's summary page and kept as an artifact.
-      - name: Rapport dans le résumé du run
-        run: cat src/benchmarks/build/reports/benchmarks/performance-report.md >> "$GITHUB_STEP_SUMMARY"
-
-      - uses: actions/upload-artifact@v7.0.2
+      # Same report in every project: shown on the run's summary page and kept as an artifact.
+      - name: Rapport de performance
+        uses: Fugeekies/CI-Tools/benchmark-report@v1
         with:
-          name: rapport-de-performance
-          path: src/benchmarks/build/reports/benchmarks/performance-report.md
+          file: src/benchmarks/build/reports/benchmarks/mesures.json

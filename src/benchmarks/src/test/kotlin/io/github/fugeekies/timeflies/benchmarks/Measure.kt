@@ -1,14 +1,21 @@
 package io.github.fugeekies.timeflies.benchmarks
 
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.DurationUnit
 
 /** Timing of one measured operation: [iterations] runs after [warmup] unmeasured ones. */
 data class Measurement(val name: String, val iterations: Int, val median: Duration, val p95: Duration, val min: Duration) {
-    fun row(): String = "| $name | ${median.ms()} | ${p95.ms()} | ${min.ms()} |"
-
-    private fun Duration.ms(): String = "%.3f".format(java.util.Locale.ROOT, toDouble(DurationUnit.MILLISECONDS))
+    /** One entry of `measures` in the common format of CI-Tools (`benchmark-report`). */
+    fun toJson(): JsonObject = buildJsonObject {
+        put("name", name)
+        put("median_ms", median.toDouble(DurationUnit.MILLISECONDS))
+        put("p95_ms", p95.toDouble(DurationUnit.MILLISECONDS))
+        put("min_ms", min.toDouble(DurationUnit.MILLISECONDS))
+    }
 }
 
 /** Runs [block] [warmup] times without measuring (JIT), then [iterations] times, and keeps median, p95 and minimum. */
