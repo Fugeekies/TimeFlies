@@ -51,6 +51,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Changed
 
+- CI : le guide d'utilisation est aussi vérifié par le contrôle commun `guide-check` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/guide-check) (pages, sélecteur de langue, liens, images et ancres).
 - Feuille de route au format commun repris de LMU-DeltaRacing : un seul « À faire », jalons terminés du plus récent au plus ancien ; les jalons 18 à 20 (icône, beau tirage, Album) y passent dans les terminés, et leurs vérifications à la main dans « Restes des jalons terminés ».
 - CI : la page de présentation est publiée par le workflow commun `pages.yml` de [CI-Tools](https://github.com/Fugeekies/CI-Tools#pagesyml). Son contenu ne change pas.
 - CI : les notes de version, le tag et la release sont créés par l'action commune `publish-release` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/publish-release). Leur contenu ne change pas.
