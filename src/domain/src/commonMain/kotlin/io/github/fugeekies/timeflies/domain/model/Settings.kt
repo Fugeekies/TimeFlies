@@ -5,7 +5,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.YearMonth
 
 /**
- * The user's settings, kept on the device (docs/UISpec/Settings.template.md). Defaults are those of a first launch.
+ * The user's settings, kept on the device (docs/design/screens/settings.md). Defaults are those of a first launch.
  * The other ages of "Quel âge ?" and Equivalences are not settings: they are forgotten when the app closes
  * (decision of 17/11/2026).
  *
@@ -54,7 +54,7 @@ data class ReleaseCheck(
 data class AppRelease(val version: String, val url: String)
 
 /**
- * Settings of the Windows tray icon and notification (docs/UISpec/WindowsTray.template.md), defaults decided on
+ * Settings of the Windows tray icon and notification (docs/design/screens/windows-tray.md), defaults decided on
  * 13/11/2026. Ignored on Android.
  *
  * @property launchAtStartup TimeFlies starts with Windows, window hidden, in the notification area only.

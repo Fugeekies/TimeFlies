@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Whether the debug panel is shown (docs/DEVELOPMENT.md, "Panneau de débogage"): from the start in a debug build, or
+ * Whether the debug panel is shown (docs/development.md, "Panneau de débogage"): from the start in a debug build, or
  * after 7 taps on the version in Settings › À propos (issue #52, decision of 27/12/2026). Never saved: held by the
  * composition root, it lasts as long as the app runs.
  */

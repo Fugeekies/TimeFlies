@@ -3,7 +3,7 @@ package io.github.fugeekies.timeflies.domain.model
 import kotlinx.datetime.LocalDate
 
 /**
- * How old the people were on the date of one event (docs/UISpec/EventAges.template.md, decisions of 15/11/2026 and
+ * How old the people were on the date of one event (docs/design/screens/event-ages.md, decisions of 15/11/2026 and
  * 17/11/2026).
  *
  * Ages are in completed years and negative before a birth, like [io.github.fugeekies.timeflies.domain.rules.Ages.age]:

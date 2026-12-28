@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Holds the single [AppGraph] of the process, shared by the activity and the widget. Sets up the logs
- * (Kermit to Logcat, docs/DEVELOPMENT.md): never any personal data; an uncaught exception is logged before the
+ * (Kermit to Logcat, docs/development.md): never any personal data; an uncaught exception is logged before the
  * app stops.
  */
 class TimeFliesApplication : Application() {
@@ -43,7 +43,7 @@ class TimeFliesApplication : Application() {
 
     /**
      * The widget follows the settings and the fake date of the debug panel; the first value also updates it at each
-     * start of the process, which catches up a midnight update delayed by Android (docs/UISpec/AndroidWidget.template.md).
+     * start of the process, which catches up a midnight update delayed by Android (docs/design/screens/android-widget.md).
      */
     private fun keepWidgetUpToDate() {
         WidgetUpdates.scheduleMidnight(this, ExistingWorkPolicy.KEEP)

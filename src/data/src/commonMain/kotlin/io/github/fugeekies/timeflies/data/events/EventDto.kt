@@ -3,7 +3,7 @@ package io.github.fugeekies.timeflies.data.events
 import kotlinx.serialization.Serializable
 
 /**
- * One event as written in a JSON file (docs/EVENTS_DATA.md). Every field is optional here so that a
+ * One event as written in a JSON file (docs/domain/events-data.md). Every field is optional here so that a
  * faulty entry is reported with all its problems instead of making the whole file unreadable.
  */
 @Serializable

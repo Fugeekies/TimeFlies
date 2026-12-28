@@ -1,7 +1,7 @@
 package io.github.fugeekies.timeflies.domain.model
 
 /**
- * The file an event belongs to, and the unit of the event filter (decision of 16/11/2026, docs/EVENTS_DATA.md):
+ * The file an event belongs to, and the unit of the event filter (decision of 16/11/2026, docs/domain/events-data.md):
  * `<family>/<type>/<origin>` or `<family>/<type>/<origin>/<subcategory>`, for example `music/rap-album-hit/us` or
  * `music/music-icon-death/fr/chanson`.
  *

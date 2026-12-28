@@ -94,7 +94,7 @@ import io.github.fugeekies.timeflies.ui.theme.accent
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The "Quel âge ?" screen (docs/UISpec/EventAges.template.md, decision of 15/11/2026): every event of the list shows
+ * The "Quel âge ?" screen (docs/design/screens/event-ages.md, decision of 15/11/2026): every event of the list shows
  * how old the user and each added age were on its date, negative before a birth ("−14 ans"), without having to touch it.
  *
  * @param request an event to show, from a card of Today or Equivalences; [onRequestHandled] is called once it is taken.

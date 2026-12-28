@@ -14,7 +14,7 @@ import io.github.fugeekies.timeflies.domain.usecase.UpdateSettings
 
 /**
  * Every use case the shared screens call, and the clock, built once by the app's composition root (`AppGraph`,
- * docs/ARCHITECTURE.md): the screens never see the data layer.
+ * docs/architecture.md): the screens never see the data layer.
  */
 class AppUseCases(
     val getDailyShock: GetDailyShock,

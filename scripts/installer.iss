@@ -1,4 +1,4 @@
-; Windows installer of TimeFlies (docs/ARCHITECTURE.md, "Distribution"), built by release.yml with Inno Setup as for
+; Windows installer of TimeFlies (docs/architecture.md, "Distribution"), built by release.yml with Inno Setup as for
 ; LMU-DeltaRacing: no WiX. It packs the app folder made by `./gradlew :desktopApp:createDistributable` (jpackage
 ; app-image, with its own Java) and installs it for the current user, without administrator rights.
 ;
@@ -70,4 +70,4 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 Filename: "{app}\TimeFlies.exe"; Description: "{cm:LaunchProgram,TimeFlies}"; Flags: postinstall nowait skipifsilent
 
 ; The settings in %APPDATA%\TimeFlies stay after an uninstall: a new installation finds them again
-; (decision of 13/11/2026, docs/ARCHITECTURE.md, "Réglages").
+; (decision of 13/11/2026, docs/architecture.md, "Réglages").

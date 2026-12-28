@@ -32,9 +32,9 @@ import okio.Path
 import okio.Path.Companion.toPath
 
 /**
- * Composition root of the Windows app: builds the data layer and the use cases once (docs/ARCHITECTURE.md).
+ * Composition root of the Windows app: builds the data layer and the use cases once (docs/architecture.md).
  *
- * @param debug launched with `-Dtimeflies.debug=true`: debug panel shown from the start (docs/DEVELOPMENT.md).
+ * @param debug launched with `-Dtimeflies.debug=true`: debug panel shown from the start (docs/development.md).
  */
 class AppGraph(debug: Boolean) {
     private val log = Logger.withTag("Data")
@@ -97,7 +97,7 @@ class AppGraph(debug: Boolean) {
     val debugMode = DebugMode(enabled = debug)
 }
 
-/** `%APPDATA%\TimeFlies`: settings and logs, kept after an uninstall (docs/ARCHITECTURE.md, "Réglages"). */
+/** `%APPDATA%\TimeFlies`: settings and logs, kept after an uninstall (docs/architecture.md, "Réglages"). */
 internal object AppFolder {
     fun path(): Path {
         val base = System.getenv("APPDATA") ?: System.getProperty("user.home")

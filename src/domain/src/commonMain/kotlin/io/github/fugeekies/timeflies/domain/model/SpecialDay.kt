@@ -1,7 +1,7 @@
 package io.github.fugeekies.timeflies.domain.model
 
 /**
- * A recurring international observance shown on its month and day (docs/UISpec/Today.template.md): at most one per
+ * A recurring international observance shown on its month and day (docs/design/screens/today.md): at most one per
  * date, in calendar order, which is also the order of `special_days_names` in every strings.xml.
  */
 enum class SpecialDay(val monthDay: MonthDay) {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TimeFlies icon, "the winged hourglass", version "le relief" (decision of 27/12/2026, docs/UI_DESIGN_SPEC.md, § 6).
+<!-- TimeFlies icon, "the winged hourglass", version "le relief" (decision of 27/12/2026, docs/design/design-system.md, § 6).
      Master drawing on a 108 x 108 grid, light coming from the left. This full version (rounded square background,
      drawing scaled to 0.88) is the one used for Windows (.ico), the window, the repository and the site. The Android
      adaptive icon reuses the same paths at a smaller scale, inside its safe zone (src/androidApp/src/main/res). -->

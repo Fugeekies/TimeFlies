@@ -74,7 +74,7 @@ import org.jetbrains.compose.resources.stringResource
 private const val FIRST_YEAR = 1900
 
 /**
- * Settings › Mes événements (decision of 19/11/2026, docs/UISpec/Settings.template.md): the user's own events, touched
+ * Settings › Mes événements (decision of 19/11/2026, docs/design/screens/settings.md): the user's own events, touched
  * to change or delete one, the button to add one, then the export and the import to change phones.
  */
 @Composable

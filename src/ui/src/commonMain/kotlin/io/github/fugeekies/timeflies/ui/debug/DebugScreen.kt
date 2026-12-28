@@ -85,7 +85,7 @@ import kotlinx.datetime.YearMonth
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The debug panel (docs/DEVELOPMENT.md, "Panneau de débogage"), debug builds only.
+ * The debug panel (docs/development.md, "Panneau de débogage"), debug builds only.
  *
  * @param themeMode light or dark forced for this session; [onThemeMode] changes it.
  * @param onSendNotification Windows: sends today's notification at once; null elsewhere (no panel).

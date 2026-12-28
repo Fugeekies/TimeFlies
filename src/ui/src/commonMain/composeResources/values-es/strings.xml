@@ -408,7 +408,7 @@
         <item>domingo</item>
     </string-array>
 
-    <!-- Personal events (decision of 19/11/2026, docs/UISpec/Settings.template.md, "Mes événements") -->
+    <!-- Personal events (decision of 19/11/2026, docs/design/screens/settings.md, "Mes événements") -->
     <string name="kind_personal">Acontecimiento personal</string>
     <string name="family_personal">Mis acontecimientos</string>
     <string name="family_contents_personal">Las fechas que has añadido</string>

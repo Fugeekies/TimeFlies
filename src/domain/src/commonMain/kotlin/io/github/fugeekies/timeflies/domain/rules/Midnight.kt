@@ -11,7 +11,7 @@ import kotlin.time.Instant
 
 /**
  * When the day changes on the device clock: screens and the Android widget recompute just after local midnight
- * (docs/ARCHITECTURE.md, "Flux de données"). A fake date of the debug panel does not move on its own.
+ * (docs/architecture.md, "Flux de données"). A fake date of the debug panel does not move on its own.
  */
 object Midnight {
     /**

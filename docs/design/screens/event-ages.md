@@ -10,7 +10,7 @@ Comme sur Équivalences, aucune personne n'a de nom à l'écran : chacune a sa s
 ### Spécifications fonctionnelles
 
 #### Bandeau des âges
-* Le même bandeau qu'Équivalences (voir [`Equivalences.template.md`](Equivalences.template.md), « Bandeau des âges ») : ton âge seul au lancement, « + Ajouter un âge » jusqu'à 3, toucher un âge pour le changer ou le retirer, l'écart avec chacun, l'âge de l'utilisateur à la volée (« Revenir à mes réglages ») et l'avertissement sous 5 ans d'écart. Les âges ajoutés sont partagés entre les deux écrans et oubliés à la fermeture de l'application.
+* Le même bandeau qu'Équivalences (voir [`equivalences.md`](equivalences.md), « Bandeau des âges ») : ton âge seul au lancement, « + Ajouter un âge » jusqu'à 3, toucher un âge pour le changer ou le retirer, l'écart avec chacun, l'âge de l'utilisateur à la volée (« Revenir à mes réglages ») et l'avertissement sous 5 ans d'écart. Les âges ajoutés sont partagés entre les deux écrans et oubliés à la fermeture de l'application.
 
 #### Liste des événements, avec les âges sur chaque ligne (décisions du 15/11/2026 et du 17/11/2026)
 * **Pas d'événement à choisir** : chaque ligne porte directement les âges, rien à toucher pour les voir.
@@ -29,7 +29,7 @@ Comme sur Équivalences, aucune personne n'a de nom à l'écran : chacune a sa s
 * Le bandeau d'Équivalences (« + » rond, « Thèmes : 6 sur 6 » souligné), le nom de chaque famille écrit à la main, et un **mini-Polaroïd** par événement à la place de la pastille. Le reste de la ligne ne change pas.
 
 #### En style Album (décision du 27/12/2026, jalon 20)
-* Maquette : [`EventAgesAlbum.png`](../maquettes/android/EventAgesAlbum.png).
+* Maquette : [`event-ages-album.png`](../mockups/android/event-ages-album.png).
 * Chaque ligne a un petit tirage à gauche ; les âges sont écrits au crayon, chacun dans la couleur de sa personne. Le titre de la famille est une étiquette rouge.
 * Le bouton « i » des sources est au bout de la ligne, à droite (décision du 27/12/2026).
 * Le bandeau n'a pas de carte : âges au crayon et « + » rond en pointillés, puis les écarts à gauche et « Thèmes : 6 sur 6 » souligné à droite. Les résultats d'une recherche sont rangés par famille, chacune sous son étiquette.

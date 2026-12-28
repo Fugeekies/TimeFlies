@@ -43,7 +43,7 @@ data class OnboardingUiState(
     val canStart: Boolean get() = birth != null && !saving
 }
 
-/** State of the first launch screen (docs/UISpec/Onboarding.template.md). */
+/** State of the first launch screen (docs/design/screens/onboarding.md). */
 class OnboardingViewModel(
     private val completeOnboarding: CompleteOnboarding,
     getEventGroups: GetEventGroups,

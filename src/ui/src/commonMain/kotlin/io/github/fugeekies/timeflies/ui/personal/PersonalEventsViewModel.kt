@@ -77,7 +77,7 @@ data class PersonalEventsUiState(
 )
 
 /**
- * Settings › Mes événements (decision of 19/11/2026, docs/UISpec/Settings.template.md): the list of the user's own
+ * Settings › Mes événements (decision of 19/11/2026, docs/design/screens/settings.md): the list of the user's own
  * events, the dialog to add or change one, the export and the import.
  *
  * @param files the system file picker; null where it does not exist (tests, previews): no export nor import then.

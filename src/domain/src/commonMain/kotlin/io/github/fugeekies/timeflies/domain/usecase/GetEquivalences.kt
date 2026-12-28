@@ -11,7 +11,7 @@ import io.github.fugeekies.timeflies.domain.rules.Ages
 import io.github.fugeekies.timeflies.domain.rules.Equivalences
 import kotlinx.datetime.LocalDate
 
-/** The cards of the Equivalences screen (docs/UISpec/Equivalences.template.md). */
+/** The cards of the Equivalences screen (docs/design/screens/equivalences.md). */
 class GetEquivalences(
     private val events: EventRepository,
     private val clock: Clock,

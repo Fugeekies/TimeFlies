@@ -8,7 +8,7 @@ import kotlin.random.Random
 
 /**
  * Made-up events used only to measure how loading scales towards 5 000 events and beyond
- * (docs/ARCHITECTURE.md, "Base d'événements"). Never shipped.
+ * (docs/architecture.md, "Base d'événements"). Never shipped.
  */
 object SyntheticEvents {
     private val firstDay = LocalDate(1950, 1, 1).toEpochDays()

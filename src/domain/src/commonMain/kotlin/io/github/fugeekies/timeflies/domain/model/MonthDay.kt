@@ -11,7 +11,7 @@ data class MonthDay(val month: Int, val day: Int) {
     }
 
     companion object {
-        // February allows 29: an event of 29 February keeps that day (docs/EVENTS_DATA.md).
+        // February allows 29: an event of 29 February keeps that day (docs/domain/events-data.md).
         private val MAX_DAYS = intArrayOf(31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 
         fun of(date: LocalDate): MonthDay = MonthDay(date.month.number, date.day)

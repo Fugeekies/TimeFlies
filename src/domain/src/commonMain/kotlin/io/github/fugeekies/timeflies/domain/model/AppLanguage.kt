@@ -1,7 +1,7 @@
 package io.github.fugeekies.timeflies.domain.model
 
 /**
- * A language of the interface (docs/UISpec/Settings.template.md, "Langue"; milestone 17, decision of 17/11/2026):
+ * A language of the interface (docs/design/screens/settings.md, "Langue"; milestone 17, decision of 17/11/2026):
  * French, the reference, and the languages of the user guide.
  *
  * @property tag the ISO 639-1 code, written in `settings.json` and used to pick the translated texts.

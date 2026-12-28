@@ -50,7 +50,7 @@ internal object Handwriting {
 
     /**
      * [number] in pencil on the back of a little print of the Album: white paper with a deckled edge in [paper], held by
-     * four photo corners in [corner] (docs/UISpec/AndroidWidget.template.md).
+     * four photo corners in [corner] (docs/design/screens/android-widget.md).
      */
     fun onAlbumPrint(context: Context, number: Bitmap, paper: Color, corner: Color): Bitmap {
         val dp = context.resources.displayMetrics.density

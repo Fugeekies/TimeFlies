@@ -8,7 +8,7 @@ import io.github.fugeekies.timeflies.domain.rules.LaunchNotification
 import kotlinx.coroutines.flow.first
 
 /**
- * The Windows notification sent when TimeFlies starts (docs/UISpec/WindowsTray.template.md, decision of 20/11/2026);
+ * The Windows notification sent when TimeFlies starts (docs/design/screens/windows-tray.md, decision of 20/11/2026);
  * the content is the same "coup de vieux" as the Today screen.
  */
 class SendLaunchNotification(

@@ -4,7 +4,7 @@ import io.github.fugeekies.timeflies.domain.model.UserAge
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.number
 
-/** Ages in completed years, like a real age (docs/ARCHITECTURE.md, "Règles de calcul"). */
+/** Ages in completed years, like a real age (docs/architecture.md, "Règles de calcul"). */
 object Ages {
     /**
      * Completed years between [birth] and [at]. Negative when [at] is before [birth]

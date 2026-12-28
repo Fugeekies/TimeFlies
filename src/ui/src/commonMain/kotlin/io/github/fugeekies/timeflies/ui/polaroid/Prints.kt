@@ -48,7 +48,7 @@ internal const val PHOTO_RATIO = 284f / 244f
 private val WritingShadow = Color(0xFF32160A)
 
 /**
- * The off-white frame of a Polaroïd, slightly askew, holding a photo and what is under it (docs/UI_DESIGN_SPEC.md,
+ * The off-white frame of a Polaroïd, slightly askew, holding a photo and what is under it (docs/design/design-system.md,
  * § 1, "Le beau tirage"). It stays a light print in the dark theme.
  *
  * @param touched where the touches and the hover of a larger clickable area are shown: on the print, askew like it.

@@ -117,7 +117,7 @@ private const val LICENSE_URL = "$REPOSITORY_URL/blob/main/LICENSE"
 private const val THIRD_PARTY_LICENSES_URL = "$REPOSITORY_URL/tree/main/licenses"
 
 /**
- * The Settings screen (docs/UISpec/Settings.template.md).
+ * The Settings screen (docs/design/screens/settings.md).
  *
  * @param appVersion version shown in "À propos"; null for a local development build.
  * @param showWindowsPanel the Windows app shows the "Notification et démarrage" panel.
@@ -230,7 +230,7 @@ private fun ColumnScope.DisplayPanel(
 }
 
 /**
- * Settings › Affichage › Langue (docs/UISpec/Settings.template.md, milestone 17): the language shown, touched to pick
+ * Settings › Affichage › Langue (docs/design/screens/settings.md, milestone 17): the language shown, touched to pick
  * another one, each written in its own language.
  */
 @Composable

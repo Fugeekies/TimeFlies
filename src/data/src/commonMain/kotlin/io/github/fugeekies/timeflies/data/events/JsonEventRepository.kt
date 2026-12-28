@@ -20,7 +20,7 @@ data class LoadReport(val events: List<Event>, val rejections: List<Rejection>)
 
 /**
  * [EventRepository] backed by the JSON files shipped with the app, one per group:
- * `<family>/<type>/<origin>[/<subcategory>].json`, listed in `index.txt` (docs/EVENTS_DATA.md, "Fichiers et
+ * `<family>/<type>/<origin>[/<subcategory>].json`, listed in `index.txt` (docs/domain/events-data.md, "Fichiers et
  * stockage"). Files are read once, on first use, and kept in memory; the groups the user unticked are left out of
  * every query.
  *
@@ -29,7 +29,7 @@ data class LoadReport(val events: List<Event>, val rejections: List<Rejection>)
  * @param excludedGroups the paths of the unticked groups, read at each query (the settings, in the apps).
  * @param onRejection called once per rejected entry, for the logs.
  * @param computation where the files are parsed, the indexes built and the titles searched: never the thread of
- *   the interface, which the first screen would otherwise freeze while the base loads (docs/ARCHITECTURE.md).
+ *   the interface, which the first screen would otherwise freeze while the base loads (docs/architecture.md).
  */
 class JsonEventRepository(
     private val readFile: suspend (path: String) -> ByteArray?,

@@ -7,7 +7,7 @@ import kotlinx.datetime.minus
 import kotlinx.datetime.number
 
 /**
- * Birth dates, ages and age gaps of the user and of the ages added next to theirs (docs/UISpec/Settings.template.md).
+ * Birth dates, ages and age gaps of the user and of the ages added next to theirs (docs/design/screens/settings.md).
  * An added age can be younger or older than the user (decision of 15/11/2026).
  */
 object Generations {

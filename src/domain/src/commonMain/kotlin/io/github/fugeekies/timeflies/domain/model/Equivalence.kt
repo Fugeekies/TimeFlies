@@ -16,7 +16,7 @@ data class EquivalenceSide(
 
 /**
  * An event in the user's life and, for each other age, the event of the same type that holds the same place in
- * that person's life (docs/EVENTS_DATA.md, "Règles d'appariement des équivalences"; decision of 17/11/2026: up to
+ * that person's life (docs/domain/events-data.md, "Règles d'appariement des équivalences"; decision of 17/11/2026: up to
  * three other ages side by side).
  *
  * @property user the user's event, which orders the list.

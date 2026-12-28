@@ -14,7 +14,7 @@ import kotlinx.serialization.json.JsonArray
 data class ParsedFile(val events: List<Event>, val rejections: List<Rejection>)
 
 /**
- * Reads and validates one event file (docs/EVENTS_DATA.md, "Validation automatique"). Its path gives the family,
+ * Reads and validates one event file (docs/domain/events-data.md, "Validation automatique"). Its path gives the family,
  * the type, the origin and the subcategory of every event in it.
  * An invalid entry is left out and reported; it never stops the other entries from loading.
  */
@@ -74,7 +74,7 @@ class EventParser(private val today: LocalDate) {
 
         val titles = dto.title.filterValues { it.isNotBlank() }
         if (titles[Event.FRENCH] == null) reasons += "title.fr manquant ou vide"
-        // Only the languages of the interface (docs/EVENTS_DATA.md, "title"): a typo ("fr-FR", "ENG") would never show.
+        // Only the languages of the interface (docs/domain/events-data.md, "title"): a typo ("fr-FR", "ENG") would never show.
         val unknownLanguages = dto.title.keys.filter { AppLanguage.of(it)?.tag != it }
         if (unknownLanguages.isNotEmpty()) reasons += "title : langue inconnue ${unknownLanguages.joinToString()} (fr, en, de, it, es)"
 

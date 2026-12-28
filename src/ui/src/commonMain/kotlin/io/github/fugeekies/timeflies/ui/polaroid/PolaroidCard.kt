@@ -56,7 +56,7 @@ private const val PHOTO_PART = 0.7f
 private const val INK_START = 0.6f
 
 /**
- * The Polaroïd of the day (docs/UI_DESIGN_SPEC.md, § 1, "Le beau tirage"): the photo of the event with the number of
+ * The Polaroïd of the day (docs/design/design-system.md, § 1, "Le beau tirage"): the photo of the event with the number of
  * years, the title and the legend written by hand under it, and a red sticker on the corner for a round number. The
  * theme and the kind of event are not written (decision of 27/12/2026): [description] says them.
  *
@@ -76,7 +76,7 @@ fun PolaroidCard(
     val style = LocalStyle.current
     val event = anniversary.event
 
-    // The photo develops (docs/UI_DESIGN_SPEC.md, "Animation"): it rises on the white paper, then the writing.
+    // The photo develops (docs/design/design-system.md, "Animation"): it rises on the white paper, then the writing.
     val progress = remember { Animatable(if (develop) 0f else 1f) }
     LaunchedEffect(develop) {
         if (develop) {

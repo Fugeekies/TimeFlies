@@ -61,7 +61,7 @@ internal fun Modifier.albumPage(paper: AlbumPaper): Modifier = drawBehind {
 }
 
 /**
- * A red label out of an embossing machine: white spaced-out capitals (docs/UI_DESIGN_SPEC.md, § 1, "Album").
+ * A red label out of an embossing machine: white spaced-out capitals (docs/design/design-system.md, § 1, "Album").
  * Screen readers read [text] in lower case, as a heading unless [heading] is false.
  */
 @Composable

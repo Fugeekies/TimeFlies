@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Interface texts, French reference (docs/UI_DESIGN_SPEC.md, "Langues et formats").
+<!-- Interface texts, French reference (docs/design/design-system.md, "Langues et formats").
      Compose resources take apostrophes as they are: no backslash before them. -->
 <resources>
     <string name="app_name">TimeFlies</string>
@@ -16,7 +16,7 @@
     <string name="round_chip">Chiffre rond</string>
     <string name="round_sticker">chiffre\nrond !</string>
     <string name="polaroid_legend">%1$s, %2$s</string>
-    <!-- Ornaments of the VHS tape (docs/UI_DESIGN_SPEC.md, § 1), not read by screen readers. -->
+    <!-- Ornaments of the VHS tape (docs/design/design-system.md, § 1), not read by screen readers. -->
     <string name="vhs_play">▶ PLAY</string>
     <string name="vhs_rec">● REC</string>
     <string name="vhs_label_date">%1$s · SP</string>
@@ -207,7 +207,7 @@
         <item quantity="other">Tu avais %1$s ans.</item>
     </plurals>
 
-    <!-- First launch (docs/UISpec/Onboarding.template.md) -->
+    <!-- First launch (docs/design/screens/onboarding.md) -->
     <string name="onboarding_title">Ça ne nous rajeunit pas</string>
     <string name="onboarding_intro">Chaque jour, TimeFlies te rappelle depuis combien de temps tes films, séries, chansons et grands moments sont arrivés, et l'âge que tu avais. Pour commencer, il nous faut ton mois et ton année de naissance.</string>
     <string name="onboarding_birth">TON MOIS ET TON ANNÉE DE NAISSANCE</string>
@@ -215,11 +215,11 @@
     <string name="onboarding_later">Plus tard</string>
     <string name="onboarding_privacy">Ton mois et ton année de naissance restent sur cet appareil.</string>
 
-    <!-- Reduced mode, without birth (docs/UISpec/Onboarding.template.md) -->
+    <!-- Reduced mode, without birth (docs/design/screens/onboarding.md) -->
     <string name="reduced_mode_message">Indique ton mois et ton année de naissance pour voir tes équivalences.</string>
     <string name="open_settings">Ouvrir les réglages</string>
 
-    <!-- Equivalences (docs/UISpec/Equivalences.template.md). No name for the two people on screen, a coloured
+    <!-- Equivalences (docs/design/screens/equivalences.md). No name for the two people on screen, a coloured
          person pictogram instead (decision of 15/11/2026); the names below are for screen readers only. -->
     <string name="equivalences_title">Équivalences</string>
     <string name="person_user">Toi</string>
@@ -257,7 +257,7 @@
     <string name="person_age_under_one">moins d'un an</string>
     <string name="person_age_birth_year">l'année de sa naissance</string>
 
-    <!-- Quel âge ? (docs/UISpec/EventAges.template.md, decision of 15/11/2026) -->
+    <!-- Quel âge ? (docs/design/screens/event-ages.md, decision of 15/11/2026) -->
     <string name="event_ages_title">Quel âge ?</string>
     <string name="event_ages_search_hint">Cherche un film, une série, un artiste…</string>
     <string name="event_ages_clear_search">Effacer la recherche</string>
@@ -276,7 +276,7 @@
         <item quantity="other">%1$s ans</item>
     </plurals>
 
-    <!-- Debug panel, debug builds only (docs/DEVELOPMENT.md, "Panneau de débogage") -->
+    <!-- Debug panel, debug builds only (docs/development.md, "Panneau de débogage") -->
     <string name="nav_debug">Débogage</string>
     <string name="debug_unlocked">Mode débogage activé jusqu'à la fermeture de l'application.</string>
     <string name="debug_title">Débogage</string>
@@ -317,7 +317,7 @@
     <string name="debug_refresh_widget_note">Recalcule tout de suite chaque widget posé, avec la date du jour (vraie ou fausse).</string>
     <string name="debug_send_notification_note">Tout de suite, sans attendre le prochain lancement.</string>
 
-    <!-- Settings (docs/UISpec/Settings.template.md) -->
+    <!-- Settings (docs/design/screens/settings.md) -->
     <string name="settings_title">Réglages</string>
     <string name="settings_generations">GÉNÉRATIONS</string>
     <string name="settings_birth">Ton mois et ton année de naissance</string>
@@ -360,14 +360,14 @@
     <string name="update_available">Nouvelle version : TimeFlies %1$s</string>
     <string name="update_download">Télécharger</string>
     <string name="update_later">Plus tard</string>
-    <!-- Windows panel (docs/UISpec/Settings.template.md, "Notification et démarrage") -->
+    <!-- Windows panel (docs/design/screens/settings.md, "Notification et démarrage") -->
     <string name="settings_windows">WINDOWS</string>
     <string name="settings_launch_at_startup">Lancer TimeFlies au démarrage de Windows</string>
     <string name="settings_launch_at_startup_help">Nécessaire pour l'icône de la barre des tâches et la notification au démarrage du PC.</string>
     <string name="settings_morning_notification">Notification du coup de vieux au lancement de TimeFlies (une fois par jour)</string>
     <string name="settings_keep_in_tray">Garder TimeFlies dans la barre des tâches quand je ferme la fenêtre</string>
 
-    <!-- Event filter (decision of 16/11/2026, docs/EVENTS_DATA.md "Fichiers et stockage") -->
+    <!-- Event filter (decision of 16/11/2026, docs/domain/events-data.md "Fichiers et stockage") -->
     <string name="settings_events">ÉVÉNEMENTS</string>
     <string name="settings_events_help">Décoche ce qui ne t'intéresse pas : ces événements n'apparaissent plus nulle part, ni sur Aujourd'hui, ni dans le widget, ni dans les équivalences.</string>
     <plurals name="event_count">
@@ -535,19 +535,19 @@
         <item>Soul</item>
     </string-array>
 
-    <!-- Android home screen panel (docs/UISpec/Settings.template.md, "Widget") -->
+    <!-- Android home screen panel (docs/design/screens/settings.md, "Widget") -->
     <string name="settings_widget">ÉCRAN D'ACCUEIL</string>
     <string name="settings_widget_text">Ajoute le widget TimeFlies sur ton écran d'accueil pour voir ton coup de vieux chaque jour.</string>
     <string name="settings_widget_add">Ajouter le widget</string>
     <string name="settings_widget_manual">Appui long sur l'écran d'accueil › Widgets › TimeFlies</string>
 
-    <!-- Android widget (docs/UISpec/AndroidWidget.template.md) -->
+    <!-- Android widget (docs/design/screens/android-widget.md) -->
     <string name="widget_open_app">Ouvre TimeFlies pour commencer.</string>
     <string name="widget_next">Anniversaire suivant</string>
     <!-- Compact line in 4 × 3: "20 ans · Matrix"; an upcoming day adds "dans 2 jours · " in front. -->
     <string name="widget_compact">%1$s · %2$s</string>
 
-    <!-- Windows tray icon and notification (docs/UISpec/WindowsTray.template.md) -->
+    <!-- Windows tray icon and notification (docs/design/screens/windows-tray.md) -->
     <!-- Tooltip: "TimeFlies — Intouchables : 15 ans aujourd'hui"; %2$s is "15 ans". -->
     <string name="tray_tooltip_today">TimeFlies — %1$s : %2$s aujourd'hui</string>
     <!-- "TimeFlies — Dans 3 jours : Intouchables fêtera ses 25 ans"; %1$s is "Dans 3 jours", %3$s "fêtera ses 25 ans". -->
@@ -563,7 +563,7 @@
     <!-- Before an upcoming anniversary: "Intouchables fêtera ses 25 ans". -->
     <string name="notification_upcoming_title">%1$s %2$s</string>
 
-    <!-- Natures (docs/EVENTS_DATA.md, "Natures") -->
+    <!-- Natures (docs/domain/events-data.md, "Natures") -->
     <string name="kind_film_release">Sortie au cinéma</string>
     <string name="kind_series_premiere">Première diffusion</string>
     <string name="kind_series_finale">Dernier épisode</string>
@@ -591,7 +591,7 @@
     <string name="family_contents_games_tech">Consoles, jeux phénomènes, téléphones, réseaux sociaux, logiciels, applis et services web</string>
     <string name="family_contents_history">Élections, grands événements, familles royales</string>
 
-    <!-- Types, shown at the top of an equivalence card (docs/EVENTS_DATA.md, "Types") -->
+    <!-- Types, shown at the top of an equivalence card (docs/domain/events-data.md, "Types") -->
     <string name="type_sitcom_hit">Sitcom culte</string>
     <string name="type_drama_series_hit">Série dramatique culte</string>
     <string name="type_french_series_hit">Série française culte</string>
@@ -665,7 +665,7 @@
         <item>dimanche</item>
     </string-array>
 
-    <!-- Personal events (decision of 19/11/2026, docs/UISpec/Settings.template.md, "Mes événements") -->
+    <!-- Personal events (decision of 19/11/2026, docs/design/screens/settings.md, "Mes événements") -->
     <string name="kind_personal">Événement personnel</string>
     <string name="family_personal">Mes événements</string>
     <string name="family_contents_personal">Les dates que tu as ajoutées</string>

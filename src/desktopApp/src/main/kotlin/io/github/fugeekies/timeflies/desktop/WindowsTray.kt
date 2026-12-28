@@ -15,7 +15,7 @@ import java.awt.image.BufferedImage
 import javax.imageio.ImageIO
 
 /**
- * The icon in the Windows notification area (docs/UISpec/WindowsTray.template.md): tooltip, left click, menu
+ * The icon in the Windows notification area (docs/design/screens/windows-tray.md): tooltip, left click, menu
  * and notifications. Written on AWT's `TrayIcon`, which Compose's `Tray` wraps, because Compose's version
  * opens the window on a double click only, where the spec asks for a single left click.
  */

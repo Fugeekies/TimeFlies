@@ -31,10 +31,10 @@ import okio.Path.Companion.toOkioPath
 import java.io.File
 
 /**
- * Composition root of the Android app: builds the data layer and the use cases once (docs/ARCHITECTURE.md).
+ * Composition root of the Android app: builds the data layer and the use cases once (docs/architecture.md).
  *
  * @param filesDir the app's private folder, where `settings.json` is kept (erased on uninstall).
- * @param debug debug build: debug panel shown from the start (docs/DEVELOPMENT.md).
+ * @param debug debug build: debug panel shown from the start (docs/development.md).
  */
 class AppGraph(filesDir: File, debug: Boolean) {
     private val log = Logger.withTag("Data")

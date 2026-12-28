@@ -70,7 +70,7 @@ private val DisplayStyle.label: StringResource
     }
 
 /**
- * Settings › Affichage › Style (docs/UISpec/Settings.template.md): one choice per style, with a miniature of its
+ * Settings › Affichage › Style (docs/design/screens/settings.md): one choice per style, with a miniature of its
  * sheet of the day in its own colours and fonts, whatever the style shown around it. Side by side when they
  * all fit, one under the other on a narrow phone.
  */

@@ -32,7 +32,7 @@ import kotlin.math.roundToInt
 private val TOOTH = 3.dp
 
 /**
- * An old print stuck in the album (docs/UI_DESIGN_SPEC.md, § 1, "Album"): the photo of the event with a white
+ * An old print stuck in the album (docs/design/design-system.md, § 1, "Album"): the photo of the event with a white
  * deckled edge, held by four black photo corners. The size comes from [modifier]. An ornament: the card around it
  * speaks for screen readers.
  *

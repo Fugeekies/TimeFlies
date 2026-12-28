@@ -3,7 +3,7 @@ package io.github.fugeekies.timeflies.ui.text
 import io.github.fugeekies.timeflies.domain.model.AppLanguage
 
 /**
- * The language of the texts (docs/ARCHITECTURE.md, "Langues de l'interface"; milestone 17). The Compose resources
+ * The language of the texts (docs/architecture.md, "Langues de l'interface"; milestone 17). The Compose resources
  * pick their translation from the default locale of the process, on screen as well as in the widget, the tray and
  * the notifications: changing it is enough, before the texts are read.
  */

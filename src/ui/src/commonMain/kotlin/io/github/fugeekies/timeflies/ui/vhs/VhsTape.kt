@@ -47,7 +47,7 @@ import io.github.fugeekies.timeflies.ui.theme.VhsNumber
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Colours of the tape ornaments (docs/maquettes/android/TodayVhs.html). */
+/** Colours of the tape ornaments (docs/design/mockups/android/today-vhs.html). */
 internal val VhsRed = Color(0xFFFF4D4D)
 internal val VhsYellow = Color(0xFFFFE14D)
 
@@ -59,7 +59,7 @@ internal val VhsLabelSoft = Color(0xFF4A4158)
 private const val REWIND_MILLIS = 1600
 
 /**
- * A VHS tape of an anniversary (docs/UI_DESIGN_SPEC.md, § 1, decision of 17/11/2026), as on the mock-up: "● REC" and
+ * A VHS tape of an anniversary (docs/design/design-system.md, § 1, decision of 17/11/2026), as on the mock-up: "● REC" and
  * the tape counter on top (the number of years as minutes, "00:15:00"), the two reels, then the white label stuck
  * askew with scan lines, which carries the day, the number of years in Bungee, the title in marker and the legend.
  *
@@ -152,7 +152,7 @@ fun VhsTape(
 /** The tape counter of the mock-up: the number of years as minutes, "00:15:00". */
 internal fun tapeCounter(years: Int): String = "00:${years.toString().padStart(2, '0')}:00"
 
-/** Light scan lines on the label only (docs/UI_DESIGN_SPEC.md, § 1): a dark line every 3 dp, as on the mock-up. */
+/** Light scan lines on the label only (docs/design/design-system.md, § 1): a dark line every 3 dp, as on the mock-up. */
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawScanLines() {
     val step = 3.dp.toPx()
     val line = Color.Black.copy(alpha = 0.05f)

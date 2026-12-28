@@ -57,7 +57,7 @@ private const val SLIDE_DELAY_MILLIS = 300
 private const val SLIDE_MILLIS = 1100
 
 /**
- * The sheet of the day of the Album (docs/UISpec/Today.template.md, "En style Album"): the number of years in pencil
+ * The sheet of the day of the Album (docs/design/screens/today.md, "En style Album"): the number of years in pencil
  * on the page with an arrow to the photo, the photo in its corners, the title and the legend under it.
  *
  * @param legend pencil line under the title ("5 décembre 2001, tu avais 10 ans").

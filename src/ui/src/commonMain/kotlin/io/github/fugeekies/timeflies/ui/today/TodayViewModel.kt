@@ -29,7 +29,7 @@ sealed interface TodayUiState {
 
 /**
  * State of the Today screen. Recomputed when the day changes while the app is open, and when the settings
- * change (birth, region) (docs/UISpec/Today.template.md).
+ * change (birth, region) (docs/design/screens/today.md).
  */
 class TodayViewModel(
     private val getDailyShock: GetDailyShock,
@@ -69,7 +69,7 @@ class TodayViewModel(
         }
     }
 
-    /** The day the photo last developed: once a day, not at each return to the screen (docs/UI_DESIGN_SPEC.md). */
+    /** The day the photo last developed: once a day, not at each return to the screen (docs/design/design-system.md). */
     private var developedOn: LocalDate? = null
 
     fun shouldDevelop(day: LocalDate): Boolean = developedOn != day

@@ -10,7 +10,7 @@ import io.github.fugeekies.timeflies.domain.rules.Generations
 
 import kotlinx.datetime.YearMonth
 
-/** Changes the settings; each change is saved at once (docs/UISpec/Settings.template.md). */
+/** Changes the settings; each change is saved at once (docs/design/screens/settings.md). */
 class UpdateSettings(
     private val settings: SettingsRepository,
     private val clock: Clock,

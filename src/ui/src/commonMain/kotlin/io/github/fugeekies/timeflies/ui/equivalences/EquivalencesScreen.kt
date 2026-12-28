@@ -55,7 +55,7 @@ import io.github.fugeekies.timeflies.ui.theme.LocalStyle
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The Equivalences screen (docs/UISpec/Equivalences.template.md): the user and up to three added ages, each shown by
+ * The Equivalences screen (docs/design/screens/equivalences.md): the user and up to three added ages, each shown by
  * a coloured pictogram and their age, no name (decisions of 15/11/2026 and 17/11/2026).
  *
  * @param onOpenSettings "Ouvrir les réglages", in reduced mode.

@@ -6,7 +6,7 @@ import io.github.fugeekies.timeflies.domain.rules.Generations
 import kotlinx.datetime.YearMonth
 
 /**
- * Ends the first launch screen (docs/UISpec/Onboarding.template.md); it does not come back afterwards.
+ * Ends the first launch screen (docs/design/screens/onboarding.md); it does not come back afterwards.
  * It asks for the birth only: the age of the other generation is set on the Equivalences screen
  * (decision of 15/11/2026).
  */

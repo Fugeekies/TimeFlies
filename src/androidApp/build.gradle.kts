@@ -50,7 +50,7 @@ android {
         }
         release {
             // R8 removes the unused code of the libraries: an APK of 11 MB in v0.1.0, mostly code (decision of
-            // 16/11/2026, docs/ARCHITECTURE.md "Distribution"). The libraries bring their own keep rules.
+            // 16/11/2026, docs/architecture.md "Distribution"). The libraries bring their own keep rules.
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -87,7 +87,7 @@ dependencies {
     implementation(projects.data)
     implementation(projects.ui)
     implementation(libs.androidx.activity.compose)
-    // Home screen widget and its daily update (docs/UISpec/AndroidWidget.template.md).
+    // Home screen widget and its daily update (docs/design/screens/android-widget.md).
     implementation(libs.glance.appwidget)
     implementation(libs.androidx.work.runtime)
 }

@@ -2,14 +2,14 @@
 
 > Document de conception écrit avant le code (13/11/2026). L'ordre des styles est décidé (Polaroïd en V1, puis VHS au jalon 14, décision du 17/11/2026, puis Éphéméride au jalon 15) ; les détails et les règles d'ergonomie restent des propositions **à valider** tant qu'ils ne sont pas cochés dans la feuille de route.
 
-Ce document définit l'identité visuelle, la charte graphique et l'ergonomie de **TimeFlies**, sur Android et sur Windows. Les maquettes et les règles de chaque écran sont dans `UISpec/`.
+Ce document définit l'identité visuelle, la charte graphique et l'ergonomie de **TimeFlies**, sur Android et sur Windows. Les maquettes et les règles de chaque écran sont dans `screens/`.
 
 ---
 
 ## 🎨 Identité & charte graphique
 
 ### 1. Styles d'affichage (décisions du 13/11/2026)
-Quatre styles sont prévus. Chaque style a son propre jeu de jetons (couleurs, polices, ornements) ; la mise en page des écrans, elle, est la même dans tous. Maquettes : [`maquettes/`](maquettes/README.md).
+Quatre styles sont prévus. Chaque style a son propre jeu de jetons (couleurs, polices, ornements) ; la mise en page des écrans, elle, est la même dans tous. Maquettes : [`mockups/`](mockups/README.md).
 
 | Style | Version | Pourquoi |
 |---|---|---|
@@ -20,7 +20,7 @@ Quatre styles sont prévus. Chaque style a son propre jeu de jetons (couleurs, p
 
 Depuis le VHS (jalon 14), l'utilisateur choisit dans **Réglages › Affichage** (Polaroïd par défaut), et le style s'applique aussitôt à toute l'application et au widget. Chaque style est un jeu de jetons (`StyleTokens`, `ColorScheme`) : l'ajout de l'Éphéméride (jalon 15) n'a pas touché à la mise en page des écrans.
 
-Les maquettes des écrans autres qu'Aujourd'hui sont dessinées en Éphéméride (`maquettes/`) : leur **mise en page** vaut pour la V1, mais leurs couleurs et leurs polices sont celles du Polaroïd (voir plus bas). Elles ne seront pas redessinées avant le code (décision du 13/11/2026).
+Les maquettes des écrans autres qu'Aujourd'hui sont dessinées en Éphéméride (`mockups/`) : leur **mise en page** vaut pour la V1, mais leurs couleurs et leurs polices sont celles du Polaroïd (voir plus bas). Elles ne seront pas redessinées avant le code (décision du 13/11/2026).
 
 #### Éphéméride (jalon 15)
 Le coup de vieux du jour est une page d'**éphéméride**, ce calendrier dont on arrache une feuille chaque matin : un grand chiffre rouge, le jour en dessous, du papier. L'écran Aujourd'hui et le widget reprennent cette feuille ; le reste de l'application reste sobre pour la laisser au premier plan.
@@ -31,7 +31,7 @@ Le coup de vieux du jour est une page d'**éphéméride**, ce calendrier dont on
 - Palette et polices : § 2 et § 5 ci-dessous.
 
 #### VHS (jalon 14, comme sur la maquette, décision du 17/11/2026)
-La feuille du jour devient une **cassette VHS** ([`maquettes/android/TodayVhs.png`](maquettes/android/TodayVhs.png)) : en haut « ● REC » en rouge et le compteur de bande en cyan (le nombre d'années en minutes, `00:15:00`), les deux bobines, puis l'**étiquette blanche collée de travers** (−1,5°) avec de légères lignes de balayage, sur l'étiquette seulement. L'étiquette porte le jour (« LUNDI 2 NOVEMBRE 2026 · SP »), le nombre d'années en grand (« 15 ANS », magenta), le titre écrit au feutre, la légende, « Tu avais 20 ans. » et la puce « CHIFFRE ROND » jaune sur fond d'encre.
+La feuille du jour devient une **cassette VHS** ([`mockups/android/today-vhs.png`](mockups/android/today-vhs.png)) : en haut « ● REC » en rouge et le compteur de bande en cyan (le nombre d'années en minutes, `00:15:00`), les deux bobines, puis l'**étiquette blanche collée de travers** (−1,5°) avec de légères lignes de balayage, sur l'étiquette seulement. L'étiquette porte le jour (« LUNDI 2 NOVEMBRE 2026 · SP »), le nombre d'années en grand (« 15 ANS », magenta), le titre écrit au feutre, la légende, « Tu avais 20 ans. » et la puce « CHIFFRE ROND » jaune sur fond d'encre.
 
 Règles du style VHS dans toute l'application :
 - **Toujours sombre** (les règles communes le permettent) : le style ignore le thème clair du système et le thème forcé du panneau de débogage ; sur Android, les icônes des barres système passent en clair.
@@ -41,7 +41,7 @@ Règles du style VHS dans toute l'application :
 - Les ornements (« ● REC », « ▶ PLAY », chevrons) ne sont pas lus par TalkBack et le Narrateur.
 
 #### Album (jalon 20, décision du 27/12/2026)
-Une page d'album de famille : de vieux tirages collés sur du papier épais et annotés au crayon. Maquettes : [`TodayAlbum.png`](maquettes/android/TodayAlbum.png), [`TodayAlbumLight.png`](maquettes/android/TodayAlbumLight.png), [`EventAgesAlbum.png`](maquettes/android/EventAgesAlbum.png) et [`EquivalencesAlbum.png`](maquettes/android/EquivalencesAlbum.png).
+Une page d'album de famille : de vieux tirages collés sur du papier épais et annotés au crayon. Maquettes : [`today-album.png`](mockups/android/today-album.png), [`today-album-light.png`](mockups/android/today-album-light.png), [`event-ages-album.png`](mockups/android/event-ages-album.png) et [`equivalences-album.png`](mockups/android/equivalences-album.png).
 
 - **Un style à part**, qui ne remplace pas le Polaroïd (toujours par défaut).
 - **La page** : papier noir en sombre, vert sauge en clair, selon le thème du système. **Pas de reliure** ni de spirale.
@@ -68,7 +68,7 @@ Jetons de la maquette de 2026 (clair, revus au jalon 19, § 2) : fond `#E8DFD2`,
 
 ##### Le beau tirage (décision du 27/12/2026, jalon 19)
 
-Le Polaroïd garde son esprit, mais la photo ressemble enfin à une photo. Maquettes : [`TodayPolaroidTirage.png`](maquettes/android/TodayPolaroidTirage.png) et [`EquivalencesPolaroidTirage.png`](maquettes/android/EquivalencesPolaroidTirage.png). Il remplace « Le cadre et la photo » ci-dessous, gardé pour mémoire.
+Le Polaroïd garde son esprit, mais la photo ressemble enfin à une photo. Maquettes : [`today-polaroid-tirage.png`](mockups/android/today-polaroid-tirage.png) et [`equivalences-polaroid-tirage.png`](mockups/android/equivalences-polaroid-tirage.png). Il remplace « Le cadre et la photo » ci-dessous, gardé pour mémoire.
 
 - **Photo** : l'aplat de couleur devient un **décor par famille**, en dégradé, sous le dessin du type. Par-dessus, le vieillissement du tirage : bords assombris et fuite de lumière orangée à gauche. Tout reste dessiné par l'application, sans image.
 
@@ -87,7 +87,7 @@ Le Polaroïd garde son esprit, mais la photo ressemble enfin à une photo. Maque
 - **« Chiffre rond »** : une **gommette rouge** ronde (`#C8381F`, texte blanc manuscrit) collée sur le coin en haut à droite du cadre, au lieu de la puce.
 - **Listes** : plus de carte. Chaque ligne a un **mini-Polaroïd** incliné à gauche (décor et dessin de l'événement), le titre et les détails au milieu, le nombre d'années manuscrit à droite.
 - **Fond** : kraft légèrement éclairé au centre (`#F0E8DB` → `#E4D9C9`) ; en sombre, « chambre noire » éclairée de même (`#2B221D` → `#1C1714`). Les tirages, eux, restent clairs dans les deux thèmes.
-- **Deux dessins pour les grands événements** : la **mort d'une personnalité** est un buste en grand avec un **bandeau de deuil** noir dans le coin en bas à droite de la photo, par-dessus le buste, jamais en travers de toute la photo ; les autres grands événements sont une **une de journal**. Un type n'ayant qu'un dessin, ces morts ont leur **type à part**, `public-figure-death` (décision du 27/12/2026, [`EVENTS_DATA.md`](EVENTS_DATA.md), « Grandes figures »). La maquette d'Équivalences date d'avant ce choix : la paire Rosa Parks ↔ élection de Léon XIV n'existe plus. Le globe est abandonné : il faisait penser à Internet.
+- **Deux dessins pour les grands événements** : la **mort d'une personnalité** est un buste en grand avec un **bandeau de deuil** noir dans le coin en bas à droite de la photo, par-dessus le buste, jamais en travers de toute la photo ; les autres grands événements sont une **une de journal**. Un type n'ayant qu'un dessin, ces morts ont leur **type à part**, `public-figure-death` (décision du 27/12/2026, [`events-data.md`](../domain/events-data.md), « Grandes figures »). La maquette d'Équivalences date d'avant ce choix : la paire Rosa Parks ↔ élection de Léon XIV n'existe plus. Le globe est abandonné : il faisait penser à Internet.
 
 **Décisions du 27/12/2026**, qui tranchent les points restés ouverts :
 1. **Ni la famille ni la nature** ne sont écrites sur la feuille du jour, comme sur la maquette, mais TalkBack et le Narrateur les lisent toujours. Les listes gardent la nature.
@@ -131,7 +131,7 @@ La photo du jour prend le décor de la famille de l'événement (§ 1, « Le bea
 
 #### VHS (jalon 14, sombre seulement)
 
-Couleurs de la maquette ([`maquettes/android/TodayVhs.html`](maquettes/android/TodayVhs.html)), vérifiées par `ContrastTest`.
+Couleurs de la maquette ([`mockups/android/today-vhs.html`](mockups/android/today-vhs.html)), vérifiées par `ContrastTest`.
 
 | Jeton | Sombre | Usage |
 |---|---|---|
@@ -196,7 +196,7 @@ Une pastille de couleur (point de 8 dp et puce de filtre) indique la famille de 
 | Politique & histoire | `#8A7F72` taupe |
 
 ### 4. Chiffres ronds
-Un anniversaire rond est signalé par une puce « Chiffre rond » : fond `primary` à 12 %, texte `primary` ; en Polaroïd, par une gommette rouge collée sur le coin du cadre (« chiffre rond ! », décision du 27/12/2026). Multiples de 10 et de 5 ont la même puce ; l'ordre d'affichage suffit à les distinguer (voir `EVENTS_DATA.md`).
+Un anniversaire rond est signalé par une puce « Chiffre rond » : fond `primary` à 12 %, texte `primary` ; en Polaroïd, par une gommette rouge collée sur le coin du cadre (« chiffre rond ! », décision du 27/12/2026). Multiples de 10 et de 5 ont la même puce ; l'ordre d'affichage suffit à les distinguer (voir `events-data.md`).
 
 ### 5. Typographies (embarquées)
 Les polices sont **embarquées** dans l'application (ressources Compose, licence SIL OFL) : ni Android ni Windows ne les fournissent, et les télécharger serait une connexion réseau.
@@ -210,7 +210,7 @@ Les polices sont **embarquées** dans l'application (ressources Compose, licence
 
 ### 6. Nom et icône (décisions du 15/11/2026 et du 27/12/2026)
 
-<img src="../assets/icon/timeflies-512.png" alt="Icône TimeFlies : un sablier ailé, avec des ailes à plumes arrondies et des ombres" width="128">
+<img src="../../assets/icon/timeflies-512.png" alt="Icône TimeFlies : un sablier ailé, avec des ailes à plumes arrondies et des ombres" width="128">
 
 - **Nom** affiché sous l'icône, dans la fenêtre et dans l'installeur : **TimeFlies**.
 - **Icône : « le sablier ailé »**, choisie parmi douze pistes le 15/11/2026, redessinée le 27/12/2026 (« le relief », jalon 18).
@@ -228,7 +228,7 @@ Les polices sont **embarquées** dans l'application (ressources Compose, licence
 
 - **Petites tailles (16, 20 et 24 px) : avec les ombres**, le même dessin qu'en grand (choix fait au codage, le 27/12/2026). Les deux versions ont été comparées sur fond sombre et sur fond clair : à plat, le verre et les ailes, presque de la même couleur, forment une seule tache blanche ; avec les ombres, le sable et les montures ressortent et le sablier se détache des ailes.
 - **Android** : fond en dégradé (un `drawable`), étendu sur les 72 dp que le lanceur affiche. Premier plan à l'échelle 0,57, pour que les pointes des ailes restent dans la zone sûre, un cercle de 66 dp. **Couche monochrome** à plat, sans ombre ni dégradé, car le système n'y prend qu'une couleur : le verre n'est qu'un contour et les ailes s'arrêtent juste avant lui, sinon le sablier s'y perdrait.
-- **Source unique** : `assets/icon/timeflies-icon.svg` (grille 108 × 108), repris de la maquette [`maquettes/icone/LogoRelief.svg`](maquettes/icone/LogoRelief.svg). Les autres fichiers en sont tirés :
+- **Source unique** : `assets/icon/timeflies-icon.svg` (grille 108 × 108), repris de la maquette [`mockups/icon/logo-relief.svg`](mockups/icon/logo-relief.svg). Les autres fichiers en sont tirés :
 
 | Fichier | Usage |
 |---|---|
@@ -238,9 +238,9 @@ Les polices sont **embarquées** dans l'application (ressources Compose, licence
 | `assets/icon/timeflies-512.png` | README, documentation |
 | `src/androidApp/src/main/res/drawable/ic_launcher_*.xml` | Icône adaptative Android : fond, premier plan, couche monochrome |
 | `site/favicon.svg`, `site/favicon.ico`, `site/assets/logo.png` | Copies du dessin maître, du `.ico` et du PNG de 512 px pour la page de présentation |
-| `site/social-preview.png` | Image d'aperçu, qui contient l'icône ([`DEVELOPMENT.md`](DEVELOPMENT.md), « Page de présentation ») |
+| `site/social-preview.png` | Image d'aperçu, qui contient l'icône ([`development.md`](../development.md), « Page de présentation ») |
 
-- **Pour modifier l'icône** : changer le SVG maître, reporter les tracés dans les vecteurs Android, puis régénérer les autres fichiers (méthode dans [`assets/icon/README.md`](../assets/icon/README.md)).
+- **Pour modifier l'icône** : changer le SVG maître, reporter les tracés dans les vecteurs Android, puis régénérer les autres fichiers (méthode dans [`assets/icon/README.md`](../../assets/icon/README.md)).
 
 ---
 
@@ -250,25 +250,25 @@ Quatre destinations, dans cet ordre (« Quel âge ? » avant Équivalences, déc
 
 | Destination | Icône (Material Symbols) | Spécification |
 |---|---|---|
-| Aujourd'hui | `calendar_today` | [`Today.template.md`](UISpec/Today.template.md) |
-| Quel âge ? | `search` | [`EventAges.template.md`](UISpec/EventAges.template.md) |
-| Équivalences | `compare_arrows` | [`Equivalences.template.md`](UISpec/Equivalences.template.md) |
-| Réglages | `settings` | [`Settings.template.md`](UISpec/Settings.template.md) |
+| Aujourd'hui | `calendar_today` | [`today.md`](screens/today.md) |
+| Quel âge ? | `search` | [`event-ages.md`](screens/event-ages.md) |
+| Équivalences | `compare_arrows` | [`equivalences.md`](screens/equivalences.md) |
+| Réglages | `settings` | [`settings.md`](screens/settings.md) |
 
 * **Navigation adaptative** (`NavigationSuiteScaffold`) : barre en bas sous 600 dp de large (téléphone), rail à gauche au-dessus (tablette, fenêtre Windows).
-* L'application s'ouvre sur **Aujourd'hui**, sauf au premier lancement ([`Onboarding.template.md`](UISpec/Onboarding.template.md)).
+* L'application s'ouvre sur **Aujourd'hui**, sauf au premier lancement ([`onboarding.md`](screens/onboarding.md)).
 * Sur Windows, la fenêtre s'ouvre à 1 000 × 700 dp, taille minimale 420 × 640 ; sa taille et sa position sont mémorisées.
 * Le bouton Retour d'Android revient à Aujourd'hui depuis les autres destinations, puis quitte l'application.
 
 ### Hors de l'application
-* **Widget Android** : [`AndroidWidget.template.md`](UISpec/AndroidWidget.template.md).
-* **Icône de barre des tâches et notification Windows** : [`WindowsTray.template.md`](UISpec/WindowsTray.template.md).
+* **Widget Android** : [`android-widget.md`](screens/android-widget.md).
+* **Icône de barre des tâches et notification Windows** : [`windows-tray.md`](screens/windows-tray.md).
 
 ---
 
 ## 🌍 Langues et formats
 
-* Français d'abord, interface traduite en anglais, allemand, italien et espagnol (jalon 17, décision du 17/11/2026) : tous les textes dans les ressources (`strings.xml` de Compose Multiplatform), aucun texte écrit en dur dans un écran. Les maquettes de `UISpec/` gardent les libellés français, langue de référence ; le guide d'utilisation cite les libellés de chaque langue.
+* Français d'abord, interface traduite en anglais, allemand, italien et espagnol (jalon 17, décision du 17/11/2026) : tous les textes dans les ressources (`strings.xml` de Compose Multiplatform), aucun texte écrit en dur dans un écran. Les maquettes de `screens/` gardent les libellés français, langue de référence ; le guide d'utilisation cite les libellés de chaque langue.
 * Dates longues : « 2 novembre 2011 » (« 2 November 2011 », « 2. November 2011 », « 2 novembre 2011 », « 2 de noviembre de 2011 »). Dates courtes (listes) : « 02/11/2011 » (« 02.11.2011 » en allemand).
 * Âges et durées : « 1 an », « 15 ans » ; avant une naissance, un âge négatif avec un vrai signe moins : « −3 ans » (décision du 15/11/2026).
 * Un texte traduit peut être plus long que le français : les mises en page ne supposent pas une largeur de texte fixe.

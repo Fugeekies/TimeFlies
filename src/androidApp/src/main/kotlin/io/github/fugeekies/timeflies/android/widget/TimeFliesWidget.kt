@@ -64,7 +64,7 @@ import kotlinx.coroutines.flow.first
 import androidx.glance.unit.ColorProvider as FixedColorProvider
 
 /**
- * The home screen widget (docs/UISpec/AndroidWidget.template.md): the same "coup de vieux" as the Today screen,
+ * The home screen widget (docs/design/screens/android-widget.md): the same "coup de vieux" as the Today screen,
  * on a little Polaroïd, VHS label, calendar page or album print (the chosen style), in three sizes. Its state keeps the sheet shown by the "next"
  * button and a refresh counter.
  */

@@ -11,7 +11,7 @@ import kotlinx.datetime.number
 import kotlinx.serialization.Serializable
 
 /**
- * The settings as stored in `settings.json` (docs/ARCHITECTURE.md, "Réglages"). A missing field takes its default,
+ * The settings as stored in `settings.json` (docs/architecture.md, "Réglages"). A missing field takes its default,
  * so a file written by an older version still reads; [version] is there for future migrations.
  *
  * Version 2 (milestone 7) renamed `youngAge` to `otherAge` (the other person can be older, decision of 15/11/2026).

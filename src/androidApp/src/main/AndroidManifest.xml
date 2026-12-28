@@ -23,7 +23,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Home screen widget (docs/UISpec/AndroidWidget.template.md). -->
+        <!-- Home screen widget (docs/design/screens/android-widget.md). -->
         <receiver
             android:name=".widget.TimeFliesWidgetReceiver"
             android:exported="true"

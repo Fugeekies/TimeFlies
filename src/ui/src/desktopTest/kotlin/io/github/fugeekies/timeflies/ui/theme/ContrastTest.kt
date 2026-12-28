@@ -16,7 +16,7 @@ import kotlin.test.assertTrue
 
 /**
  * WCAG AA contrast of the Polaroïd and Éphéméride tokens, light and dark, and of the VHS tokens
- * (docs/UI_DESIGN_SPEC.md, "Accessibilité").
+ * (docs/design/design-system.md, "Accessibilité").
  */
 class ContrastTest {
 
@@ -123,7 +123,7 @@ class ContrastTest {
 
     @Test
     fun theLitBackgroundIsReadableEverywhere() {
-        // The edges are the background token, already checked: here the lighter centre (docs/UI_DESIGN_SPEC.md, § 1).
+        // The edges are the background token, already checked: here the lighter centre (docs/design/design-system.md, § 1).
         for ((name, scheme, glow) in listOf(Triple("light", PolaroidLight, PolaroidGlowLight), Triple("dark", PolaroidDark, PolaroidGlowDark))) {
             assertContrast(text, scheme.onBackground, glow, "$name onBackground on the glow")
             assertContrast(text, scheme.onSurfaceVariant, glow, "$name onSurfaceVariant on the glow")

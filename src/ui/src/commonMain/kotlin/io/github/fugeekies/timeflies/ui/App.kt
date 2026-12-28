@@ -65,14 +65,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** The four destinations (docs/UI_DESIGN_SPEC.md, "Navigation"). */
+/** The four destinations (docs/design/design-system.md, "Navigation"). */
 private enum class Destination(val label: StringResource, val icon: ImageVector) {
     TODAY(Res.string.nav_today, TimeFliesIcons.Calendar),
     EVENT_AGES(Res.string.nav_event_ages, TimeFliesIcons.Search),
     EQUIVALENCES(Res.string.nav_equivalences, TimeFliesIcons.Compare),
     SETTINGS(Res.string.nav_settings, TimeFliesIcons.Tune),
 
-    /** Debug builds, or after 7 taps on the version (docs/DEVELOPMENT.md, "Panneau de débogage"). */
+    /** Debug builds, or after 7 taps on the version (docs/development.md, "Panneau de débogage"). */
     DEBUG(Res.string.nav_debug, TimeFliesIcons.Debug),
 }
 
@@ -105,7 +105,7 @@ data class PlatformHooks(
 )
 
 /**
- * The "Ajouter le widget" button of Settings (docs/UISpec/Settings.template.md, "Widget").
+ * The "Ajouter le widget" button of Settings (docs/design/screens/settings.md, "Widget").
  *
  * @property pin asks the launcher to pin the widget; null when the launcher does not allow it (the screen then
  *   explains how to add it by hand).

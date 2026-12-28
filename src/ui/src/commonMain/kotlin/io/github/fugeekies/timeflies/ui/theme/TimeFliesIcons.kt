@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.vector.PathBuilder
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-/** Stroke icons of the navigation, drawn as in the mock-ups (docs/maquettes/). Tinted by `Icon`. */
+/** Stroke icons of the navigation, drawn as in the mock-ups (docs/design/mockups/). Tinted by `Icon`. */
 object TimeFliesIcons {
     val Calendar: ImageVector = strokeIcon("Calendar") {
         moveTo(5f, 5f); lineTo(19f, 5f); quadTo(21f, 5f, 21f, 7f); lineTo(21f, 19f); quadTo(21f, 21f, 19f, 21f)

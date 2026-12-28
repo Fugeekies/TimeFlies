@@ -1,9 +1,9 @@
 ## 1. 📅 Aujourd'hui (`TodayScreen`)
 
-> Spécification de conception (13/11/2026), avant le code. Les règles de calcul sont celles de [`EVENTS_DATA.md`](../EVENTS_DATA.md) ; les points marqués **À valider** ne sont pas tranchés.
+> Spécification de conception (13/11/2026), avant le code. Les règles de calcul sont celles de [`events-data.md`](../../domain/events-data.md) ; les points marqués **À valider** ne sont pas tranchés.
 
 ### Description
-Écran d'ouverture : le **coup de vieux du jour**, présenté comme une **photo Polaroïd** en V1 (décision du 13/11/2026), comme une feuille d'éphéméride dans le jalon suivant ; voir [`maquettes/`](../maquettes/README.md). Le contenu ci-dessous est le même dans les deux styles ; seuls la forme de la feuille, les couleurs et les polices changent (en Polaroïd : âges, titre et légende écrits à la main). Les wireframes montrent l'Éphéméride. En dessous, les autres anniversaires du jour et ceux des 7 prochains jours.
+Écran d'ouverture : le **coup de vieux du jour**, présenté comme une **photo Polaroïd** en V1 (décision du 13/11/2026), comme une feuille d'éphéméride dans le jalon suivant ; voir [`mockups/`](../mockups/README.md). Le contenu ci-dessous est le même dans les deux styles ; seuls la forme de la feuille, les couleurs et les polices changent (en Polaroïd : âges, titre et légende écrits à la main). Les wireframes montrent l'Éphéméride. En dessous, les autres anniversaires du jour et ceux des 7 prochains jours.
 
 ### Spécifications fonctionnelles
 
@@ -12,21 +12,21 @@
 * Le même libellé est repris dans le widget Android et la notification Windows.
 
 #### Feuille du jour (coup de vieux principal)
-* Événement choisi : le premier anniversaire du jour selon l'ordre de `EVENTS_DATA.md` (multiples de 10, puis de 5, puis les autres ; puis `importance` ; puis le plus récent).
+* Événement choisi : le premier anniversaire du jour selon l'ordre de `events-data.md` (multiples de 10, puis de 5, puis les autres ; puis `importance` ; puis le plus récent).
 * Contenu, de haut en bas :
   * eyebrow : date du jour en toutes lettres, majuscules (« LUNDI 2 NOVEMBRE 2026 ») ;
   * **grand chiffre** : nombre d'années (`15`), suivi de « ans » (« an » pour 1) ; en Polaroïd, écrit à la main en blanc sur l'aplat de la photo ; en Éphéméride, en `primary`, police `Big Shoulders Display` ;
   * « Il y a » n'est pas écrit : le grand chiffre suffit (décision du 13/11/2026) ;
   * **titre** de l'événement (« Intouchables ») ;
-  * **nature et date** : « Sortie au cinéma · 2 novembre 2011 » (libellé du `kind`, voir `EVENTS_DATA.md`) ;
+  * **nature et date** : « Sortie au cinéma · 2 novembre 2011 » (libellé du `kind`, voir `events-data.md`) ;
   * **âge de l'utilisateur** : « Tu avais 20 ans. » ; si l'événement est antérieur à sa naissance, un âge négatif comme sur « Quel âge ? » : « Tu avais −3 ans. » (décision du 15/11/2026, qui remplace « C'était 3 ans avant ta naissance. » : années révolues, quelques mois avant la naissance donnent « −1 an », une naissance en mai 1991 et un événement en mars 1990 donnent « −2 ans ») ; l'année de sa naissance, après le 1er du mois de naissance : « C'était l'année de ta naissance. » ; moins d'un an après l'année de sa naissance : « Tu avais moins d'un an. » ; **sans mois et année de naissance** (premier lancement passé), la ligne n'est pas affichée (décision du 13/11/2026) ;
   * puce **« Chiffre rond »** si le nombre d'années est un multiple de 5 ;
-  * pastille de la famille (couleur, voir `UI_DESIGN_SPEC.md` § 3).
+  * pastille de la famille (couleur, voir `design-system.md` § 3).
 * **Aucun anniversaire aujourd'hui** : la feuille affiche le premier anniversaire des 7 jours suivants, avec l'eyebrow « DANS 3 JOURS · JEUDI 5 NOVEMBRE » et « fêtera ses 25 ans » sous le titre au lieu de la nature seule.
 * **Aucun anniversaire dans les 7 jours** (base trop pauvre) : la feuille affiche « Rien aujourd'hui. Profite, tu ne vieillis pas. » Ce cas ne devrait pas arriver avec la base complète.
 
 #### En Polaroïd : le beau tirage (décision du 27/12/2026, jalon 19)
-* Maquette : [`TodayPolaroidTirage.png`](../maquettes/android/TodayPolaroidTirage.png) ; détails dans [`UI_DESIGN_SPEC.md`](../UI_DESIGN_SPEC.md) § 1, « Le beau tirage ».
+* Maquette : [`today-polaroid-tirage.png`](../mockups/android/today-polaroid-tirage.png) ; détails dans [`design-system.md`](../design-system.md) § 1, « Le beau tirage ».
 * Photo avec décor de la famille et dessin du type, nombre d'années en blanc en bas à gauche, gommette rouge « chiffre rond ! » sur le coin du cadre. Sous la photo, le titre, puis « 5 décembre 2001, tu avais 10 ans » à la main ; sans date de naissance, la date seule.
 * **Ni la famille ni la nature** ne sont écrites sur la feuille (décision du 27/12/2026) ; la description lue par TalkBack et le Narrateur les donne toujours : « Cinéma. Harry Potter à l'école des sorciers, sortie au cinéma… ».
 * Dans les listes du jour et des jours suivants, un mini-Polaroïd par événement, le nombre d'années à droite (sous le texte quand celui du système dépasse 130 %). Les listes gardent la nature et l'année. Le contenu, l'ordre et les gestes ne changent pas.
@@ -46,7 +46,7 @@
 * Rien sans version plus récente, sans connexion, avec la case décochée dans Réglages › À propos, ni dans une compilation locale.
 
 #### En style Album (décision du 27/12/2026, jalon 20)
-* Maquettes : [`TodayAlbum.png`](../maquettes/android/TodayAlbum.png) (sombre) et [`TodayAlbumLight.png`](../maquettes/android/TodayAlbumLight.png) (clair) ; détails dans [`UI_DESIGN_SPEC.md`](../UI_DESIGN_SPEC.md) § 1, « Album ».
+* Maquettes : [`today-album.png`](../mockups/android/today-album.png) (sombre) et [`today-album-light.png`](../mockups/android/today-album-light.png) (clair) ; détails dans [`design-system.md`](../design-system.md) § 1, « Album ».
 * De haut en bas : le nombre d'années au crayon et l'étiquette « CHIFFRE ROND », la photo tenue par ses coins, le titre, puis « 5 décembre 2001, tu avais 10 ans ».
 * « Aussi aujourd'hui » en deux colonnes : la photo, le nombre d'années, le titre et les détails. Le contenu, l'ordre et les gestes ne changent pas.
 * Les jours suivants reprennent la même grille de deux colonnes, sous le nom du jour ; à partir de 130 % de taille de police, tout passe sur une colonne, la photo à gauche du texte (décisions du 27/12/2026).
