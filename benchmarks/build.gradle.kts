@@ -1,11 +1,7 @@
 // Performance benchmarks of data loading and of the computations behind each page.
 // Not part of `check`: run with `./gradlew :benchmarks:benchmark` (also run by the CI on every PR).
 plugins {
-    alias(libs.plugins.kotlin.jvm)
-}
-
-kotlin {
-    jvmToolchain(21)
+    id("timeflies.kotlin-jvm")
 }
 
 dependencies {

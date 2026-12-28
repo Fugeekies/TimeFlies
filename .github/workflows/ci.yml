@@ -70,4 +70,4 @@ jobs:
       - name: Rapport de performance
         uses: Fugeekies/CI-Tools/actions/benchmark-report@v2
         with:
-          file: src/benchmarks/build/reports/benchmarks/mesures.json
+          file: benchmarks/build/reports/benchmarks/mesures.json

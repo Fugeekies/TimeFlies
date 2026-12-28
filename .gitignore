@@ -27,5 +27,5 @@ keystore.properties
 .DS_Store
 Thumbs.db
 
-# Windows installer built by scripts/installer.iss
+# Windows installer built by packaging/windows/installer.iss
 output/

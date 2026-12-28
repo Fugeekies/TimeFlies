@@ -2,14 +2,10 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 
 plugins {
-    alias(libs.plugins.kotlin.jvm)
+    id("timeflies.kotlin-jvm")
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.compose.hot.reload)
-}
-
-kotlin {
-    jvmToolchain(21)
 }
 
 dependencies {
@@ -30,7 +26,7 @@ compose.desktop {
         releaseVersion?.let { jvmArgs += "-Dtimeflies.version=$it" }
         nativeDistributions {
             // `createDistributable` only: an app folder (jpackage app-image, its own Java inside), packed by
-            // Inno Setup (scripts/installer.iss) as for LMU-DeltaRacing. No .msi, so no WiX.
+            // Inno Setup (packaging/windows/installer.iss) as for LMU-DeltaRacing. No .msi, so no WiX.
             targetFormats(TargetFormat.Exe)
             packageName = "TimeFlies"
             // jpackage wants numbers: a local build, without a release version, is 1.0.0 and says
