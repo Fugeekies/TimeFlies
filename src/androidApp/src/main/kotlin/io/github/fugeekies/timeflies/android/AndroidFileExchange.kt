@@ -4,7 +4,7 @@ import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import io.github.fugeekies.timeflies.ui.personal.FileExchange
+import io.github.fugeekies.timeflies.ui.screens.personal.FileExchange
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

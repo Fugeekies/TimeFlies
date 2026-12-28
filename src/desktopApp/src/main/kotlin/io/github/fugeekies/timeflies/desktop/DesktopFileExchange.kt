@@ -1,6 +1,6 @@
 package io.github.fugeekies.timeflies.desktop
 
-import io.github.fugeekies.timeflies.ui.personal.FileExchange
+import io.github.fugeekies.timeflies.ui.screens.personal.FileExchange
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.swing.Swing
 import kotlinx.coroutines.withContext

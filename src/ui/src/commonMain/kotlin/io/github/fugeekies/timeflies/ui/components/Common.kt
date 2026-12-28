@@ -20,10 +20,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import io.github.fugeekies.timeflies.ui.album.EmbossedLabel
-import io.github.fugeekies.timeflies.ui.album.isAlbum
-import io.github.fugeekies.timeflies.ui.theme.LocalStyle
+import io.github.fugeekies.timeflies.ui.styles.album.EmbossedLabel
+import io.github.fugeekies.timeflies.ui.styles.album.isAlbum
 import io.github.fugeekies.timeflies.ui.theme.accent
+import io.github.fugeekies.timeflies.ui.theme.LocalStyle
 
 /** The system text is enlarged enough for the details of a line to need its whole width (200 % at most on Android). */
 @Composable

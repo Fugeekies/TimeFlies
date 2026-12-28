@@ -51,6 +51,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Changed
 
+- Code de l'interface rangé par rôle : `ui/screens/` (un dossier par écran), `ui/styles/` (un par style) et `ui/components/` (partagé). Les écrans ne changent pas.
 - Dossiers de compilation rangés selon la structure commune : benchmarks dans `benchmarks/`, installeur Windows dans `packaging/windows/`, règles Gradle communes aux modules dans `build-logic/`, et un `.editorconfig`. L'application et l'installeur ne changent pas.
 - Documentation rangée selon la structure commune à tous les projets : règles métier dans `docs/domain/`, identité visuelle, écrans et maquettes dans `docs/design/`, décisions d'architecture dans `docs/adr/`, noms en minuscules avec des tirets. La CI vérifie maintenant les liens de tous les documents et suit la version 2 de [CI-Tools](https://github.com/Fugeekies/CI-Tools).
 - CI : le rapport de performance vient de l'action commune `benchmark-report` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/actions/benchmark-report), au même format dans tous les projets. Un rapport n'est plus committé que par une PR qui vise les performances.
