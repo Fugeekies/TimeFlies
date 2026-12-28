@@ -51,6 +51,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Changed
 
+- Feuille de route au format commun repris de LMU-DeltaRacing : un seul « À faire », jalons terminés du plus récent au plus ancien ; le jalon 20 (Album) y passe dans les terminés.
 - CI : la page de présentation est publiée par le workflow commun `pages.yml` de [CI-Tools](https://github.com/Fugeekies/CI-Tools#pagesyml). Son contenu ne change pas.
 - CI : les notes de version, le tag et la release sont créés par l'action commune `publish-release` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/publish-release). Leur contenu ne change pas.
 - CI : le calcul de la prochaine version de la release vient de l'action commune `next-version` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/next-version). Le numéro obtenu ne change pas.

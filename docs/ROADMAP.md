@@ -1,6 +1,6 @@
 # Feuille de route
 
-Les jalons à faire sont en haut, dans l'ordre où ils seront menés. Les jalons terminés sont en bas, du plus ancien au plus récent, avec leur date de fin et la PR qui les a livrés (rangement repris de LMU-DeltaRacing, ordre décidé le 16/11/2026).
+Les jalons à faire sont en haut, par ordre de priorité. Les jalons terminés suivent, du plus récent au plus ancien, avec leur date de fin et la PR qui les a livrés (format commun repris de LMU-DeltaRacing, décision du 28/12/2026).
 
 Découpage décidé le 14/11/2026 :
 - **des jalons courts**, un sujet chacun, testés en **débogage sur PC** (et sur Android quand le jalon le demande) ;
@@ -9,7 +9,7 @@ Découpage décidé le 14/11/2026 :
 
 La **V1** = les jalons de code 1 à 10 et le palier 1 de chaque thème de données.
 
-## À faire : le code
+## À faire
 
 ### Jalon 18 — Nouvelle icône « le relief »
 Le sablier ailé, mieux dessiné (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 6). Indépendant des autres jalons.
@@ -47,9 +47,8 @@ Le style par défaut, mieux fini (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`]
 - [x] Captures du site et guide d'utilisation dans les cinq langues.
 - [ ] Vérifier le widget sur un téléphone (compilé et dessiné hors écran seulement) et relire les captures avant de fusionner la PR.
 
-## À faire : les données, par thème
-
-Chaque thème est un jalon à part, mené en parallèle du code dès que le jalon 2 (lecture des données) est terminé. Une PR par lot d'une cinquantaine d'événements, pour que les dates restent faciles à relire. Chaque événement est réel, daté au jour près et sourcé ([`EVENTS_DATA.md`](EVENTS_DATA.md)).
+### Jalon — Données par thème
+Chaque thème est mené en parallèle du code dès que le jalon 2 (lecture des données) est terminé. Une PR par lot d'une cinquantaine d'événements, pour que les dates restent faciles à relire. Chaque événement est réel, daté au jour près et sourcé ([`EVENTS_DATA.md`](EVENTS_DATA.md)).
 
 Paliers communs à tous les thèmes (répartition indicative, à ajuster selon ce qui existe) :
 
@@ -61,44 +60,33 @@ Paliers communs à tous les thèmes (répartition indicative, à ajuster selon c
 
 Chaque type a son **dessin au trait** pour la photo du Polaroïd (`TypeDrawings.kt`, docs/UI_DESIGN_SPEC.md § 1) : les 32 types sont dessinés (décision du 17/11/2026), et tout nouveau type arrive avec le sien : 35 types depuis le 18/11/2026 (laurier et étoile pour `world-cup-win`, raquette et balle pour `tennis-grand-slam`, vélo pour `tour-de-france-win`), puis 37 depuis le 14/12/2026 (console Sega et tour Xbox).
 
-### Données — Séries & télé
+#### Séries & télé
 Sitcoms et séries cultes, téléréalité, émissions jeunesse, dessins animés à la télé.
 - [x] Palier 1 : 166 événements (30 sitcoms, 42 séries dramatiques, 32 séries françaises, 18 téléréalités, 14 émissions jeunesse, 30 dessins animés), première diffusion dans le pays d'origine (18/11/2026, PR [#36](https://github.com/Fugeekies/TimeFlies/pull/36), méthode dans [`EVENTS_DATA.md`](EVENTS_DATA.md)) ; 264 après la troisième passe (20/11/2026) · [ ] Palier 2 · [ ] Palier 3
 
-### Données — Cinéma
+#### Cinéma
 Blockbusters, films d'animation, comédies françaises, sagas.
 - [x] Palier 1 : 76 films (17 blockbusters, 20 films d'animation, 19 comédies françaises, 20 épisodes de sagas), sortie nationale en France recoupée avec Wikidata (14/11/2026, PR [#6](https://github.com/Fugeekies/TimeFlies/pull/6), méthode dans [`EVENTS_DATA.md`](EVENTS_DATA.md)) ; 173 après la PR [#36](https://github.com/Fugeekies/TimeFlies/pull/36) (18/11/2026) ; 252 après la troisième passe (20/11/2026) · [ ] Palier 2 · [ ] Palier 3
 
-### Données — Musique
+#### Musique
 Morts d'icônes de la musique, divas, boys bands, albums de rap et de pop, tubes de l'été.
 - [x] Palier 1 : 78 événements (25 morts d'icônes, 12 albums pop, 12 albums de rap, 10 tubes de divas, 10 tubes de boys bands, 9 tubes de l'été), date de sortie originale pour les albums et les singles (15/11/2026, PR [#18](https://github.com/Fugeekies/TimeFlies/pull/18), méthode dans [`EVENTS_DATA.md`](EVENTS_DATA.md)) ; 171 après la PR [#36](https://github.com/Fugeekies/TimeFlies/pull/36) (18/11/2026), dates des albums et des morts relues dans le texte des articles ; 301 après la troisième passe (20/11/2026) · [ ] Palier 2 · [ ] Palier 3
 
-### Données — Sport
+#### Sport
 Stars du foot, victoires des Bleus, Jeux olympiques, records.
 - [x] Palier 1 : 38 événements (23 sommets de stars du foot : Ballons d'or et matchs, 2 victoires des Bleus en Coupe du monde, 5 Jeux olympiques en France, 8 records et exploits) (15/11/2026, PR [#19](https://github.com/Fugeekies/TimeFlies/pull/19), méthode dans [`EVENTS_DATA.md`](EVENTS_DATA.md)) ; 150 après la PR [#36](https://github.com/Fugeekies/TimeFlies/pull/36) (18/11/2026) : trois nouveaux types (titres mondiaux, Grand Chelem, Tour de France) et sans répétition (premier et dernier Ballon d'or d'un joueur, seulement le record du monde actuel de chaque discipline), 14 records actuels et 7 Ballons d'or, dont les Ballons d'or féminins ; 162 après la troisième passe (20/11/2026) · [ ] Palier 2 · [ ] Palier 3
 
-### Données — Jeux vidéo & tech
+#### Jeux vidéo & tech
 Consoles, jeux phénomènes, téléphones, réseaux sociaux, formats de musique.
 - [x] Palier 1 : 161 événements (7 consoles Nintendo, 5 PlayStation, 13 consoles portables, 114 jeux phénomènes, 14 réseaux sociaux, 9 formats de musique), sortie en France ou en Europe (18/11/2026, PR [#36](https://github.com/Fugeekies/TimeFlies/pull/36)). Aucun téléphone : pas de date française au jour près dans les articles ; 176 après la troisième passe (20/11/2026), 200 après les ajouts de logiciels, puis 207 après l'ajout de deux Sega, de la PSP et de quatre Xbox (14/12/2026) · [ ] Palier 2 · [ ] Palier 3
 
-### Données — Politique & histoire
+#### Politique & histoire
 Élections, acteurs devenus politiciens, grands événements, familles royales.
 - [x] Palier 1 : 172 événements (12 présidentielles françaises, 21 américaines, 7 acteurs devenus politiciens, 97 grands événements, 35 événements royaux) (18/11/2026, PR [#36](https://github.com/Fugeekies/TimeFlies/pull/36)) ; 207 après la troisième passe (20/11/2026) · [ ] Palier 2 · [ ] Palier 3
 
 ### Jalon — Cap des 5 000 événements
 - [ ] Mesurer le chargement et la mémoire sur un vrai téléphone, puis décider : rester en JSON ou passer à une base SQLite précompilée ([`ARCHITECTURE.md`](ARCHITECTURE.md), « Base d'événements »).
 - [ ] Décider comment tenir le rythme de saisie au-delà du palier 2 : à la main, ou import depuis Wikidata relu par PR.
-
-## Après la V1
-
-### Jalon 20 — Style Album
-Quatrième style d'affichage (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 1, « Album »). À mener après le jalon 19 (Polaroïd : le beau tirage), dont il reprend les décors de photo.
-- [x] Trancher les quatre points « À valider » de la spec (décisions du 27/12/2026) ; écrans sans maquette codés directement, à juger sur captures.
-- [x] `domain` et `data` : style `ALBUM`, gardé dans `settings.json`.
-- [x] Jetons clair et sombre, tirage dentelé, coins photo, étiquettes en relief ; `ContrastTest`.
-- [x] Aujourd'hui, « Quel âge ? », Équivalences, Réglages (quatrième aperçu) et premier lancement.
-- [x] Widget Android et fenêtre Windows.
-- [x] Textes et guide d'utilisation dans les cinq langues, capture du site.
 
 ### Jalon — Traductions et régions
 - [x] Interface en anglais, en plus du français de référence : fait au jalon 17, avec l'allemand, l'italien et l'espagnol.
@@ -111,6 +99,77 @@ Quatrième style d'affichage (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`](UI_
 - Partager un coup de vieux en image.
 
 ## Terminés
+
+### Jalon 20 — Style Album — 27/12/2026 · PR [#63](https://github.com/Fugeekies/TimeFlies/pull/63)
+Quatrième style d'affichage (décision du 27/12/2026, [`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 1, « Album »). À mener après le jalon 19 (Polaroïd : le beau tirage), dont il reprend les décors de photo.
+- [x] Trancher les quatre points « À valider » de la spec (décisions du 27/12/2026) ; écrans sans maquette codés directement, à juger sur captures.
+- [x] `domain` et `data` : style `ALBUM`, gardé dans `settings.json`.
+- [x] Jetons clair et sombre, tirage dentelé, coins photo, étiquettes en relief ; `ContrastTest`.
+- [x] Aujourd'hui, « Quel âge ? », Équivalences, Réglages (quatrième aperçu) et premier lancement.
+- [x] Widget Android et fenêtre Windows.
+- [x] Textes et guide d'utilisation dans les cinq langues, capture du site.
+
+### Jalon — Événements personnels — 19/11/2026 · PR [#39](https://github.com/Fugeekies/TimeFlies/pull/39)
+- [x] Réglages › Mes événements : ajouter, modifier et supprimer ses propres dates (titre, date au jour près), gardées dans `personal-events.json` à côté des réglages.
+- [x] Leurs anniversaires sur Aujourd'hui, le widget Android et la notification Windows ; première section et recherche de « Quel âge ? », hors du filtre Thèmes ; jamais dans Équivalences (décision du 19/11/2026).
+- [x] Type, nature et famille `personal`, avec leur dessin au trait (une maison avec un cœur) et leur couleur.
+- [x] Export et import d'un fichier JSON par le sélecteur de fichiers du système, pour changer de téléphone ou de PC, sans doublons ni effacement.
+- [x] Guide d'utilisation : section Mes événements dans les cinq langues ; benchmarks avec 100 événements personnels.
+
+### Jalon — Page de présentation — 19/11/2026 · PR [#38](https://github.com/Fugeekies/TimeFlies/pull/38)
+- [x] Page en anglais sur [fugeekies.github.io/TimeFlies](https://fugeekies.github.io/TimeFlies/), comme LMU-DeltaRacing : `site/` publié par `pages.yml`, favicon tiré d'`assets/icon/` (SVG et `.ico`), image d'aperçu 1280 × 640, `sitemap.xml`, polices servies par la page.
+- [x] Captures des vrais écrans rendues par `./gradlew :desktopApp:siteScreenshots` (Aujourd'hui dans les trois styles, « Quel âge ? », Équivalences, fenêtre Windows).
+
+### Jalon 17 — Interface traduite — 17/11/2026 · PR [#31](https://github.com/Fugeekies/TimeFlies/pull/31)
+Décision du 17/11/2026 : l'interface est traduite dans les langues du guide d'utilisation (anglais, allemand, italien, espagnol, en plus du français de référence) ; les titres des événements viendront dans une PR à part.
+- [x] Textes de l'interface dans `values-en`, `values-de`, `values-it` et `values-es` (tous les textes, panneau de débogage compris), avec les libellés du guide ; description du widget Android traduite aussi. `TranslationTest` : mêmes textes, mêmes paramètres, listes de même longueur.
+- [x] Dates dans l'ordre de chaque langue (« 2 November 2011 », « 2. November 2011 », « 2 de noviembre de 2011 », « 02.11.2011 ») : `DatePatterns` lu dans les ressources, `DateTextsTest`. Tampon de décennie du Polaroïd traduisible (« the 70s », « die 70er »).
+- [x] `domain` : `AppLanguage` (choix, sinon langue du système si proposée, sinon français), `Settings.language`, `UpdateSettings.setLanguage`. `data` : `settings.json` en version 8 (`language`). Tests.
+- [x] Réglages › Affichage › Langue : chaque langue écrite dans sa langue ; appliquée aussitôt à l'application (écran affiché et âges ajoutés gardés), au widget, à l'icône et à la notification Windows (`AppLocale`).
+- [x] Guide d'utilisation : la ligne Langue dans les cinq langues.
+
+### Jalon 16 — Jusqu'à quatre âges — 17/11/2026 · PR [#29](https://github.com/Fugeekies/TimeFlies/pull/29)
+Décisions du 17/11/2026 : « Quel âge ? » passe en deuxième position, devant Équivalences ; ton âge seul par défaut, et jusqu'à 3 autres âges à ajouter, chacun avec sa couleur, partagés par « Quel âge ? » et Équivalences et oubliés à la fermeture de l'application.
+- [x] Navigation : Aujourd'hui, Quel âge ?, Équivalences, Réglages.
+- [x] Bandeau des âges : ton âge, puis « + Ajouter un âge » (3 au plus, 15 ans au départ) ; toucher un âge le change ou le retire (« Retirer ») ; l'écart avec chacun. Quatre couleurs de pictogramme par style, vérifiées par `ContrastTest`.
+- [x] « Quel âge ? » : sur chaque ligne, les âges côte à côte sous le titre, dans l'ordre du bandeau.
+- [x] Équivalences : une carte par événement de l'utilisateur, avec l'équivalent de chaque âge ajouté côte à côte (« — » s'il n'y en a pas), colonnes compactes à partir de trois ; tri par tes événements, « Inverser » et « Modifier » disparaissent.
+- [x] `domain` : `GetEquivalences(userBirth, otherBirths, …)`, `Equivalence(user, others)`, `GetEventAges(event, births)`, `Generations.MAX_OTHER_PEOPLE`. `data` : `settings.json` en version 7, sans `otherAge` ni `equivalencesReversed`. Tests.
+- [x] Benchmark d'Équivalences avec trois âges ([rapport du 17/11/2026](benchmarks/performance-2026-11-17.md) : 0,8 ms sur la base réelle, 16 ms à 5 000 événements).
+
+### Jalon 15 — Style Éphéméride — 17/11/2026 · PR [#28](https://github.com/Fugeekies/TimeFlies/pull/28)
+La feuille du jour en page d'éphéméride, comme sur la maquette ([`maquettes/android/Today.png`](maquettes/android/Today.png)), troisième style après le Polaroïd et le VHS.
+- [x] Jetons du style Éphéméride, clair et sombre selon le thème du système ([`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 2) ; rouge clair assombri d'un cran (`#D3243B`) pour lire à 4,5:1 sur le fond ; police embarquée Big Shoulders Display (SIL OFL).
+- [x] Aujourd'hui : la page (anneaux de reliure, ligne de perforation, jour, grand chiffre rouge et « ans », titre, légende, puce « Chiffre rond », famille) ; cartes des listes à bordure fine avec l'âge en Big Shoulders Display, titres de section en petites capitales (`EphemerisSheet`).
+- [x] Animation : la feuille de la veille s'arrache vers le haut depuis la perforation, une fois par jour, comme le Polaroïd et le VHS.
+- [x] Autres écrans aux couleurs et polices de l'Éphéméride, sans changer leur mise en page.
+- [x] `domain` : `DisplayStyle.EPHEMERIS` (`"ephemeride"` dans `settings.json`, toujours en version 6). Tests.
+- [x] Éphéméride ajoutée au choix de Réglages › Affichage avec son aperçu ; les trois choix passent l'un sous l'autre sur un téléphone étroit.
+- [x] Widget Android en petite page blanche (sombre dans le thème sombre), nombre en Big Shoulders Display rouge.
+- [x] `ContrastTest` étendu aux jetons de l'Éphéméride, clairs et sombres, et au nombre du widget.
+
+### Jalon 14 — Style VHS — 17/11/2026 · PR [#27](https://github.com/Fugeekies/TimeFlies/pull/27)
+Décision du 17/11/2026 : le style VHS est avancé avant l'Éphéméride, comme sur la maquette ([`maquettes/android/TodayVhs.png`](maquettes/android/TodayVhs.png)).
+- [x] Jetons du style VHS, toujours sombre ([`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 1, 2 et 5) ; polices embarquées Bungee, VT323 (SIL OFL) et Permanent Marker (Apache 2.0). `StyleTokens` porte les polices de chaque rôle (`accent`, `section`, `handwriting`), les écrans ne connaissent plus le Caveat.
+- [x] Aujourd'hui : la cassette (« ● REC », compteur de bande qui défile une fois par jour, bobines) et son étiquette inclinée à lignes de balayage ; en-tête « TIMEFLIES » et « ▶ PLAY » ; cartes des listes avec l'âge en Bungee, titres de section « » BIENTÔT… » (`VhsTape`).
+- [x] Autres écrans aux couleurs et polices du VHS (âges, écarts, titres), sans changer leur mise en page ; sur Android, icônes des barres système claires en VHS même quand le système est clair.
+- [x] `domain` : `DisplayStyle`, `Settings.displayStyle`, `UpdateSettings.setDisplayStyle`. `data` : `settings.json` en version 6 (`style`, valeur inconnue lue comme Polaroïd). Tests.
+- [x] Choix du style dans Réglages › Affichage (Polaroïd par défaut), avec un aperçu de chaque feuille dans ses propres couleurs (`StylePicker`).
+- [x] Widget Android aux couleurs du style choisi (étiquette blanche et nombre en Bungee magenta), recalculé quand le style change.
+- [x] `ContrastTest` étendu aux jetons et aux ornements du VHS.
+
+### Jalon — Base d'événements rangée et filtre — 16/11/2026 · PR [#26](https://github.com/Fugeekies/TimeFlies/pull/26)
+- [x] Décision du 16/11/2026 : base sortie du code, `assets/events/<famille>/<type>/<origine>[/<sous-catégorie>].json` ; un pays par fichier, `international` pour les très gros événements mixtes ; sous-catégories : genre des morts d'icônes, discipline des records ([`EVENTS_DATA.md`](EVENTS_DATA.md), « Fichiers et stockage »).
+- [x] 192 événements classés en 52 fichiers ; le type vient du dossier ; validation du chemin (`EventGroup`).
+- [x] Filtre appliqué partout : arbre de Réglages › Événements, pastilles thèmes et origines au premier lancement, `settings.json` en version 5.
+
+### Jalon — Optimisations, instance unique et nouvelles versions — 16/11/2026 · PR [#25](https://github.com/Fugeekies/TimeFlies/pull/25)
+Issu de l'analyse du 16/11/2026 (corrections dans la PR [#24](https://github.com/Fugeekies/TimeFlies/pull/24)).
+- [x] APK de release réduite par R8 : 2,7 Mo au lieu de 11 Mo, vérifiée sur l'émulateur (écrans, réglages, widget, tâche de minuit).
+- [x] Widget recalculé seulement quand la naissance, la région ou le premier lancement changent.
+- [x] Mémoire de l'application Windows mesurée (≈ 140 Mo fenêtre cachée, venant du rendu natif de Compose) : ni limite de tas ni fenêtre détruite ne font gagner assez, rien n'est changé.
+- [x] Décision du 16/11/2026 : une seule instance sur Windows, un second lancement ramène la fenêtre (`SingleInstance`).
+- [x] Décision du 16/11/2026 : recherche des nouvelles versions sur GitHub, une fois par jour au plus, bandeau sur Aujourd'hui, désactivable dans Réglages › À propos (`ReleaseUpdates`, `GitHubReleases`, `settings.json` en version 4).
 
 ### Jalon 13 — Releases — 16/11/2026 · PR [#22](https://github.com/Fugeekies/TimeFlies/pull/22)
 Après une bonne version en débogage sur PC (releases à la fin, décision du 14/11/2026).
@@ -207,64 +266,3 @@ Décrire l'application avant de coder.
 - [x] Questions ouvertes tranchées (13/11/2026) ; maquettes Android et Windows (`docs/maquettes/`) ; style Polaroïd en V1.
 - [x] Clean Architecture, événements en JSON jusqu'à 5 000, guide de débogage (14/11/2026).
 - [x] Feuille de route : jalons courts, données par thème, releases à la fin (14/11/2026).
-### Jalon — Optimisations, instance unique et nouvelles versions — 16/11/2026 · PR [#25](https://github.com/Fugeekies/TimeFlies/pull/25)
-Issu de l'analyse du 16/11/2026 (corrections dans la PR [#24](https://github.com/Fugeekies/TimeFlies/pull/24)).
-- [x] APK de release réduite par R8 : 2,7 Mo au lieu de 11 Mo, vérifiée sur l'émulateur (écrans, réglages, widget, tâche de minuit).
-- [x] Widget recalculé seulement quand la naissance, la région ou le premier lancement changent.
-- [x] Mémoire de l'application Windows mesurée (≈ 140 Mo fenêtre cachée, venant du rendu natif de Compose) : ni limite de tas ni fenêtre détruite ne font gagner assez, rien n'est changé.
-- [x] Décision du 16/11/2026 : une seule instance sur Windows, un second lancement ramène la fenêtre (`SingleInstance`).
-- [x] Décision du 16/11/2026 : recherche des nouvelles versions sur GitHub, une fois par jour au plus, bandeau sur Aujourd'hui, désactivable dans Réglages › À propos (`ReleaseUpdates`, `GitHubReleases`, `settings.json` en version 4).
-
-### Jalon — Base d'événements rangée et filtre — 16/11/2026 · PR [#26](https://github.com/Fugeekies/TimeFlies/pull/26)
-- [x] Décision du 16/11/2026 : base sortie du code, `assets/events/<famille>/<type>/<origine>[/<sous-catégorie>].json` ; un pays par fichier, `international` pour les très gros événements mixtes ; sous-catégories : genre des morts d'icônes, discipline des records ([`EVENTS_DATA.md`](EVENTS_DATA.md), « Fichiers et stockage »).
-- [x] 192 événements classés en 52 fichiers ; le type vient du dossier ; validation du chemin (`EventGroup`).
-- [x] Filtre appliqué partout : arbre de Réglages › Événements, pastilles thèmes et origines au premier lancement, `settings.json` en version 5.
-
-### Jalon 14 — Style VHS — 17/11/2026 · PR [#27](https://github.com/Fugeekies/TimeFlies/pull/27)
-Décision du 17/11/2026 : le style VHS est avancé avant l'Éphéméride, comme sur la maquette ([`maquettes/android/TodayVhs.png`](maquettes/android/TodayVhs.png)).
-- [x] Jetons du style VHS, toujours sombre ([`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 1, 2 et 5) ; polices embarquées Bungee, VT323 (SIL OFL) et Permanent Marker (Apache 2.0). `StyleTokens` porte les polices de chaque rôle (`accent`, `section`, `handwriting`), les écrans ne connaissent plus le Caveat.
-- [x] Aujourd'hui : la cassette (« ● REC », compteur de bande qui défile une fois par jour, bobines) et son étiquette inclinée à lignes de balayage ; en-tête « TIMEFLIES » et « ▶ PLAY » ; cartes des listes avec l'âge en Bungee, titres de section « » BIENTÔT… » (`VhsTape`).
-- [x] Autres écrans aux couleurs et polices du VHS (âges, écarts, titres), sans changer leur mise en page ; sur Android, icônes des barres système claires en VHS même quand le système est clair.
-- [x] `domain` : `DisplayStyle`, `Settings.displayStyle`, `UpdateSettings.setDisplayStyle`. `data` : `settings.json` en version 6 (`style`, valeur inconnue lue comme Polaroïd). Tests.
-- [x] Choix du style dans Réglages › Affichage (Polaroïd par défaut), avec un aperçu de chaque feuille dans ses propres couleurs (`StylePicker`).
-- [x] Widget Android aux couleurs du style choisi (étiquette blanche et nombre en Bungee magenta), recalculé quand le style change.
-- [x] `ContrastTest` étendu aux jetons et aux ornements du VHS.
-
-### Jalon 15 — Style Éphéméride — 17/11/2026 · PR [#28](https://github.com/Fugeekies/TimeFlies/pull/28)
-La feuille du jour en page d'éphéméride, comme sur la maquette ([`maquettes/android/Today.png`](maquettes/android/Today.png)), troisième style après le Polaroïd et le VHS.
-- [x] Jetons du style Éphéméride, clair et sombre selon le thème du système ([`UI_DESIGN_SPEC.md`](UI_DESIGN_SPEC.md) § 2) ; rouge clair assombri d'un cran (`#D3243B`) pour lire à 4,5:1 sur le fond ; police embarquée Big Shoulders Display (SIL OFL).
-- [x] Aujourd'hui : la page (anneaux de reliure, ligne de perforation, jour, grand chiffre rouge et « ans », titre, légende, puce « Chiffre rond », famille) ; cartes des listes à bordure fine avec l'âge en Big Shoulders Display, titres de section en petites capitales (`EphemerisSheet`).
-- [x] Animation : la feuille de la veille s'arrache vers le haut depuis la perforation, une fois par jour, comme le Polaroïd et le VHS.
-- [x] Autres écrans aux couleurs et polices de l'Éphéméride, sans changer leur mise en page.
-- [x] `domain` : `DisplayStyle.EPHEMERIS` (`"ephemeride"` dans `settings.json`, toujours en version 6). Tests.
-- [x] Éphéméride ajoutée au choix de Réglages › Affichage avec son aperçu ; les trois choix passent l'un sous l'autre sur un téléphone étroit.
-- [x] Widget Android en petite page blanche (sombre dans le thème sombre), nombre en Big Shoulders Display rouge.
-- [x] `ContrastTest` étendu aux jetons de l'Éphéméride, clairs et sombres, et au nombre du widget.
-
-### Jalon 16 — Jusqu'à quatre âges — 17/11/2026 · PR [#29](https://github.com/Fugeekies/TimeFlies/pull/29)
-Décisions du 17/11/2026 : « Quel âge ? » passe en deuxième position, devant Équivalences ; ton âge seul par défaut, et jusqu'à 3 autres âges à ajouter, chacun avec sa couleur, partagés par « Quel âge ? » et Équivalences et oubliés à la fermeture de l'application.
-- [x] Navigation : Aujourd'hui, Quel âge ?, Équivalences, Réglages.
-- [x] Bandeau des âges : ton âge, puis « + Ajouter un âge » (3 au plus, 15 ans au départ) ; toucher un âge le change ou le retire (« Retirer ») ; l'écart avec chacun. Quatre couleurs de pictogramme par style, vérifiées par `ContrastTest`.
-- [x] « Quel âge ? » : sur chaque ligne, les âges côte à côte sous le titre, dans l'ordre du bandeau.
-- [x] Équivalences : une carte par événement de l'utilisateur, avec l'équivalent de chaque âge ajouté côte à côte (« — » s'il n'y en a pas), colonnes compactes à partir de trois ; tri par tes événements, « Inverser » et « Modifier » disparaissent.
-- [x] `domain` : `GetEquivalences(userBirth, otherBirths, …)`, `Equivalence(user, others)`, `GetEventAges(event, births)`, `Generations.MAX_OTHER_PEOPLE`. `data` : `settings.json` en version 7, sans `otherAge` ni `equivalencesReversed`. Tests.
-- [x] Benchmark d'Équivalences avec trois âges ([rapport du 17/11/2026](benchmarks/performance-2026-11-17.md) : 0,8 ms sur la base réelle, 16 ms à 5 000 événements).
-
-### Jalon 17 — Interface traduite — 17/11/2026 · PR [#31](https://github.com/Fugeekies/TimeFlies/pull/31)
-Décision du 17/11/2026 : l'interface est traduite dans les langues du guide d'utilisation (anglais, allemand, italien, espagnol, en plus du français de référence) ; les titres des événements viendront dans une PR à part.
-- [x] Textes de l'interface dans `values-en`, `values-de`, `values-it` et `values-es` (tous les textes, panneau de débogage compris), avec les libellés du guide ; description du widget Android traduite aussi. `TranslationTest` : mêmes textes, mêmes paramètres, listes de même longueur.
-- [x] Dates dans l'ordre de chaque langue (« 2 November 2011 », « 2. November 2011 », « 2 de noviembre de 2011 », « 02.11.2011 ») : `DatePatterns` lu dans les ressources, `DateTextsTest`. Tampon de décennie du Polaroïd traduisible (« the 70s », « die 70er »).
-- [x] `domain` : `AppLanguage` (choix, sinon langue du système si proposée, sinon français), `Settings.language`, `UpdateSettings.setLanguage`. `data` : `settings.json` en version 8 (`language`). Tests.
-- [x] Réglages › Affichage › Langue : chaque langue écrite dans sa langue ; appliquée aussitôt à l'application (écran affiché et âges ajoutés gardés), au widget, à l'icône et à la notification Windows (`AppLocale`).
-- [x] Guide d'utilisation : la ligne Langue dans les cinq langues.
-
-### Page de présentation — 19/11/2026 · PR [#38](https://github.com/Fugeekies/TimeFlies/pull/38)
-- [x] Page en anglais sur [fugeekies.github.io/TimeFlies](https://fugeekies.github.io/TimeFlies/), comme LMU-DeltaRacing : `site/` publié par `pages.yml`, favicon tiré d'`assets/icon/` (SVG et `.ico`), image d'aperçu 1280 × 640, `sitemap.xml`, polices servies par la page.
-- [x] Captures des vrais écrans rendues par `./gradlew :desktopApp:siteScreenshots` (Aujourd'hui dans les trois styles, « Quel âge ? », Équivalences, fenêtre Windows).
-
-### Événements personnels — 19/11/2026
-- [x] Réglages › Mes événements : ajouter, modifier et supprimer ses propres dates (titre, date au jour près), gardées dans `personal-events.json` à côté des réglages.
-- [x] Leurs anniversaires sur Aujourd'hui, le widget Android et la notification Windows ; première section et recherche de « Quel âge ? », hors du filtre Thèmes ; jamais dans Équivalences (décision du 19/11/2026).
-- [x] Type, nature et famille `personal`, avec leur dessin au trait (une maison avec un cœur) et leur couleur.
-- [x] Export et import d'un fichier JSON par le sélecteur de fichiers du système, pour changer de téléphone ou de PC, sans doublons ni effacement.
-- [x] Guide d'utilisation : section Mes événements dans les cinq langues ; benchmarks avec 100 événements personnels.
