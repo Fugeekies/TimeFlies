@@ -12,11 +12,12 @@ dependencies {
     testImplementation(projects.domain)
     testImplementation(projects.data)
     testImplementation(libs.kotlinx.coroutines.core)
+    testImplementation(libs.kotlinx.serialization.json)
     testImplementation(kotlin("test"))
 }
 
 val eventsDir = rootProject.layout.projectDirectory.dir("assets/events")
-val reportFile = layout.buildDirectory.file("reports/benchmarks/performance-report.md")
+val measuresFile = layout.buildDirectory.file("reports/benchmarks/mesures.json")
 
 // The regular test task stays empty so that `check` does not run the benchmarks.
 tasks.test {
@@ -24,13 +25,13 @@ tasks.test {
 }
 
 tasks.register<Test>("benchmark") {
-    description = "Runs the performance benchmarks and writes build/reports/benchmarks/performance-report.md."
+    description = "Runs the performance benchmarks and writes build/reports/benchmarks/mesures.json."
     group = "verification"
     testClassesDirs = sourceSets.test.get().output.classesDirs
     classpath = sourceSets.test.get().runtimeClasspath
     useJUnit()
     systemProperty("timeflies.eventsDir", eventsDir.asFile.absolutePath)
-    systemProperty("timeflies.benchmarkReport", reportFile.get().asFile.absolutePath)
+    systemProperty("timeflies.benchmarkMeasures", measuresFile.get().asFile.absolutePath)
     // Same heap on every machine, so results stay comparable.
     maxHeapSize = "1g"
     outputs.upToDateWhen { false }
