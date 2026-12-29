@@ -178,7 +178,7 @@ Kermit : Logcat sur Android ; console et fichier `%APPDATA%\TimeFlies\logs\` sur
 ## Distribution
 
 - **`ci.yml`** (en place depuis le 14/11/2026), sur chaque PR prête (pas en brouillon) et sur `main`, deux jobs sur Ubuntu avec un JDK 21 :
-  - « Tests et compilation » : `./gradlew check` (tests de `domain` et `data`, dont la validation de la base), puis compilation de `desktopApp` et de l'APK de débogage (installe la plateforme Android 37) ;
+  - « Tests et compilation » : `./gradlew check` (tests de `domain` et `data`, dont la validation de la base), puis compilation de `desktopApp` et de l'APK de débogage (installe la plateforme Android 37.1) ;
   - « Benchmarks » : `./gradlew :benchmarks:benchmark`, puis l'action commune `benchmark-report` de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/actions/benchmark-report) : rapport dans le résumé du run et en artefact (décision du 28/12/2026).
 - **Benchmarks** (`benchmarks/`, module JVM, hors de `check`) : chargement complet de la base, requêtes de l'`EventRepository`, calcul de chaque page (Aujourd'hui pour l'instant), sur les fichiers réels et sur des jeux synthétiques de 500 à 10 000 événements. Purement informatifs : aucun seuil ne fait échouer la CI. Ils serviront à la décision des 5 000 événements.
 - **`release.yml`** (jalon 13, décision du 16/11/2026 : même méthode que LMU-DeltaRacing, sans WiX), **lancé à la main** depuis l'onglet Actions, sur `main`, avec le type de version (Majeur, Mineur, Patch) :

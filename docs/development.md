@@ -9,7 +9,7 @@
   ```properties
   org.gradle.java.installations.paths=C:/chemin/vers/jdk-21
   ```
-- **SDK Android** avec la plateforme **37** (`platforms;android-37.0`), exigée par Compose Multiplatform 1.12. Son chemin va dans `local.properties`, à la racine, jamais commité :
+- **SDK Android** avec la plateforme **37.1** (`platforms;android-37.1`), exigée par Compose Multiplatform 1.13. Son chemin va dans `local.properties`, à la racine, jamais commité :
 
   ```properties
   sdk.dir=C\:/chemin/vers/android-sdk

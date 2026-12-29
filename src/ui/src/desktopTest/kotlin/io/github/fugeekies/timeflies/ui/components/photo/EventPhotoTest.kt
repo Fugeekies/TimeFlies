@@ -1,5 +1,6 @@
 package io.github.fugeekies.timeflies.ui.components.photo
 
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
@@ -9,12 +10,14 @@ import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import io.github.fugeekies.timeflies.domain.model.EventType
 import io.github.fugeekies.timeflies.domain.model.Family
 import io.github.fugeekies.timeflies.ui.theme.contrastRatio
 import kotlin.math.abs
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -24,6 +27,11 @@ class EventPhotoTest {
 
     private val width = 284
     private val height = 244
+
+    /** Compose 1.13 only registers its drawing engine when it opens a window: these tests paint without one. */
+    @OptIn(InternalComposeUiApi::class)
+    @BeforeTest
+    fun registerDrawingEngine() = registerSkikoComposeImplementation()
 
     private fun paint(width: Int = this.width, height: Int = this.height, block: DrawScope.() -> Unit): PixelMap {
         val image = ImageBitmap(width, height)

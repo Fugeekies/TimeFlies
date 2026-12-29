@@ -30,9 +30,9 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6.5.0
 
-      # Compose Multiplatform 1.12 needs the Android 37 platform (docs/development.md).
-      - name: Plateforme Android 37
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" > /dev/null
+      # Compose Multiplatform 1.13 needs the Android 37.1 platform (docs/development.md).
+      - name: Plateforme Android 37.1
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" > /dev/null
 
       - name: Tests (dont la validation des fichiers d'événements)
         run: ./gradlew check --console=plain

@@ -72,8 +72,8 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6.5.0
 
-      - name: Plateforme Android 37
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" > /dev/null
+      - name: Plateforme Android 37.1
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" > /dev/null
 
       # A release never ships with a red test.
       - name: Tests (dont la validation des fichiers d'événements)
