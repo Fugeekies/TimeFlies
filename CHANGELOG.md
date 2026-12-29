@@ -51,6 +51,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Changed
 
+- Dépendances mises à jour : Compose Multiplatform et Material 3 1.13.0, kotlinx-datetime 0.9.1, Kermit 2.2.1 et Gradle 9.9.4. L'application Android se compile maintenant avec la plateforme 37.1, exigée par Compose 1.13 ; les versions d'Android prises en charge ne changent pas.
 - Dependabot propose une fois par mois les mises à jour des actions GitHub et des paquets Gradle, une semaine après leur sortie. Les mises à jour mineures et les correctifs Gradle sont fusionnés automatiquement quand les contrôles obligatoires sont verts ; le reste se fusionne à la main.
 - Code de l'interface rangé par rôle : `ui/screens/` (un dossier par écran), `ui/styles/` (un par style) et `ui/components/` (partagé). Les écrans ne changent pas.
 - Dossiers de compilation rangés selon la structure commune : benchmarks dans `benchmarks/`, installeur Windows dans `packaging/windows/`, règles Gradle communes aux modules dans `build-logic/`, et un `.editorconfig`. L'application et l'installeur ne changent pas.

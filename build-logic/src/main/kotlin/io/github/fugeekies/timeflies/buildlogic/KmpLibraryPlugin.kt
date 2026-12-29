@@ -16,7 +16,9 @@ class KmpLibraryPlugin : Plugin<Project> {
             jvmToolchain(version("jvm"))
             targets.withType(KotlinMultiplatformAndroidLibraryTarget::class.java).configureEach {
                 namespace = "io.github.fugeekies.timeflies.${project.name}"
-                compileSdk = version("android-compileSdk")
+                compileSdk {
+                    version = release(version("android-compileSdk")) { minorApiLevel = version("android-compileSdkMinor") }
+                }
                 minSdk = version("android-minSdk")
             }
             jvm("desktop")
