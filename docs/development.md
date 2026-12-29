@@ -17,6 +17,7 @@
 - Gradle n'est pas à installer : le wrapper (`gradlew`) télécharge la bonne version.
 - **Pendant le développement** : tout se compile et se lance en local, en débogage, depuis l'IDE ou Gradle.
 - **CI** : chaque PR prête (pas en brouillon) lance les tests, la compilation des deux applications et les benchmarks sur GitHub Actions (`.github/workflows/ci.yml`).
+- **Dépendances** : Dependabot vérifie chaque mois les actions GitHub et les paquets Gradle (`.github/dependabot.yml`), et ne propose une nouvelle version qu'après 7 jours, sauf un correctif de sécurité. Les mises à jour mineures et les correctifs des paquets Gradle sont fusionnés automatiquement quand les contrôles obligatoires de `main` sont verts (`.github/workflows/dependabot-merge.yml`, workflow commun de [CI-Tools](https://github.com/Fugeekies/CI-Tools#dependabot-mergeyml), décision du 29/12/2026). Les mises à jour majeures et celles des actions GitHub se fusionnent à la main. Pour mettre une de ces PR à jour avec `main`, commenter `@dependabot rebase`, pas « Update branch ».
 - **Publier une version** : workflow « Release » lancé à la main, qui produit l'APK et l'installeur Windows (voir « Releases » plus bas et [`architecture.md`](architecture.md), « Distribution »).
 - **Développer et déboguer** : un IDE en local. **Android Studio** (gratuit) est recommandé : il gère Kotlin Multiplatform, l'émulateur, Logcat et la cible PC. IntelliJ IDEA convient aussi.
 
