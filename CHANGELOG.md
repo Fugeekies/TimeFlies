@@ -11,6 +11,9 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Added
 
+- Quatre nouveaux types et un thème **Livres & manga** : livre ou manga phénomène (22 événements), victoire à l'Eurovision (25), jouet culte (6) et conquête spatiale (26, dont 6 venus des « Grands événements »).
+- Téléphones cultes : 8 premiers événements pour le type resté vide (Bi-Bop, Nokia 3310, iPhone, Pixel…).
+
 - Style d'affichage **Album** (jalon 20), au choix dans Réglages › Affichage, le Polaroïd restant celui par défaut : page d'album en papier noir ou vert sauge selon le thème, vieux tirages dentelés dans leurs coins photo, nombres d'années au crayon et étiquettes rouges, sur tous les écrans et le widget Android. Anniversaires en deux colonnes, jusqu'à 4 photos sur une ligne dans Équivalences, une seule colonne aux grandes tailles de police ; la photo du jour glisse dans ses coins une fois par jour.
 - Type « Mort d'une personnalité » : 33 morts et assassinats sortent des « Grands événements », dates inchangées. Dans Équivalences, une mort a toujours une autre mort en face ; un pays décoché dans Réglages › Événements le reste pour le nouveau type.
 - 89 journées internationales de plus (141 en tout), une par jour au plus, proclamées par l'ONU ou ses agences, et quelques journées européennes les jours restés libres ; dates lues dans Wikidata ou Wikipédia, noms dans les cinq langues.

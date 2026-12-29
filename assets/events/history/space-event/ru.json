@@ -1,0 +1,92 @@
+[
+  {
+    "id": "history-spoutnik-1-1957",
+    "date": "1957-10-04",
+    "title": {
+      "fr": "Lancement de Spoutnik 1, premier satellite artificiel",
+      "en": "Launch of Sputnik 1, the first artificial satellite",
+      "de": "Start von Sputnik 1, dem ersten künstlichen Satelliten",
+      "it": "Lancio dello Sputnik 1, primo satellite artificiale",
+      "es": "Lanzamiento del Sputnik 1, primer satélite artificial"
+    },
+    "kind": "history",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Spoutnik_1",
+    "note": "Date du lancement selon l'infobox. Wikidata Q80811 : pas de date."
+  },
+  {
+    "id": "espace-spoutnik-2-laika-1957",
+    "date": "1957-11-03",
+    "title": {
+      "fr": "Laïka, premier animal en orbite (Spoutnik 2)",
+      "en": "Laika, the first animal in orbit (Sputnik 2)",
+      "de": "Laika, das erste Tier in der Umlaufbahn (Sputnik 2)",
+      "it": "Laika, il primo animale in orbita (Sputnik 2)",
+      "es": "Laika, el primer animal en órbita (Sputnik 2)"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Spoutnik_2",
+    "note": "Date de l'article. Wikidata : même date."
+  },
+  {
+    "id": "history-vol-de-gagarine-1961",
+    "date": "1961-04-12",
+    "title": {
+      "fr": "Youri Gagarine, premier homme dans l'espace (Vostok 1)",
+      "en": "Yuri Gagarin, first man in space (Vostok 1)",
+      "de": "Juri Gagarin, erster Mensch im All (Wostok 1)",
+      "it": "Jurij Gagarin, primo uomo nello spazio (Vostok 1)",
+      "es": "Yuri Gagarin, primer hombre en el espacio (Vostok 1)"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Vostok_1",
+    "note": "Date du lancement selon l'infobox. Wikidata Q182524 : pas de date."
+  },
+  {
+    "id": "espace-terechkova-1963",
+    "date": "1963-06-16",
+    "title": {
+      "fr": "Valentina Terechkova, première femme dans l'espace",
+      "en": "Valentina Tereshkova, the first woman in space",
+      "de": "Walentina Tereschkowa, die erste Frau im Weltraum",
+      "it": "Valentina Tereshkova, la prima donna nello spazio",
+      "es": "Valentina Tereshkova, la primera mujer en el espacio"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Vostok_6",
+    "note": "Date de l'article. Wikidata : même date."
+  },
+  {
+    "id": "espace-leonov-1965",
+    "date": "1965-03-18",
+    "title": {
+      "fr": "Première sortie dans l'espace (Alexeï Leonov)",
+      "en": "First spacewalk (Alexei Leonov)",
+      "de": "Erster Weltraumausstieg (Alexei Leonow)",
+      "it": "Prima passeggiata spaziale (Aleksej Leonov)",
+      "es": "Primer paseo espacial (Alekséi Leónov)"
+    },
+    "kind": "history",
+    "importance": 1,
+    "source": "https://fr.wikipedia.org/wiki/Voskhod_2",
+    "note": "Date de l'article. Wikidata : même date."
+  },
+  {
+    "id": "espace-iss-zarya-1998",
+    "date": "1998-11-20",
+    "title": {
+      "fr": "Premier module de la Station spatiale internationale",
+      "en": "First module of the International Space Station",
+      "de": "Erstes Modul der Internationalen Raumstation",
+      "it": "Primo modulo della Stazione Spaziale Internazionale",
+      "es": "Primer módulo de la Estación Espacial Internacional"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Zarya_(Station_spatiale_internationale)",
+    "note": "Date de l'article. Wikidata : même date."
+  }
+]

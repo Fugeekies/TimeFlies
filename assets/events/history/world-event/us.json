@@ -45,36 +45,6 @@
     "note": "Date du discours selon le texte de l'article. Wikidata Q192341 : même date."
   },
   {
-    "id": "history-apollo-11-alunissage-1969",
-    "date": "1969-07-20",
-    "title": {
-      "fr": "Apollo 11 se pose sur la Lune",
-      "en": "Apollo 11 lands on the Moon",
-      "de": "Apollo 11 landet auf dem Mond",
-      "it": "L'Apollo 11 atterra sulla Luna",
-      "es": "El Apolo 11 aluniza"
-    },
-    "kind": "history",
-    "importance": 3,
-    "source": "https://fr.wikipedia.org/wiki/Apollo_11",
-    "note": "Date de l'alunissage selon l'infobox (le soir du 20 juillet, heure de Paris). Wikidata Q43653 : pas de date pour l'alunissage."
-  },
-  {
-    "id": "history-lancement-d-apollo-13-1970",
-    "date": "1970-04-11",
-    "title": {
-      "fr": "Lancement d'Apollo 13",
-      "en": "Launch of Apollo 13",
-      "de": "Start von Apollo 13",
-      "it": "Lancio dell'Apollo 13",
-      "es": "Lanzamiento del Apolo 13"
-    },
-    "kind": "history",
-    "importance": 2,
-    "source": "https://fr.wikipedia.org/wiki/Apollo_13",
-    "note": "Date du lancement selon l'infobox. Wikidata Q182252 : pas de date."
-  },
-  {
     "id": "history-eruption-du-mont-saint-helens-1980",
     "date": "1980-05-18",
     "title": {
@@ -88,21 +58,6 @@
     "importance": 1,
     "source": "https://fr.wikipedia.org/wiki/Éruption_du_mont_Saint_Helens_en_1980",
     "note": "Date selon l'infobox. Wikidata Q778218 : même date (début)."
-  },
-  {
-    "id": "history-accident-de-challenger-1986",
-    "date": "1986-01-28",
-    "title": {
-      "fr": "Explosion de la navette spatiale Challenger",
-      "en": "Space Shuttle Challenger disaster",
-      "de": "Challenger-Katastrophe",
-      "it": "Disastro dello Space Shuttle Challenger",
-      "es": "Accidente del transbordador espacial Challenger"
-    },
-    "kind": "history",
-    "importance": 2,
-    "source": "https://fr.wikipedia.org/wiki/Accident_de_la_navette_spatiale_Challenger",
-    "note": "Date selon l'infobox. Wikidata Q858145 : même date."
   },
   {
     "id": "history-fusillade-de-columbine-1999",
@@ -133,21 +88,6 @@
     "importance": 3,
     "source": "https://fr.wikipedia.org/wiki/Attentats_du_11_septembre_2001",
     "note": "Date selon l'infobox. Wikidata Q10806 : même date."
-  },
-  {
-    "id": "history-desintegration-de-columbia-2003",
-    "date": "2003-02-01",
-    "title": {
-      "fr": "Désintégration de la navette spatiale Columbia",
-      "en": "Space Shuttle Columbia disaster",
-      "de": "Columbia-Katastrophe",
-      "it": "Disastro dello Space Shuttle Columbia",
-      "es": "Accidente del transbordador espacial Columbia"
-    },
-    "kind": "history",
-    "importance": 1,
-    "source": "https://fr.wikipedia.org/wiki/Accident_de_la_navette_spatiale_Columbia",
-    "note": "Date selon l'infobox. Wikidata Q580867 : même date."
   },
   {
     "id": "history-assaut-du-capitole-2021",

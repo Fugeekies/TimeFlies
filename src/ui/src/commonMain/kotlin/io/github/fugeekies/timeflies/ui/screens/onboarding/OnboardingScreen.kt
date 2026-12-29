@@ -171,6 +171,7 @@ private val Family.printType: EventType
         Family.SERIES_TV -> EventType.SITCOM_HIT
         Family.CINEMA -> EventType.BLOCKBUSTER
         Family.MUSIC -> EventType.DIVA_HIT
+        Family.BOOKS -> EventType.BOOK_RELEASE
         Family.SPORT -> EventType.WORLD_CUP_WIN_FRANCE
         Family.GAMES_TECH -> EventType.NINTENDO_CONSOLE
         Family.HISTORY -> EventType.WORLD_EVENT

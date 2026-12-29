@@ -1,0 +1,17 @@
+[
+  {
+    "id": "livre-millenium-2006",
+    "date": "2006-06-09",
+    "title": {
+      "fr": "Les Hommes qui n'aimaient pas les femmes",
+      "en": "The Girl with the Dragon Tattoo",
+      "de": "Verblendung",
+      "it": "Uomini che odiano le donne",
+      "es": "Los hombres que no amaban a las mujeres"
+    },
+    "kind": "book-release",
+    "importance": 1,
+    "source": "https://fr.wikipedia.org/wiki/Les_Hommes_qui_n%27aimaient_pas_les_femmes",
+    "note": "Parution française selon l'article."
+  }
+]

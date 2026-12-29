@@ -10,6 +10,7 @@ enum class Family(val id: String) {
     SERIES_TV("series"),
     CINEMA("cinema"),
     MUSIC("music"),
+    BOOKS("books"),
     SPORT("sport"),
     GAMES_TECH("games-tech"),
     HISTORY("history"),

@@ -56,6 +56,7 @@ La nature donne le libellé sous le titre de l'événement (« Sortie au cinéma
 | `death` | Mort |
 | `product-launch` | Sortie |
 | `game-release` | Sortie du jeu |
+| `book-release` | Parution |
 | `sport` | Victoire |
 | `history` | Événement |
 | `election` | Élection |
@@ -70,10 +71,11 @@ Catalogue initial, à compléter pendant la saisie de la base :
 |---|---|
 | Séries & télé | `sitcom-hit` (sitcom culte), `drama-series-hit` (série dramatique culte), `french-series-hit`, `reality-tv` (téléréalité), `kids-tv-show` (émission jeunesse), `cartoon-on-tv` (dessin animé culte à la télé) |
 | Cinéma | `blockbuster`, `animated-feature` (film d'animation familial), `french-comedy-hit`, `saga-episode` (épisode d'une saga culte) |
-| Musique | `music-icon-death` (mort d'une icône de la musique, tous genres), `diva-hit`, `boy-band-hit`, `rap-album-hit`, `summer-hit` (tube de l'été), `pop-album-hit` |
+| Musique | `music-icon-death` (mort d'une icône de la musique, tous genres), `diva-hit`, `boy-band-hit`, `rap-album-hit`, `summer-hit` (tube de l'été), `pop-album-hit`, `eurovision-win` (victoire à l'Eurovision) |
+| Livres & manga | `book-release` (livre ou manga phénomène) |
 | Sport | `football-star-peak` (sommet d'une star du foot), `world-cup-win-france`, `olympics-in-france`, `sports-record`, `world-cup-win` (titre mondial des autres nations : football, football féminin, rugby), `tennis-grand-slam` (titre du Grand Chelem en simple), `tour-de-france-win` (victoire au Tour de France) |
-| Jeux vidéo & tech | `nintendo-console`, `playstation-console`, `xbox-console`, `sega-console`, `handheld-console`, `video-game-phenomenon`, `phone-launch`, `social-network-launch`, `software-launch` (logiciels, applications et services web), `music-format` (cassette, CD, MP3, streaming) |
-| Politique & histoire | `french-president-elected`, `us-president-elected`, `actor-turned-politician`, `world-event`, `public-figure-death` (mort d'une personnalité, décision du 27/12/2026), `royal-event` |
+| Jeux vidéo & tech | `nintendo-console`, `playstation-console`, `xbox-console`, `sega-console`, `handheld-console`, `video-game-phenomenon`, `phone-launch`, `social-network-launch`, `software-launch` (logiciels, applications et services web), `music-format` (cassette, CD, MP3, streaming), `toy-launch` (jouet culte) |
+| Politique & histoire | `french-president-elected`, `us-president-elected`, `actor-turned-politician`, `world-event`, `public-figure-death` (mort d'une personnalité, décision du 27/12/2026), `royal-event`, `space-event` (conquête spatiale) |
 
 Le type `personal`, de la famille `personal`, est réservé aux événements que l'utilisateur ajoute dans Réglages (décision du 19/11/2026, [`architecture.md`](../architecture.md), « Événements personnels ») : aucun fichier de la base ne peut être rangé dans `assets/events/personal/`, et ces événements n'ont pas d'équivalence.
 
@@ -146,6 +148,16 @@ Demande du 20/11/2026 : 250 événements par thème, en une seule PR. Résultat 
 - **Élections américaines de 1848 à 1928** et réélections de Franklin D. Roosevelt : jour du vote selon l'infobox, même date que Wikidata.
 - Écartés à la relecture parce que la date relevée ne correspond pas à l'événement du titre : *Thunderbirds* (l'article trouvé est le remake de 2015), *Pandémie de Covid-19* (début de l'épidémie, pas la déclaration de l'OMS), Gandhi (date de naissance), ouragan Katrina (formation, pas l'arrivée en Louisiane), révolution d'Octobre et putsch de Moscou (dates de fin), mort de Michael Jackson (déjà en Musique).
 
+## Cinq types remplis le 29/12/2026
+
+Demande du 29/12/2026 : quatre nouveaux types (`toy-launch`, `book-release` dans la nouvelle famille `books`, `eurovision-win`, `space-event`) et le remplissage de `phone-launch`, resté vide.
+
+- **Première sortie** : quand aucune date française au jour près n'est connue, les jouets, les téléphones et les livres prennent la date d'origine (noté dans `note`). Les mangas prennent le début de la prépublication au Japon.
+- **Sources** : Wikipédia en français, ou en anglais pour Barbie et Furby. Les téléphones écartés le 18/11/2026 entrent avec leur première commercialisation.
+- **Eurovision** : date de la finale lue dans l'infobox de l'édition, pays de l'artiste comme origine, `kind` `sport`. Importance 3 pour les vainqueurs les plus connus, sans compter les Wikipédia.
+- **Conquête spatiale** : Spoutnik 1, Gagarine, Apollo 11, Apollo 13, Challenger et Columbia quittent `world-event` sans changer de date ni d'identifiant. Un groupe de `world-event` décoché reste décoché dans `space-event` (`settings.json`, version 13), et le thème Livres est coché pour un fichier plus ancien.
+- Volume : 6 jouets, 8 téléphones, 22 livres et mangas, 25 victoires à l'Eurovision, 26 événements spatiaux.
+
 ## Volume visé
 
 Environ **400 événements**, pour que presque chaque jour de l'année ait au moins un anniversaire, et que chaque type ait assez d'événements répartis des années 1950 à aujourd'hui pour que les équivalences marchent quel que soit l'écart d'âge. Une vérification automatique (test) compte les jours de l'année sans anniversaire et les types qui ont moins de 4 événements.
@@ -159,7 +171,7 @@ Environ **400 événements**, pour que presque chaque jour de l'année ait au mo
   assets/events/<famille>/<type>/<origine>/<sous-catégorie>.json
   ```
 
-  - **famille** : `series`, `cinema`, `music`, `sport`, `games-tech`, `history` ;
+  - **famille** : `series`, `cinema`, `music`, `books`, `sport`, `games-tech`, `history` ;
   - **type** : le type des équivalences (voir « Types »), forcément de cette famille ;
   - **origine** : le pays de l'artiste, du groupe, du joueur ou de l'athlète, du studio pour un film, en code ISO 3166-1 en minuscules (`fr`, `us`, `gb`, `jm`, `pr`…). Un pays par fichier. `international` est réservé aux très gros événements qui mélangent les pays ;
   - **sous-catégorie** (facultative) : un découpage plus fin quand il a du sens. Aujourd'hui : le **genre musical** des morts d'icônes (`chanson`, `rock`, `pop`, `soul`, `rap`, `reggae`, `electro`) et la **discipline** des records sportifs (`athletisme`, `natation`, `gymnastique`). Les autres types de musique ont déjà un genre par leur type (`rap-album-hit`).

@@ -28,8 +28,8 @@ Le principe de l'épisode : pour une autre personne de l'âge choisi, quels év�
 * Première colonne pour l'utilisateur, puis une colonne par âge ajouté, dans l'ordre du bandeau. Tri par les événements de l'utilisateur.
 
 #### Filtres (décision du 13/11/2026)
-* Bouton **« Thèmes »** qui ouvre une liste de **cases à cocher**, une par famille (Séries & télé, Cinéma, Musique, Sport, Jeux vidéo & tech, Politique & histoire), toutes cochées par défaut, avec « Tout cocher » / « Tout décocher ».
-* Le résumé du filtre s'affiche sous le bandeau (« 4 thèmes sur 6 »).
+* Bouton **« Thèmes »** qui ouvre une liste de **cases à cocher**, une par famille (Séries & télé, Cinéma, Musique, Livres & manga, Sport, Jeux vidéo & tech, Politique & histoire), toutes cochées par défaut, avec « Tout cocher » / « Tout décocher ».
+* Le résumé du filtre s'affiche sous le bandeau (« 4 thèmes sur 7 »).
 * Le choix est **partagé avec « Quel âge ? »**, qui a le même bouton. Il revient à tous les thèmes à la fermeture de l'application (décision du 11/12/2026) ; le filtre détaillé de Réglages › Événements reste mémorisé.
 
 #### En style Album (décision du 27/12/2026, jalon 20)
@@ -54,7 +54,7 @@ Le principe de l'épisode : pour une autre personne de l'âge choisi, quels év�
 #### En Polaroïd : le beau tirage (décision du 27/12/2026, jalon 19)
 * Maquette : [`equivalences-polaroid-tirage.png`](../mockups/android/equivalences-polaroid-tirage.png), avec un seul âge ajouté.
 * Plus de carte : sous le nom du type, écrit à la main, **un Polaroïd par personne**, légèrement incliné. L'âge est écrit en blanc sur la photo ; sous la photo, le pictogramme de couleur, le titre et la date. Une pastille ⇄ relie les deux tirages.
-* Bandeau plus compact : les âges et un bouton rond « + » sur une ligne, l'écart et « Thèmes : 6 sur 6 » sur la suivante. Le bouton « + » se lit « Ajouter un âge ».
+* Bandeau plus compact : les âges et un bouton rond « + » sur une ligne, l'écart et « Thèmes : 7 sur 7 » sur la suivante. Le bouton « + » se lit « Ajouter un âge ».
 * **Deux ou trois âges ajoutés** (décision du 27/12/2026) : tout sur une seule ligne, trois ou quatre petites photos côte à côte, sans pastille, avec la date courte puis le titre. À quatre sur un téléphone, le pictogramme passe au-dessus de la date. Seule exception : texte du système agrandi à plus de 130 %, deux tirages par ligne.
 * Une personne sans équivalent a un tirage vide, jamais développé, avec « — ».
 * Tant qu'aucun âge n'est ajouté, le bouton garde son texte « Ajouter un âge ». « Âges temporaires » et « Revenir à mes réglages » restent sur une ligne à part, en bas du bandeau.
@@ -70,7 +70,7 @@ Le principe de l'épisode : pour une autre personne de l'âge choisi, quels év�
 │  👤 20 ans d'écart                      │
 │  👤 30 ans d'écart                      │
 │  👤 27 ans d'écart                      │
-│  [ Thèmes ]  6 thèmes sur 6            │
+│  [ Thèmes ]  7 thèmes sur 7            │
 │                                        │
 │  ┌──────────────────────────────────┐  │
 │  │ ● Mort d'une icône de la musique │  │
@@ -90,6 +90,7 @@ Liste des thèmes (feuille ouverte par « Thèmes »)
 │  ☑ ● Séries & télé                     │
 │  ☑ ● Cinéma                            │
 │  ☑ ● Musique                           │
+│  ☑ ● Livres & manga                    │
 │  ☑ ● Sport                             │
 │  ☑ ● Jeux vidéo & tech                 │
 │  ☑ ● Politique & histoire              │

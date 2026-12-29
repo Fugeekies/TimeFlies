@@ -25,6 +25,8 @@ import kotlinx.serialization.Serializable
  * Version 11 (milestone 19, decision of 27/12/2026) moved the deaths of public figures from `history/world-event` to
  * `history/public-figure-death`: an unticked country of the former stays unticked in the latter ([migratedGroups]).
  * Version 12 (milestone 20) added the "album" style: an older app reads it as the Polaroïd.
+ * Version 13 added the theme of books, ticked for an older file, and moved the space events from history/world-event` to
+ * `history/space-event`: an unticked country of the former stays unticked in the latter.
  */
 @Serializable
 internal data class SettingsDto(
@@ -53,7 +55,7 @@ internal data class SettingsDto(
         birth = if (birthYear != null && birthMonth in 1..12) YearMonth(birthYear, Month(birthMonth!!)) else null,
         region = Region.of(region) ?: Region.FRANCE,
         onboardingDone = onboardingDone,
-        equivalenceFamilies = equivalenceFamilies?.mapNotNull { id -> Family.THEMES.firstOrNull { it.id == id } }?.toSet() ?: Family.THEMES.toSet(),
+        equivalenceFamilies = migratedFamilies(),
         windows = windows.toDomain(),
         releaseCheck = releaseCheck.toDomain(),
         excludedEventGroups = migratedGroups(),
@@ -62,16 +64,25 @@ internal data class SettingsDto(
         wrapUpcoming = wrapUpcoming,
     )
 
-    /** The unticked groups, those of a file older than version 11 also covering the type split from them. */
+    /** The ticked themes; a file older than version 13 could not tick the books, so they are added. */
+    private fun migratedFamilies(): Set<Family> {
+        val ticked = equivalenceFamilies?.mapNotNull { id -> Family.THEMES.firstOrNull { it.id == id } }?.toSet() ?: return Family.THEMES.toSet()
+        return if (version < 13) ticked + Family.BOOKS else ticked
+    }
+
+    /** The unticked groups, those of an older file also covering the types split from them (versions 11 and 13). */
     private fun migratedGroups(): Set<String> {
         val groups = excludedEventGroups.toSet()
-        if (version >= 11) return groups
-        return groups + groups.filter { it.startsWith(WORLD_EVENTS) }.map { PUBLIC_FIGURE_DEATHS + it.removePrefix(WORLD_EVENTS) }
+        val worldEvents = groups.filter { it.startsWith(WORLD_EVENTS) }.map { it.removePrefix(WORLD_EVENTS) }
+        val deaths = if (version < 11) worldEvents.map { PUBLIC_FIGURE_DEATHS + it } else emptyList()
+        val space = if (version < 13) worldEvents.map { SPACE_EVENTS + it } else emptyList()
+        return groups + deaths + space
     }
 
     companion object {
-        const val CURRENT_VERSION = 12
+        const val CURRENT_VERSION = 13
         private const val WORLD_EVENTS = "history/world-event/"
+        private const val SPACE_EVENTS = "history/space-event/"
         private const val PUBLIC_FIGURE_DEATHS = "history/public-figure-death/"
 
         fun of(settings: Settings) = SettingsDto(

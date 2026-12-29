@@ -321,6 +321,7 @@
     <string name="kind_death">Muerte</string>
     <string name="kind_product_launch">Lanzamiento</string>
     <string name="kind_game_release">Lanzamiento del juego</string>
+    <string name="kind_book_release">Publicación</string>
     <string name="kind_sport">Victoria</string>
     <string name="kind_history">Acontecimiento</string>
     <string name="kind_election">Elección</string>
@@ -328,16 +329,18 @@
     <string name="family_series_tv">Series y TV</string>
     <string name="family_cinema">Cine</string>
     <string name="family_music">Música</string>
+    <string name="family_books">Libros y manga</string>
     <string name="family_sport">Deporte</string>
     <string name="family_games_tech">Videojuegos y tecnología</string>
     <string name="family_history">Política e historia</string>
     <!-- What each theme holds, on the first launch screen (decision of 17/11/2026). -->
     <string name="family_contents_series_tv">Sitcoms, series de culto, telerrealidad, programas infantiles, dibujos animados</string>
     <string name="family_contents_cinema">Superproducciones, películas de animación, comedias francesas, sagas</string>
-    <string name="family_contents_music">Éxitos, álbumes de culto, boy bands, iconos de la música desaparecidos</string>
+    <string name="family_contents_music">Éxitos, álbumes de culto, boy bands, Eurovisión, iconos de la música desaparecidos</string>
+    <string name="family_contents_books">Novelas de éxito, manga, héroes del cómic</string>
     <string name="family_contents_sport">Estrellas del fútbol, Mundial, Juegos Olímpicos, récords</string>
-    <string name="family_contents_games_tech">Consolas, videojuegos fenómeno, teléfonos, redes sociales, software, apps y servicios web</string>
-    <string name="family_contents_history">Elecciones, grandes acontecimientos, familias reales</string>
+    <string name="family_contents_games_tech">Consolas, videojuegos fenómeno, juguetes, teléfonos, redes sociales, software, apps y servicios web</string>
+    <string name="family_contents_history">Elecciones, grandes acontecimientos, conquista del espacio, familias reales</string>
 
     <string name="type_sitcom_hit">Sitcom de culto</string>
     <string name="type_drama_series_hit">Serie dramática de culto</string>
@@ -372,6 +375,10 @@
     <string name="type_social_network_launch">Lanzamiento de una red social</string>
     <string name="type_software_launch">Software o servicio digital</string>
     <string name="type_music_format">Formato de música</string>
+    <string name="type_toy_launch">Lanzamiento de un juguete de culto</string>
+    <string name="type_book_release">Libro o manga fenómeno</string>
+    <string name="type_eurovision_win">Victoria en Eurovisión</string>
+    <string name="type_space_event">Conquista del espacio</string>
     <string name="type_french_president_elected">Elección presidencial francesa</string>
     <string name="type_us_president_elected">Elección presidencial estadounidense</string>
     <string name="type_actor_turned_politician">Actor convertido en político</string>

@@ -1,0 +1,197 @@
+[
+  {
+    "id": "espace-apollo-8-1968",
+    "date": "1968-12-21",
+    "title": {
+      "fr": "Apollo 8, premiers hommes autour de la Lune",
+      "en": "Apollo 8, the first humans around the Moon",
+      "de": "Apollo 8, die ersten Menschen am Mond",
+      "it": "Apollo 8, i primi uomini attorno alla Luna",
+      "es": "Apolo 8, los primeros hombres alrededor de la Luna"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Apollo_8",
+    "note": "Date de l'article. Wikidata : même date."
+  },
+  {
+    "id": "history-apollo-11-alunissage-1969",
+    "date": "1969-07-20",
+    "title": {
+      "fr": "Apollo 11 se pose sur la Lune",
+      "en": "Apollo 11 lands on the Moon",
+      "de": "Apollo 11 landet auf dem Mond",
+      "it": "L'Apollo 11 atterra sulla Luna",
+      "es": "El Apolo 11 aluniza"
+    },
+    "kind": "history",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Apollo_11",
+    "note": "Date de l'alunissage selon l'infobox (le soir du 20 juillet, heure de Paris). Wikidata Q43653 : pas de date pour l'alunissage."
+  },
+  {
+    "id": "history-lancement-d-apollo-13-1970",
+    "date": "1970-04-11",
+    "title": {
+      "fr": "Lancement d'Apollo 13",
+      "en": "Launch of Apollo 13",
+      "de": "Start von Apollo 13",
+      "it": "Lancio dell'Apollo 13",
+      "es": "Lanzamiento del Apolo 13"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Apollo_13",
+    "note": "Date du lancement selon l'infobox. Wikidata Q182252 : pas de date."
+  },
+  {
+    "id": "espace-voyager-1-1977",
+    "date": "1977-09-05",
+    "title": {
+      "fr": "Lancement de la sonde Voyager 1",
+      "en": "Launch of the Voyager 1 probe",
+      "de": "Start der Raumsonde Voyager 1",
+      "it": "Lancio della sonda Voyager 1",
+      "es": "Lanzamiento de la sonda Voyager 1"
+    },
+    "kind": "history",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Voyager_1",
+    "note": "Date de l'article. Wikidata : même date."
+  },
+  {
+    "id": "espace-navette-1981",
+    "date": "1981-04-12",
+    "title": {
+      "fr": "Premier vol de la navette spatiale",
+      "en": "First space shuttle flight",
+      "de": "Erster Flug eines Space Shuttle",
+      "it": "Primo volo dello Space Shuttle",
+      "es": "Primer vuelo del transbordador espacial"
+    },
+    "kind": "history",
+    "importance": 1,
+    "source": "https://fr.wikipedia.org/wiki/STS-1",
+    "note": "Date de l'article. Wikidata : même date."
+  },
+  {
+    "id": "history-accident-de-challenger-1986",
+    "date": "1986-01-28",
+    "title": {
+      "fr": "Explosion de la navette spatiale Challenger",
+      "en": "Space Shuttle Challenger disaster",
+      "de": "Challenger-Katastrophe",
+      "it": "Disastro dello Space Shuttle Challenger",
+      "es": "Accidente del transbordador espacial Challenger"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Accident_de_la_navette_spatiale_Challenger",
+    "note": "Date selon l'infobox. Wikidata Q858145 : même date."
+  },
+  {
+    "id": "espace-hubble-1990",
+    "date": "1990-04-24",
+    "title": {
+      "fr": "Mise en orbite du télescope Hubble",
+      "en": "The Hubble telescope goes into orbit",
+      "de": "Das Hubble-Teleskop kommt in die Umlaufbahn",
+      "it": "Il telescopio Hubble va in orbita",
+      "es": "El telescopio Hubble entra en órbita"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/STS-31",
+    "note": "Date de l'article. Wikidata : même date."
+  },
+  {
+    "id": "espace-pathfinder-1997",
+    "date": "1997-07-04",
+    "title": {
+      "fr": "Mars Pathfinder se pose sur Mars",
+      "en": "Mars Pathfinder lands on Mars",
+      "de": "Mars Pathfinder landet auf dem Mars",
+      "it": "Mars Pathfinder atterra su Marte",
+      "es": "Mars Pathfinder se posa en Marte"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Mars_Pathfinder",
+    "note": "Date lue dans l'article."
+  },
+  {
+    "id": "history-desintegration-de-columbia-2003",
+    "date": "2003-02-01",
+    "title": {
+      "fr": "Désintégration de la navette spatiale Columbia",
+      "en": "Space Shuttle Columbia disaster",
+      "de": "Columbia-Katastrophe",
+      "it": "Disastro dello Space Shuttle Columbia",
+      "es": "Accidente del transbordador espacial Columbia"
+    },
+    "kind": "history",
+    "importance": 1,
+    "source": "https://fr.wikipedia.org/wiki/Accident_de_la_navette_spatiale_Columbia",
+    "note": "Date selon l'infobox. Wikidata Q580867 : même date."
+  },
+  {
+    "id": "espace-curiosity-2012",
+    "date": "2012-08-06",
+    "title": {
+      "fr": "Le rover Curiosity se pose sur Mars",
+      "en": "The Curiosity rover lands on Mars",
+      "de": "Der Rover Curiosity landet auf dem Mars",
+      "it": "Il rover Curiosity atterra su Marte",
+      "es": "El rover Curiosity se posa en Marte"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Mars_Science_Laboratory",
+    "note": "Date lue dans l'article."
+  },
+  {
+    "id": "espace-crew-dragon-2020",
+    "date": "2020-05-30",
+    "title": {
+      "fr": "Premier vol habité de SpaceX",
+      "en": "First crewed SpaceX flight",
+      "de": "Erster bemannter Flug von SpaceX",
+      "it": "Primo volo con equipaggio di SpaceX",
+      "es": "Primer vuelo tripulado de SpaceX"
+    },
+    "kind": "history",
+    "importance": 1,
+    "source": "https://fr.wikipedia.org/wiki/SpaceX_Demo-2",
+    "note": "Date de l'article. Wikidata : même date."
+  },
+  {
+    "id": "espace-james-webb-2021",
+    "date": "2021-12-25",
+    "title": {
+      "fr": "Lancement du télescope James Webb",
+      "en": "Launch of the James Webb telescope",
+      "de": "Start des James-Webb-Teleskops",
+      "it": "Lancio del telescopio James Webb",
+      "es": "Lanzamiento del telescopio James Webb"
+    },
+    "kind": "history",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/James_Webb_(t%C3%A9lescope_spatial)",
+    "note": "Date de l'article. Wikidata : même date."
+  },
+  {
+    "id": "espace-artemis-1-2022",
+    "date": "2022-11-16",
+    "title": {
+      "fr": "Lancement d'Artemis I vers la Lune",
+      "en": "Artemis I launches to the Moon",
+      "de": "Artemis I startet zum Mond",
+      "it": "Artemis I parte verso la Luna",
+      "es": "Artemis I despega hacia la Luna"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Artemis_I",
+    "note": "Date de l'article. Wikidata : même date."
+  }
+]

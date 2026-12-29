@@ -1,0 +1,32 @@
+[
+  {
+    "id": "eurovision-dana-international-1998",
+    "date": "1998-05-09",
+    "title": {
+      "fr": "Victoire de Dana International à l'Eurovision (Diva)",
+      "en": "Dana International wins Eurovision (Diva)",
+      "de": "Dana International gewinnt den Eurovision Song Contest (Diva)",
+      "it": "Dana International vince l'Eurovision (Diva)",
+      "es": "Dana International gana Eurovisión (Diva)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_1998",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  },
+  {
+    "id": "eurovision-netta-2018",
+    "date": "2018-05-12",
+    "title": {
+      "fr": "Victoire de Netta à l'Eurovision (Toy)",
+      "en": "Netta wins Eurovision (Toy)",
+      "de": "Netta gewinnt den Eurovision Song Contest (Toy)",
+      "it": "Netta vince l'Eurovision (Toy)",
+      "es": "Netta gana Eurovisión (Toy)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_2018",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  }
+]

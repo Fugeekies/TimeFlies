@@ -1,0 +1,17 @@
+[
+  {
+    "id": "eurovision-olsen-brothers-2000",
+    "date": "2000-05-13",
+    "title": {
+      "fr": "Victoire d'Olsen Brothers à l'Eurovision (Fly on the Wings of Love)",
+      "en": "Olsen Brothers wins Eurovision (Fly on the Wings of Love)",
+      "de": "Olsen Brothers gewinnt den Eurovision Song Contest (Fly on the Wings of Love)",
+      "it": "Olsen Brothers vince l'Eurovision (Fly on the Wings of Love)",
+      "es": "Olsen Brothers gana Eurovisión (Fly on the Wings of Love)"
+    },
+    "kind": "sport",
+    "importance": 1,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_2000",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  }
+]

@@ -1,35 +1,5 @@
 [
   {
-    "id": "history-spoutnik-1-1957",
-    "date": "1957-10-04",
-    "title": {
-      "fr": "Lancement de Spoutnik 1, premier satellite artificiel",
-      "en": "Launch of Sputnik 1, the first artificial satellite",
-      "de": "Start von Sputnik 1, dem ersten künstlichen Satelliten",
-      "it": "Lancio dello Sputnik 1, primo satellite artificiale",
-      "es": "Lanzamiento del Sputnik 1, primer satélite artificial"
-    },
-    "kind": "history",
-    "importance": 3,
-    "source": "https://fr.wikipedia.org/wiki/Spoutnik_1",
-    "note": "Date du lancement selon l'infobox. Wikidata Q80811 : pas de date."
-  },
-  {
-    "id": "history-vol-de-gagarine-1961",
-    "date": "1961-04-12",
-    "title": {
-      "fr": "Youri Gagarine, premier homme dans l'espace (Vostok 1)",
-      "en": "Yuri Gagarin, first man in space (Vostok 1)",
-      "de": "Juri Gagarin, erster Mensch im All (Wostok 1)",
-      "it": "Jurij Gagarin, primo uomo nello spazio (Vostok 1)",
-      "es": "Yuri Gagarin, primer hombre en el espacio (Vostok 1)"
-    },
-    "kind": "history",
-    "importance": 2,
-    "source": "https://fr.wikipedia.org/wiki/Vostok_1",
-    "note": "Date du lancement selon l'infobox. Wikidata Q182524 : pas de date."
-  },
-  {
     "id": "history-fin-de-l-urss-1991",
     "date": "1991-12-26",
     "title": {

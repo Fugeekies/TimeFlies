@@ -1,0 +1,47 @@
+[
+  {
+    "id": "jouet-cartes-pokemon-1996",
+    "date": "1996-10-20",
+    "title": {
+      "fr": "Jeu de cartes à collectionner Pokémon",
+      "en": "Pokémon Trading Card Game",
+      "de": "Pokémon-Sammelkartenspiel",
+      "it": "Gioco di Carte Collezionabili Pokémon",
+      "es": "Juego de cartas coleccionables Pokémon"
+    },
+    "kind": "product-launch",
+    "importance": 1,
+    "source": "https://fr.wikipedia.org/wiki/Jeu_de_cartes_%C3%A0_collectionner_Pok%C3%A9mon",
+    "note": "Première sortie, faute de date française au jour près. Wikidata : même date."
+  },
+  {
+    "id": "jouet-tamagotchi-1996",
+    "date": "1996-11-23",
+    "title": {
+      "fr": "Tamagotchi",
+      "en": "Tamagotchi",
+      "de": "Tamagotchi",
+      "it": "Tamagotchi",
+      "es": "Tamagotchi"
+    },
+    "kind": "product-launch",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Tamagotchi",
+    "note": "Première sortie, faute de date française au jour près. Sortie au Japon."
+  },
+  {
+    "id": "jouet-aibo-1999",
+    "date": "1999-05-11",
+    "title": {
+      "fr": "Aibo",
+      "en": "AIBO",
+      "de": "Aibo",
+      "it": "Aibo",
+      "es": "Aibo"
+    },
+    "kind": "product-launch",
+    "importance": 1,
+    "source": "https://fr.wikipedia.org/wiki/Aibo",
+    "note": "Première sortie, faute de date française au jour près."
+  }
+]

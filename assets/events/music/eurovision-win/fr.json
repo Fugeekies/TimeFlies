@@ -1,0 +1,77 @@
+[
+  {
+    "id": "eurovision-andre-claveau-1958",
+    "date": "1958-03-12",
+    "title": {
+      "fr": "Victoire d'André Claveau à l'Eurovision (Dors, mon amour)",
+      "en": "André Claveau wins Eurovision (Dors, mon amour)",
+      "de": "André Claveau gewinnt den Eurovision Song Contest (Dors, mon amour)",
+      "it": "André Claveau vince l'Eurovision (Dors, mon amour)",
+      "es": "André Claveau gana Eurovisión (Dors, mon amour)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_1958",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  },
+  {
+    "id": "eurovision-france-gall-1965",
+    "date": "1965-03-20",
+    "title": {
+      "fr": "Victoire de France Gall à l'Eurovision (Poupée de cire, poupée de son)",
+      "en": "France Gall wins Eurovision (Poupée de cire, poupée de son)",
+      "de": "France Gall gewinnt den Eurovision Song Contest (Poupée de cire, poupée de son)",
+      "it": "France Gall vince l'Eurovision (Poupée de cire, poupée de son)",
+      "es": "France Gall gana Eurovisión (Poupée de cire, poupée de son)"
+    },
+    "kind": "sport",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_1965",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  },
+  {
+    "id": "eurovision-severine-1971",
+    "date": "1971-04-03",
+    "title": {
+      "fr": "Victoire de Séverine à l'Eurovision (Un banc, un arbre, une rue)",
+      "en": "Séverine wins Eurovision (Un banc, un arbre, une rue)",
+      "de": "Séverine gewinnt den Eurovision Song Contest (Un banc, un arbre, une rue)",
+      "it": "Séverine vince l'Eurovision (Un banc, un arbre, une rue)",
+      "es": "Séverine gana Eurovisión (Un banc, un arbre, une rue)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_1971",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  },
+  {
+    "id": "eurovision-marie-myriam-1977",
+    "date": "1977-05-07",
+    "title": {
+      "fr": "Victoire de Marie Myriam à l'Eurovision (L'Oiseau et l'Enfant)",
+      "en": "Marie Myriam wins Eurovision (L'Oiseau et l'Enfant)",
+      "de": "Marie Myriam gewinnt den Eurovision Song Contest (L'Oiseau et l'Enfant)",
+      "it": "Marie Myriam vince l'Eurovision (L'Oiseau et l'Enfant)",
+      "es": "Marie Myriam gana Eurovisión (L'Oiseau et l'Enfant)"
+    },
+    "kind": "sport",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_1977",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  },
+  {
+    "id": "eurovision-corinne-hermes-1983",
+    "date": "1983-04-23",
+    "title": {
+      "fr": "Victoire de Corinne Hermès à l'Eurovision (Si la vie est cadeau)",
+      "en": "Corinne Hermès wins Eurovision (Si la vie est cadeau)",
+      "de": "Corinne Hermès gewinnt den Eurovision Song Contest (Si la vie est cadeau)",
+      "it": "Corinne Hermès vince l'Eurovision (Si la vie est cadeau)",
+      "es": "Corinne Hermès gana Eurovisión (Si la vie est cadeau)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_1983",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  }
+]
