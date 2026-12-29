@@ -1,0 +1,47 @@
+[
+  {
+    "id": "espace-ariane-1-1979",
+    "date": "1979-12-24",
+    "title": {
+      "fr": "Premier vol d'Ariane",
+      "en": "First Ariane flight",
+      "de": "Erster Flug der Ariane",
+      "it": "Primo volo di Ariane",
+      "es": "Primer vuelo de Ariane"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Ariane_1",
+    "note": "Date de l'article. Wikidata : même date."
+  },
+  {
+    "id": "espace-chretien-1982",
+    "date": "1982-06-24",
+    "title": {
+      "fr": "Jean-Loup Chrétien, premier Français dans l'espace",
+      "en": "Jean-Loup Chrétien, the first Frenchman in space",
+      "de": "Jean-Loup Chrétien, der erste Franzose im Weltraum",
+      "it": "Jean-Loup Chrétien, il primo francese nello spazio",
+      "es": "Jean-Loup Chrétien, el primer francés en el espacio"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Soyouz_T-6",
+    "note": "Date de l'article. Wikidata : même date."
+  },
+  {
+    "id": "espace-pesquet-proxima-2016",
+    "date": "2016-11-17",
+    "title": {
+      "fr": "Premier départ de Thomas Pesquet dans l'espace",
+      "en": "Thomas Pesquet's first flight to space",
+      "de": "Thomas Pesquets erster Flug ins All",
+      "it": "Il primo volo nello spazio di Thomas Pesquet",
+      "es": "El primer vuelo al espacio de Thomas Pesquet"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Thomas_Pesquet",
+    "note": "Date lue dans l'article."
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "tech-nokia-3310-2000",
+    "date": "2000-10-12",
+    "title": {
+      "fr": "Nokia 3310",
+      "en": "Nokia 3310",
+      "de": "Nokia 3310",
+      "it": "Nokia 3310",
+      "es": "Nokia 3310"
+    },
+    "kind": "product-launch",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Nokia_3310",
+    "note": "Première sortie selon l'article."
+  }
+]

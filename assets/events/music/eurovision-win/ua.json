@@ -1,0 +1,47 @@
+[
+  {
+    "id": "eurovision-ruslana-2004",
+    "date": "2004-05-15",
+    "title": {
+      "fr": "Victoire de Ruslana à l'Eurovision (Wild Dances)",
+      "en": "Ruslana wins Eurovision (Wild Dances)",
+      "de": "Ruslana gewinnt den Eurovision Song Contest (Wild Dances)",
+      "it": "Ruslana vince l'Eurovision (Wild Dances)",
+      "es": "Ruslana gana Eurovisión (Wild Dances)"
+    },
+    "kind": "sport",
+    "importance": 1,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_2004",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  },
+  {
+    "id": "eurovision-jamala-2016",
+    "date": "2016-05-14",
+    "title": {
+      "fr": "Victoire de Jamala à l'Eurovision (1944)",
+      "en": "Jamala wins Eurovision (1944)",
+      "de": "Jamala gewinnt den Eurovision Song Contest (1944)",
+      "it": "Jamala vince l'Eurovision (1944)",
+      "es": "Jamala gana Eurovisión (1944)"
+    },
+    "kind": "sport",
+    "importance": 1,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_2016",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  },
+  {
+    "id": "eurovision-kalush-orchestra-2022",
+    "date": "2022-05-14",
+    "title": {
+      "fr": "Victoire de Kalush Orchestra à l'Eurovision (Stefania)",
+      "en": "Kalush Orchestra wins Eurovision (Stefania)",
+      "de": "Kalush Orchestra gewinnt den Eurovision Song Contest (Stefania)",
+      "it": "Kalush Orchestra vince l'Eurovision (Stefania)",
+      "es": "Kalush Orchestra gana Eurovisión (Stefania)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_2022",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  }
+]

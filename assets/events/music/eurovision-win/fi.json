@@ -1,0 +1,17 @@
+[
+  {
+    "id": "eurovision-lordi-2006",
+    "date": "2006-05-20",
+    "title": {
+      "fr": "Victoire de Lordi à l'Eurovision (Hard Rock Hallelujah)",
+      "en": "Lordi wins Eurovision (Hard Rock Hallelujah)",
+      "de": "Lordi gewinnt den Eurovision Song Contest (Hard Rock Hallelujah)",
+      "it": "Lordi vince l'Eurovision (Hard Rock Hallelujah)",
+      "es": "Lordi gana Eurovisión (Hard Rock Hallelujah)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_2006",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  }
+]

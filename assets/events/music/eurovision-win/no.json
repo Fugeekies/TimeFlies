@@ -1,0 +1,17 @@
+[
+  {
+    "id": "eurovision-alexander-rybak-2009",
+    "date": "2009-05-16",
+    "title": {
+      "fr": "Victoire d'Alexander Rybak à l'Eurovision (Fairytale)",
+      "en": "Alexander Rybak wins Eurovision (Fairytale)",
+      "de": "Alexander Rybak gewinnt den Eurovision Song Contest (Fairytale)",
+      "it": "Alexander Rybak vince l'Eurovision (Fairytale)",
+      "es": "Alexander Rybak gana Eurovisión (Fairytale)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_2009",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  }
+]

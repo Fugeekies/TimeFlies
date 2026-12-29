@@ -22,7 +22,7 @@ Dieselben wie bei [Wie alt?](event-ages.md): dein Alter, dann **Alter hinzufüge
 
 ## Themen
 
-Die Schaltfläche **Themen** hakt die Ereignisfamilien an oder ab (Serien & TV, Kino, Musik, Sport, Videospiele & Technik, Politik & Geschichte), mit **Alle anhaken** und **Alle abhaken**. Deine Auswahl gilt auch für [Wie alt?](event-ages.md); beim Schließen der App werden wieder alle Themen angehakt. Die detaillierten Filter unter Einstellungen › Ereignisse bleiben unverändert.
+Die Schaltfläche **Themen** hakt die Ereignisfamilien an oder ab (Serien & TV, Kino, Musik, Bücher & Manga, Sport, Videospiele & Technik, Politik & Geschichte), mit **Alle anhaken** und **Alle abhaken**. Deine Auswahl gilt auch für [Wie alt?](event-ages.md); beim Schließen der App werden wieder alle Themen angehakt. Die detaillierten Filter unter Einstellungen › Ereignisse bleiben unverändert.
 
 ## Ohne Geburtsdatum
 

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "espace-philae-2014",
+    "date": "2014-11-12",
+    "title": {
+      "fr": "Philae se pose sur une comète",
+      "en": "Philae lands on a comet",
+      "de": "Philae landet auf einem Kometen",
+      "it": "Philae atterra su una cometa",
+      "es": "Philae se posa en un cometa"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Philae_(atterrisseur)",
+    "note": "Date lue dans l'article."
+  }
+]

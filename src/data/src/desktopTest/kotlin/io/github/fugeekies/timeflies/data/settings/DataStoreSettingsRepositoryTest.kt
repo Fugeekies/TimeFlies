@@ -76,7 +76,7 @@ class DataStoreSettingsRepositoryTest {
         val text = FileSystem.SYSTEM.read(file) { readUtf8() }
         assertTrue("\"birthYear\": 1991" in text, text)
         assertTrue("\"birthMonth\": 5" in text, text)
-        assertTrue("\"version\": 12" in text, text)
+        assertTrue("\"version\": 13" in text, text)
         assertTrue("\"wrapUpcoming\": false" in text, text)
         // Version 7: the other ages are forgotten when the app closes, nothing of them is written.
         assertTrue("otherAge" !in text && "youngAge" !in text && "equivalencesReversed" !in text, text)
@@ -150,12 +150,24 @@ class DataStoreSettingsRepositoryTest {
     }
 
     @Test
+    fun anOlderFileGetsTheBooksAndTheSpaceEventsOfItsUntickedCountries() = runBlocking {
+        FileSystem.SYSTEM.createDirectories(file.parent!!)
+        // Version 12 had no theme of books, and the space events were world events.
+        FileSystem.SYSTEM.write(file) {
+            writeUtf8("""{"version": 12, "equivalenceFamilies": ["music"], "excludedEventGroups": ["history/world-event/ru"]}""")
+        }
+        val settings = open().settings.first()
+        assertEquals(setOf(Family.MUSIC, Family.BOOKS), settings.equivalenceFamilies)
+        assertEquals(setOf("history/world-event/ru", "history/space-event/ru"), settings.excludedEventGroups)
+    }
+
+    @Test
     fun anUntickedCountryOfTheWorldEventsAlsoHidesItsDeaths() = runBlocking {
         FileSystem.SYSTEM.createDirectories(file.parent!!)
         // Before version 11, the deaths of public figures were world events.
         FileSystem.SYSTEM.write(file) { writeUtf8("""{"version": 10, "excludedEventGroups": ["history/world-event/us", "music/diva-hit/us"]}""") }
         assertEquals(
-            setOf("history/world-event/us", "history/public-figure-death/us", "music/diva-hit/us"),
+            setOf("history/world-event/us", "history/public-figure-death/us", "history/space-event/us", "music/diva-hit/us"),
             open().settings.first().excludedEventGroups,
         )
         // Ticked again afterwards, the deaths stay ticked.

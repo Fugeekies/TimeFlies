@@ -10,6 +10,7 @@ enum class EventKind(val id: String) {
     DEATH("death"),
     PRODUCT_LAUNCH("product-launch"),
     GAME_RELEASE("game-release"),
+    BOOK_RELEASE("book-release"),
     SPORT("sport"),
     HISTORY("history"),
     ELECTION("election"),

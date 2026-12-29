@@ -1,0 +1,47 @@
+[
+  {
+    "id": "livre-etranger-1942",
+    "date": "1942-05-19",
+    "title": {
+      "fr": "L'Étranger (Albert Camus)",
+      "en": "The Stranger",
+      "de": "Der Fremde",
+      "it": "Lo straniero",
+      "es": "El extranjero"
+    },
+    "kind": "book-release",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/L%27%C3%89tranger",
+    "note": "Parution française selon l'article."
+  },
+  {
+    "id": "livre-petit-prince-1943",
+    "date": "1943-04-06",
+    "title": {
+      "fr": "Le Petit Prince (Antoine de Saint-Exupéry)",
+      "en": "The Little Prince",
+      "de": "Der kleine Prinz",
+      "it": "Il piccolo principe",
+      "es": "El principito"
+    },
+    "kind": "book-release",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Le_Petit_Prince",
+    "note": "Parution en français et en anglais à New York."
+  },
+  {
+    "id": "livre-asterix-1959",
+    "date": "1959-10-29",
+    "title": {
+      "fr": "Première apparition d'Astérix",
+      "en": "First appearance of Asterix",
+      "de": "Erster Auftritt von Asterix",
+      "it": "Prima apparizione di Asterix",
+      "es": "Primera aparición de Astérix"
+    },
+    "kind": "book-release",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Ast%C3%A9rix",
+    "note": "Premier numéro de Pilote."
+  }
+]

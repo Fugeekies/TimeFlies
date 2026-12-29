@@ -88,6 +88,8 @@ internal val FamilyColors = mapOf(
     Family.SERIES_TV to Color(0xFF7C5CFF),
     Family.CINEMA to Color(0xFFE09F1F),
     Family.MUSIC to Color(0xFFE5487C),
+    // Books & manga: a brick red no other theme uses.
+    Family.BOOKS to Color(0xFFCB5238),
     Family.SPORT to Color(0xFF1FA463),
     Family.GAMES_TECH to Color(0xFF2E8BFF),
     Family.HISTORY to Color(0xFF8A7F72),

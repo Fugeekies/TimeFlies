@@ -21,6 +21,7 @@ data class PhotoColors(val light: Color, val dark: Color) {
             Family.SERIES_TV -> PhotoColors(Color(0xFFA892FF), Color(0xFF45289E))
             Family.CINEMA -> PhotoColors(Color(0xFFEDB24A), Color(0xFFA65A10))
             Family.MUSIC -> PhotoColors(Color(0xFFF0799D), Color(0xFF9C1F50))
+            Family.BOOKS -> PhotoColors(Color(0xFFE8826B), Color(0xFF8C2F1B))
             Family.SPORT -> PhotoColors(Color(0xFF63C98D), Color(0xFF0E6238))
             Family.GAMES_TECH -> PhotoColors(Color(0xFF5FB0FF), Color(0xFF1B4FA8))
             Family.HISTORY -> PhotoColors(Color(0xFFB5A48F), Color(0xFF5E5044))
@@ -37,6 +38,7 @@ internal fun DrawScope.drawScenery(family: Family) {
         Family.SERIES_TV -> testCard()
         Family.CINEMA -> projector()
         Family.MUSIC -> stage()
+        Family.BOOKS -> bookshelf()
         Family.SPORT -> stadium()
         Family.GAMES_TECH -> grid()
         Family.HISTORY -> hills()
@@ -83,6 +85,15 @@ private fun DrawScope.stage() {
     polygon(white(0.16f), 0.2f to 0f, 0.02f to 1f, 0.62f to 1f)
     polygon(white(0.16f), 0.8f to 0f, 0.38f to 1f, 0.98f to 1f)
     drawOval(Color(0xFF3D0519).copy(alpha = 0.3f), at(-0.05f, 0.77f), Size(size.width * 1.1f, size.height * 0.32f))
+}
+
+// Books & manga: a row of spines on a shelf.
+private fun DrawScope.bookshelf() {
+    val dark = Color(0xFF3A1007)
+    listOf(0.42f, 0.54f, 0.36f, 0.5f, 0.4f, 0.58f, 0.46f, 0.38f, 0.52f).forEachIndexed { i, top ->
+        drawRect(white(if (i % 2 == 0) 0.18f else 0.09f), at(i / 9f, top), Size(size.width / 10f, size.height * (0.8f - top)))
+    }
+    floor(0.8f, dark.copy(alpha = 0.3f))
 }
 
 // Sport: a pitch mown in stripes, below the stands, under two floodlights.

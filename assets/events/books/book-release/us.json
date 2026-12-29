@@ -1,0 +1,83 @@
+[
+  {
+    "id": "livre-carrie-1974",
+    "date": "1974-04-05",
+    "title": {
+      "fr": "Carrie (Stephen King)",
+      "en": "Carrie",
+      "de": "Carrie",
+      "it": "Carrie",
+      "es": "Carrie"
+    },
+    "kind": "book-release",
+    "importance": 1,
+    "source": "https://fr.wikipedia.org/wiki/Carrie_(roman)",
+    "note": "Parution d'origine, faute de date française au jour près."
+  },
+  {
+    "id": "livre-ca-1986",
+    "date": "1986-09-15",
+    "title": {
+      "fr": "Ça (Stephen King)",
+      "en": "It",
+      "de": "Es",
+      "it": "It",
+      "es": "It"
+    },
+    "kind": "book-release",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/%C3%87a_(roman)",
+    "note": "Parution d'origine, faute de date française au jour près."
+  },
+  {
+    "id": "livre-trone-de-fer-1996",
+    "date": "1996-08-01",
+    "title": {
+      "fr": "Le Trône de fer",
+      "en": "A Song of Ice and Fire",
+      "de": "Das Lied von Eis und Feuer",
+      "it": "Cronache del ghiaccio e del fuoco",
+      "es": "Canción de hielo y fuego"
+    },
+    "kind": "book-release",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Le_Tr%C3%B4ne_de_fer",
+    "note": "Parution d'origine, faute de date française au jour près."
+  },
+  {
+    "id": "livre-da-vinci-code-2004",
+    "date": "2004-03-03",
+    "regionalDates": {
+      "US": "2003-03-18"
+    },
+    "title": {
+      "fr": "Da Vinci Code",
+      "en": "The Da Vinci Code",
+      "de": "Sakrileg",
+      "it": "Il codice da Vinci",
+      "es": "El código Da Vinci"
+    },
+    "kind": "book-release",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Da_Vinci_Code",
+    "note": "Parution française selon l'article."
+  },
+  {
+    "id": "livre-hunger-games-2009",
+    "date": "2009-10-01",
+    "regionalDates": {
+      "US": "2008-09-14"
+    },
+    "title": {
+      "fr": "Hunger Games",
+      "en": "The Hunger Games",
+      "de": "Die Tribute von Panem – Tödliche Spiele",
+      "it": "Hunger Games",
+      "es": "Los juegos del hambre"
+    },
+    "kind": "book-release",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Hunger_Games_(roman)",
+    "note": "Parution française selon l'article."
+  }
+]

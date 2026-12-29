@@ -1,0 +1,32 @@
+[
+  {
+    "id": "espace-shenzhou-5-2003",
+    "date": "2003-10-15",
+    "title": {
+      "fr": "Premier vol habité chinois (Shenzhou 5)",
+      "en": "China's first crewed spaceflight (Shenzhou 5)",
+      "de": "Chinas erster bemannter Raumflug (Shenzhou 5)",
+      "it": "Primo volo spaziale umano cinese (Shenzhou 5)",
+      "es": "Primer vuelo espacial tripulado de China (Shenzhou 5)"
+    },
+    "kind": "history",
+    "importance": 1,
+    "source": "https://fr.wikipedia.org/wiki/Shenzhou_5",
+    "note": "Date de l'article. Wikidata : même date."
+  },
+  {
+    "id": "espace-change-4-2019",
+    "date": "2019-01-03",
+    "title": {
+      "fr": "Premier atterrissage sur la face cachée de la Lune (Chang'e 4)",
+      "en": "First landing on the far side of the Moon (Chang'e 4)",
+      "de": "Erste Landung auf der Rückseite des Mondes (Chang'e 4)",
+      "it": "Primo allunaggio sulla faccia nascosta della Luna (Chang'e 4)",
+      "es": "Primer alunizaje en la cara oculta de la Luna (Chang'e 4)"
+    },
+    "kind": "history",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Chang%27e_4",
+    "note": "Date lue dans l'article."
+  }
+]

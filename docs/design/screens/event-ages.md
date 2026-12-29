@@ -17,7 +17,7 @@ Comme sur Équivalences, aucune personne n'a de nom à l'écran : chacune a sa s
 * Champ de recherche « Cherche un film, une série, un artiste… » : filtre les titres des événements dès 2 caractères, sans tenir compte des accents ni de la casse, du plus récent au plus ancien. Une croix à droite efface la recherche ; le texte n'est pas enregistré et revient vide au prochain lancement.
 * **Mes événements** (décision du 19/11/2026) : les événements personnels ajoutés dans Réglages forment la première section, avec leur pastille sarcelle ; ils ne dépendent pas du filtre des thèmes et la recherche les trouve aussi, en premier.
 * Sans recherche : tous les événements, groupés par famille (un titre avec la pastille de la famille), du plus récent au plus ancien.
-* **Filtre des thèmes** : au-dessus de la recherche, le même bouton **« Thèmes »** et le même résumé (« 4 thèmes sur 6 ») qu'Équivalences, avec le **même choix partagé** : décocher un thème dans un écran le décoche dans l'autre. Le choix revient à tous les thèmes à la fermeture de l'application (décision du 11/12/2026). Le filtre détaillé de Réglages › Événements reste inchangé. La liste et la recherche ne montrent que les thèmes cochés ; visible aussi sans date de naissance. Aucun thème coché : « Aucun thème coché. Coche au moins un thème avec le bouton Thèmes. »
+* **Filtre des thèmes** : au-dessus de la recherche, le même bouton **« Thèmes »** et le même résumé (« 4 thèmes sur 7 ») qu'Équivalences, avec le **même choix partagé** : décocher un thème dans un écran le décoche dans l'autre. Le choix revient à tous les thèmes à la fermeture de l'application (décision du 11/12/2026). Le filtre détaillé de Réglages › Événements reste inchangé. La liste et la recherche ne montrent que les thèmes cochés ; visible aussi sans date de naissance. Aucun thème coché : « Aucun thème coché. Coche au moins un thème avec le bouton Thèmes. »
 * Chaque ligne : pastille de famille, titre, nature · **date complète** au format de la langue de l'interface et, en dessous, **les âges côte à côte, dans l'ordre du bandeau** : « 👤 6 ans  👤 −14 ans  👤 37 ans », chacun dans la couleur de sa personne et précédé de sa silhouette. S'ils ne tiennent pas sur une ligne, le dernier passe à la ligne suivante, toujours dans le même ordre.
 * Un bouton d'information « i » sur chaque événement de la base indique le site de la source et permet d'ouvrir la page source. Les événements personnels n'ont pas de source.
 * **Âge** (décision du 15/11/2026) : en années révolues, comme partout ; avant la naissance, négatif, avec un vrai signe moins (« −14 ans »). Quelques mois avant la naissance donnent « −1 an ».
@@ -26,13 +26,13 @@ Comme sur Équivalences, aucune personne n'a de nom à l'écran : chacune a sa s
 * Toucher une carte d'**Aujourd'hui** (la feuille comprise) ou d'**Équivalences** (l'événement de l'utilisateur) ouvre cet écran avec le titre de l'événement dans la recherche : sa ligne s'affiche aussitôt.
 
 #### En Polaroïd : le beau tirage (décision du 27/12/2026, jalon 19)
-* Le bandeau d'Équivalences (« + » rond, « Thèmes : 6 sur 6 » souligné), le nom de chaque famille écrit à la main, et un **mini-Polaroïd** par événement à la place de la pastille. Le reste de la ligne ne change pas.
+* Le bandeau d'Équivalences (« + » rond, « Thèmes : 7 sur 7 » souligné), le nom de chaque famille écrit à la main, et un **mini-Polaroïd** par événement à la place de la pastille. Le reste de la ligne ne change pas.
 
 #### En style Album (décision du 27/12/2026, jalon 20)
 * Maquette : [`event-ages-album.png`](../mockups/android/event-ages-album.png).
 * Chaque ligne a un petit tirage à gauche ; les âges sont écrits au crayon, chacun dans la couleur de sa personne. Le titre de la famille est une étiquette rouge.
 * Le bouton « i » des sources est au bout de la ligne, à droite (décision du 27/12/2026).
-* Le bandeau n'a pas de carte : âges au crayon et « + » rond en pointillés, puis les écarts à gauche et « Thèmes : 6 sur 6 » souligné à droite. Les résultats d'une recherche sont rangés par famille, chacune sous son étiquette.
+* Le bandeau n'a pas de carte : âges au crayon et « + » rond en pointillés, puis les écarts à gauche et « Thèmes : 7 sur 7 » souligné à droite. Les résultats d'une recherche sont rangés par famille, chacune sous son étiquette.
 
 #### Sans mois et année de naissance
 * En haut, à la place du bandeau : « Indique ton mois et ton année de naissance pour voir ton âge à chaque événement. », le bouton **« Ouvrir les réglages »** et le bouton secondaire « Choisir des âges » (ton âge à la volée). La recherche et la liste restent utilisables, sans les âges.
@@ -47,7 +47,7 @@ Comme sur Équivalences, aucune personne n'a de nom à l'écran : chacune a sa s
 │  👤 20 ans d'écart                      │
 │  👤 30 ans d'écart                      │
 │  👤 27 ans d'écart                      │
-│  [ Thèmes ]  4 thèmes sur 6            │
+│  [ Thèmes ]  4 thèmes sur 7            │
 │  [ Cherche un film, une série…     ]   │
 │                                        │
 │  ● CINÉMA                              │

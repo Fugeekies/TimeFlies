@@ -1,0 +1,32 @@
+[
+  {
+    "id": "eurovision-lys-assia-1956",
+    "date": "1956-05-24",
+    "title": {
+      "fr": "Victoire de Lys Assia à l'Eurovision (Refrain)",
+      "en": "Lys Assia wins Eurovision (Refrain)",
+      "de": "Lys Assia gewinnt den Eurovision Song Contest (Refrain)",
+      "it": "Lys Assia vince l'Eurovision (Refrain)",
+      "es": "Lys Assia gana Eurovisión (Refrain)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_1956",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  },
+  {
+    "id": "eurovision-nemo-2024",
+    "date": "2024-05-11",
+    "title": {
+      "fr": "Victoire de Nemo à l'Eurovision (The Code)",
+      "en": "Nemo wins Eurovision (The Code)",
+      "de": "Nemo gewinnt den Eurovision Song Contest (The Code)",
+      "it": "Nemo vince l'Eurovision (The Code)",
+      "es": "Nemo gana Eurovisión (The Code)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_2024",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "manga-akira-1982",
+    "date": "1982-12-20",
+    "title": {
+      "fr": "Akira",
+      "en": "Akira",
+      "de": "Akira",
+      "it": "Akira",
+      "es": "Akira"
+    },
+    "kind": "book-release",
+    "importance": 1,
+    "source": "https://fr.wikipedia.org/wiki/Akira_(manga)",
+    "note": "Début de la prépublication au Japon selon l'article."
+  },
+  {
+    "id": "manga-dragon-ball-1984",
+    "date": "1984-11-20",
+    "title": {
+      "fr": "Dragon Ball",
+      "en": "Dragon Ball",
+      "de": "Dragon Ball",
+      "it": "Dragon Ball",
+      "es": "Dragon Ball"
+    },
+    "kind": "book-release",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Dragon_Ball",
+    "note": "Début de la prépublication au Japon selon l'article."
+  },
+  {
+    "id": "manga-one-piece-1997",
+    "date": "1997-07-22",
+    "title": {
+      "fr": "One Piece",
+      "en": "One Piece",
+      "de": "One Piece",
+      "it": "One Piece",
+      "es": "One Piece"
+    },
+    "kind": "book-release",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/One_Piece",
+    "note": "Début de la prépublication au Japon selon l'article."
+  },
+  {
+    "id": "manga-naruto-1999",
+    "date": "1999-09-21",
+    "title": {
+      "fr": "Naruto",
+      "en": "Naruto",
+      "de": "Naruto",
+      "it": "Naruto",
+      "es": "Naruto"
+    },
+    "kind": "book-release",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Naruto",
+    "note": "Début de la prépublication au Japon selon l'article."
+  },
+  {
+    "id": "manga-death-note-2003",
+    "date": "2003-12-01",
+    "title": {
+      "fr": "Death Note",
+      "en": "Death Note",
+      "de": "Death Note",
+      "it": "Death Note",
+      "es": "Death Note"
+    },
+    "kind": "book-release",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Death_Note",
+    "note": "Début de la prépublication au Japon selon l'article."
+  },
+  {
+    "id": "manga-fairy-tail-2006",
+    "date": "2006-08-02",
+    "title": {
+      "fr": "Fairy Tail",
+      "en": "Fairy Tail",
+      "de": "Fairy Tail",
+      "it": "Fairy Tail",
+      "es": "Fairy Tail"
+    },
+    "kind": "book-release",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Fairy_Tail",
+    "note": "Début de la prépublication au Japon selon l'article."
+  },
+  {
+    "id": "manga-attaque-des-titans-2009",
+    "date": "2009-09-09",
+    "title": {
+      "fr": "L'Attaque des Titans",
+      "en": "Attack on Titan",
+      "de": "Attack on Titan",
+      "it": "L'attacco dei giganti",
+      "es": "Shingeki no Kyojin"
+    },
+    "kind": "book-release",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/L%27Attaque_des_Titans",
+    "note": "Début de la prépublication au Japon selon l'article."
+  },
+  {
+    "id": "manga-my-hero-academia-2014",
+    "date": "2014-07-07",
+    "title": {
+      "fr": "My Hero Academia",
+      "en": "My Hero Academia",
+      "de": "My Hero Academia",
+      "it": "My Hero Academia",
+      "es": "My Hero Academia"
+    },
+    "kind": "book-release",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/My_Hero_Academia",
+    "note": "Début de la prépublication au Japon selon l'article."
+  }
+]

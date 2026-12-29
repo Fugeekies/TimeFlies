@@ -1,0 +1,32 @@
+[
+  {
+    "id": "eurovision-conchita-wurst-2014",
+    "date": "2014-05-10",
+    "title": {
+      "fr": "Victoire de Conchita Wurst à l'Eurovision (Rise Like a Phoenix)",
+      "en": "Conchita Wurst wins Eurovision (Rise Like a Phoenix)",
+      "de": "Conchita Wurst gewinnt den Eurovision Song Contest (Rise Like a Phoenix)",
+      "it": "Conchita Wurst vince l'Eurovision (Rise Like a Phoenix)",
+      "es": "Conchita Wurst gana Eurovisión (Rise Like a Phoenix)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_2014",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  },
+  {
+    "id": "eurovision-jj-2025",
+    "date": "2025-05-17",
+    "title": {
+      "fr": "Victoire de JJ à l'Eurovision (Wasted Love)",
+      "en": "JJ wins Eurovision (Wasted Love)",
+      "de": "JJ gewinnt den Eurovision Song Contest (Wasted Love)",
+      "it": "JJ vince l'Eurovision (Wasted Love)",
+      "es": "JJ gana Eurovisión (Wasted Love)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_2025",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  }
+]

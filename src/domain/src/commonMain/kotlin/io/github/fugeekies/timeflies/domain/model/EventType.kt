@@ -26,6 +26,10 @@ enum class EventType(val id: String, val family: Family) {
     RAP_ALBUM_HIT("rap-album-hit", Family.MUSIC),
     SUMMER_HIT("summer-hit", Family.MUSIC),
     POP_ALBUM_HIT("pop-album-hit", Family.MUSIC),
+    EUROVISION_WIN("eurovision-win", Family.MUSIC),
+
+    // Books & manga
+    BOOK_RELEASE("book-release", Family.BOOKS),
 
     // Sport
     FOOTBALL_STAR_PEAK("football-star-peak", Family.SPORT),
@@ -47,6 +51,7 @@ enum class EventType(val id: String, val family: Family) {
     SOCIAL_NETWORK_LAUNCH("social-network-launch", Family.GAMES_TECH),
     SOFTWARE_LAUNCH("software-launch", Family.GAMES_TECH),
     MUSIC_FORMAT("music-format", Family.GAMES_TECH),
+    TOY_LAUNCH("toy-launch", Family.GAMES_TECH),
 
     // Politics & history
     FRENCH_PRESIDENT_ELECTED("french-president-elected", Family.HISTORY),
@@ -55,6 +60,7 @@ enum class EventType(val id: String, val family: Family) {
     WORLD_EVENT("world-event", Family.HISTORY),
     PUBLIC_FIGURE_DEATH("public-figure-death", Family.HISTORY),
     ROYAL_EVENT("royal-event", Family.HISTORY),
+    SPACE_EVENT("space-event", Family.HISTORY),
 
     // The user's own events (decision of 19/11/2026): never paired, no event of the base has this type.
     PERSONAL("personal", Family.PERSONAL),

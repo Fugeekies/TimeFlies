@@ -47,6 +47,9 @@ internal fun DrawScope.drawTypeDrawing(type: EventType, line: Color, fill: Color
             EventType.RAP_ALBUM_HIT -> grid.boombox(this)
             EventType.SUMMER_HIT -> grid.sunOverWaves(this)
             EventType.POP_ALBUM_HIT -> grid.vinyl(this)
+            EventType.EUROVISION_WIN -> grid.standMicrophoneAndStar(this)
+            // Books & manga
+            EventType.BOOK_RELEASE -> grid.openBook(this)
             // Sport
             EventType.FOOTBALL_STAR_PEAK -> grid.ball(this)
             EventType.WORLD_CUP_WIN_FRANCE -> grid.trophy(this)
@@ -66,6 +69,7 @@ internal fun DrawScope.drawTypeDrawing(type: EventType, line: Color, fill: Color
             EventType.SOCIAL_NETWORK_LAUNCH -> grid.heartBubble(this)
             EventType.SOFTWARE_LAUNCH -> grid.softwareWindow(this)
             EventType.MUSIC_FORMAT -> grid.cassette(this)
+            EventType.TOY_LAUNCH -> grid.eggPet(this)
             // Politics & history
             EventType.FRENCH_PRESIDENT_ELECTED -> grid.ballotBox(this)
             EventType.US_PRESIDENT_ELECTED -> grid.starBadge(this)
@@ -73,6 +77,7 @@ internal fun DrawScope.drawTypeDrawing(type: EventType, line: Color, fill: Color
             EventType.WORLD_EVENT -> grid.newspaper(this)
             EventType.PUBLIC_FIGURE_DEATH -> grid.bust(this)
             EventType.ROYAL_EVENT -> grid.crown(this)
+            EventType.SPACE_EVENT -> grid.rocket(this)
             // The user's own events (decision of 19/11/2026)
             EventType.PERSONAL -> grid.heartHome(this)
         }
@@ -479,6 +484,40 @@ private class Grid(val unit: Float, val color: Color, val fill: Color, val pen: 
             val a = -PI / 2 + 2 * PI * i / 5
             line(50f + 12f * cos(a).toFloat(), 52f + 12f * sin(a).toFloat(), 50f + 34f * cos(a).toFloat(), 52f + 34f * sin(a).toFloat())
         }
+    }
+
+    // Toy: an egg-shaped electronic pet with its screen and three buttons.
+    fun eggPet(scope: DrawScope) = with(scope) {
+        shape(path { m(50f, 10f); q(82f, 14f, 84f, 60f); q(82f, 92f, 50f, 92f); q(18f, 92f, 16f, 60f); q(18f, 14f, 50f, 10f); close() })
+        box(30f, 32f, 40f, 32f, 5f)
+        dot(43f, 45f, 2.6f); dot(57f, 45f, 2.6f)
+        thin(43f, 55f, 57f, 55f)
+        dot(36f, 76f, 3.4f); dot(50f, 79f, 3.4f); dot(64f, 76f, 3.4f)
+    }
+
+    // Book or manga: an open book.
+    fun openBook(scope: DrawScope) = with(scope) {
+        shape(path { m(50f, 26f); q(32f, 12f, 8f, 20f); l(8f, 78f); q(32f, 70f, 50f, 86f); close() })
+        shape(path { m(50f, 26f); q(68f, 12f, 92f, 20f); l(92f, 78f); q(68f, 70f, 50f, 86f); close() })
+        thin(18f, 36f, 40f, 40f); thin(18f, 48f, 40f, 52f); thin(18f, 60f, 40f, 64f)
+        thin(60f, 40f, 82f, 36f); thin(60f, 52f, 82f, 48f); thin(60f, 64f, 82f, 60f)
+    }
+
+    // Eurovision: a microphone on its stand under the winner's star.
+    fun standMicrophoneAndStar(scope: DrawScope) = with(scope) {
+        circle(34f, 34f, 14f)
+        line(44f, 45f, 62f, 62f)
+        line(62f, 62f, 62f, 90f); line(48f, 90f, 76f, 90f)
+        star(72f, 24f, 16f, 7f)
+    }
+
+    // Space: a rocket and its flame.
+    fun rocket(scope: DrawScope) = with(scope) {
+        shape(path { m(36f, 52f); l(20f, 76f); l(36f, 70f); close() })
+        shape(path { m(64f, 52f); l(80f, 76f); l(64f, 70f); close() })
+        shape(path { m(50f, 8f); q(72f, 28f, 64f, 72f); l(36f, 72f); q(28f, 28f, 50f, 8f); close() })
+        circle(50f, 40f, 8f)
+        shape(path { m(42f, 72f); q(42f, 84f, 50f, 94f); q(58f, 84f, 58f, 72f); close() })
     }
 
     // Nintendo console: a game controller.

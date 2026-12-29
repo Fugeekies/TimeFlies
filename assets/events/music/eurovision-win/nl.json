@@ -1,0 +1,17 @@
+[
+  {
+    "id": "eurovision-duncan-laurence-2019",
+    "date": "2019-05-18",
+    "title": {
+      "fr": "Victoire de Duncan Laurence à l'Eurovision (Arcade)",
+      "en": "Duncan Laurence wins Eurovision (Arcade)",
+      "de": "Duncan Laurence gewinnt den Eurovision Song Contest (Arcade)",
+      "it": "Duncan Laurence vince l'Eurovision (Arcade)",
+      "es": "Duncan Laurence gana Eurovisión (Arcade)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_2019",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  }
+]

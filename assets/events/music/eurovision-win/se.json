@@ -1,0 +1,32 @@
+[
+  {
+    "id": "eurovision-abba-1974",
+    "date": "1974-04-06",
+    "title": {
+      "fr": "Victoire d'ABBA à l'Eurovision (Waterloo)",
+      "en": "ABBA wins Eurovision (Waterloo)",
+      "de": "ABBA gewinnt den Eurovision Song Contest (Waterloo)",
+      "it": "ABBA vince l'Eurovision (Waterloo)",
+      "es": "ABBA gana Eurovisión (Waterloo)"
+    },
+    "kind": "sport",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_1974",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  },
+  {
+    "id": "eurovision-loreen-2012",
+    "date": "2012-05-26",
+    "title": {
+      "fr": "Victoire de Loreen à l'Eurovision (Euphoria)",
+      "en": "Loreen wins Eurovision (Euphoria)",
+      "de": "Loreen gewinnt den Eurovision Song Contest (Euphoria)",
+      "it": "Loreen vince l'Eurovision (Euphoria)",
+      "es": "Loreen gana Eurovisión (Euphoria)"
+    },
+    "kind": "sport",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_2012",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  }
+]

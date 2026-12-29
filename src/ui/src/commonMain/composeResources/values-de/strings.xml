@@ -321,6 +321,7 @@
     <string name="kind_death">Tod</string>
     <string name="kind_product_launch">Markteinführung</string>
     <string name="kind_game_release">Erscheinen des Spiels</string>
+    <string name="kind_book_release">Erscheinen</string>
     <string name="kind_sport">Sieg</string>
     <string name="kind_history">Ereignis</string>
     <string name="kind_election">Wahl</string>
@@ -328,16 +329,18 @@
     <string name="family_series_tv">Serien &amp; TV</string>
     <string name="family_cinema">Kino</string>
     <string name="family_music">Musik</string>
+    <string name="family_books">Bücher &amp; Manga</string>
     <string name="family_sport">Sport</string>
     <string name="family_games_tech">Videospiele &amp; Technik</string>
     <string name="family_history">Politik &amp; Geschichte</string>
     <!-- What each theme holds, on the first launch screen (decision of 17/11/2026). -->
     <string name="family_contents_series_tv">Sitcoms, Kultserien, Reality-TV, Kindersendungen, Zeichentrick</string>
     <string name="family_contents_cinema">Blockbuster, Animationsfilme, französische Komödien, Sagas</string>
-    <string name="family_contents_music">Hits, Kultalben, Boybands, verstorbene Musikikonen</string>
+    <string name="family_contents_music">Hits, Kultalben, Boybands, Eurovision, verstorbene Musikikonen</string>
+    <string name="family_contents_books">Bestseller-Romane, Manga, Comic-Helden</string>
     <string name="family_contents_sport">Fußballstars, Weltmeisterschaft, Olympische Spiele, Rekorde</string>
-    <string name="family_contents_games_tech">Konsolen, Spielphänomene, Handys, soziale Netzwerke, Software, Apps und Webdienste</string>
-    <string name="family_contents_history">Wahlen, große Ereignisse, Königshäuser</string>
+    <string name="family_contents_games_tech">Konsolen, Spielphänomene, Spielzeug, Handys, soziale Netzwerke, Software, Apps und Webdienste</string>
+    <string name="family_contents_history">Wahlen, große Ereignisse, Raumfahrt, Königshäuser</string>
 
     <string name="type_sitcom_hit">Kult-Sitcom</string>
     <string name="type_drama_series_hit">Kult-Dramaserie</string>
@@ -372,6 +375,10 @@
     <string name="type_social_network_launch">Start eines sozialen Netzwerks</string>
     <string name="type_software_launch">Software oder digitaler Dienst</string>
     <string name="type_music_format">Musikformat</string>
+    <string name="type_toy_launch">Start eines Kultspielzeugs</string>
+    <string name="type_book_release">Buch- oder Manga-Phänomen</string>
+    <string name="type_eurovision_win">Eurovision-Sieg</string>
+    <string name="type_space_event">Raumfahrt</string>
     <string name="type_french_president_elected">Französische Präsidentschaftswahl</string>
     <string name="type_us_president_elected">US-Präsidentschaftswahl</string>
     <string name="type_actor_turned_politician">Schauspieler, der Politiker wurde</string>

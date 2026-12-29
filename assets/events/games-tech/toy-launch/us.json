@@ -1,0 +1,47 @@
+[
+  {
+    "id": "jouet-barbie-1959",
+    "date": "1959-03-09",
+    "title": {
+      "fr": "Barbie",
+      "en": "Barbie",
+      "de": "Barbie",
+      "it": "Barbie",
+      "es": "Barbie"
+    },
+    "kind": "product-launch",
+    "importance": 1,
+    "source": "https://en.wikipedia.org/wiki/Barbie",
+    "note": "Première sortie, faute de date française au jour près."
+  },
+  {
+    "id": "jouet-magic-1993",
+    "date": "1993-08-05",
+    "title": {
+      "fr": "Magic : L'Assemblée",
+      "en": "Magic: The Gathering",
+      "de": "Magic: The Gathering",
+      "it": "Magic: l'Adunanza",
+      "es": "Magic: El encuentro"
+    },
+    "kind": "product-launch",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Magic_:_L%27Assembl%C3%A9e",
+    "note": "Première sortie, faute de date française au jour près. Wikidata : même date."
+  },
+  {
+    "id": "jouet-furby-1998",
+    "date": "1998-10-02",
+    "title": {
+      "fr": "Furby",
+      "en": "Furby",
+      "de": "Furby",
+      "it": "Furby",
+      "es": "Furby"
+    },
+    "kind": "product-launch",
+    "importance": 1,
+    "source": "https://en.wikipedia.org/wiki/Furby",
+    "note": "Première sortie, faute de date française au jour près."
+  }
+]

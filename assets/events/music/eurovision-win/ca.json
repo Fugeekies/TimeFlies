@@ -1,0 +1,17 @@
+[
+  {
+    "id": "eurovision-celine-dion-1988",
+    "date": "1988-04-30",
+    "title": {
+      "fr": "Victoire de Céline Dion à l'Eurovision (Ne partez pas sans moi)",
+      "en": "Céline Dion wins Eurovision (Ne partez pas sans moi)",
+      "de": "Céline Dion gewinnt den Eurovision Song Contest (Ne partez pas sans moi)",
+      "it": "Céline Dion vince l'Eurovision (Ne partez pas sans moi)",
+      "es": "Céline Dion gana Eurovisión (Ne partez pas sans moi)"
+    },
+    "kind": "sport",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Concours_Eurovision_de_la_chanson_1988",
+    "note": "Date de la finale dans l'infobox de l'édition."
+  }
+]

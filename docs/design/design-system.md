@@ -77,6 +77,7 @@ Le Polaroïd garde son esprit, mais la photo ressemble enfin à une photo. Maque
 | Cinéma | `#EDB24A` → `#A65A10` | faisceau de projecteur, sol sombre |
 | Musique | `#F0799D` → `#9C1F50` | deux projecteurs de scène |
 | Politique & histoire | `#B5A48F` → `#5E5044` | soleil et collines |
+| Livres & manga | `#E8826B` → `#8C2F1B` | dos de livres sur une étagère |
 | Jeux vidéo & tech | `#5FB0FF` → `#1B4FA8` | halo et horizon quadrillé |
 | Séries & télé | `#A892FF` → `#45289E` | barres d'une mire de télévision, bande sombre en bas |
 | Sport | `#63C98D` → `#0E6238` | projecteurs de stade, ligne de touche |
@@ -191,6 +192,7 @@ Une pastille de couleur (point de 8 dp et puce de filtre) indique la famille de 
 | Séries & télé | `#7C5CFF` violet |
 | Cinéma | `#E09F1F` ambre |
 | Musique | `#E5487C` rose |
+| Livres & manga | `#CB5238` brique |
 | Sport | `#1FA463` vert |
 | Jeux vidéo & tech | `#2E8BFF` bleu |
 | Politique & histoire | `#8A7F72` taupe |

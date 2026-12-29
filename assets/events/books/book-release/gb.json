@@ -1,0 +1,82 @@
+[
+  {
+    "id": "livre-hobbit-1937",
+    "date": "1937-09-21",
+    "title": {
+      "fr": "Le Hobbit",
+      "en": "The Hobbit",
+      "de": "Der Hobbit",
+      "it": "Lo Hobbit",
+      "es": "El hobbit"
+    },
+    "kind": "book-release",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Le_Hobbit",
+    "note": "Parution d'origine, faute de date française au jour près."
+  },
+  {
+    "id": "livre-1984-1949",
+    "date": "1949-06-08",
+    "title": {
+      "fr": "1984 (George Orwell)",
+      "en": "Nineteen Eighty-Four",
+      "de": "1984",
+      "it": "1984",
+      "es": "1984"
+    },
+    "kind": "book-release",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/1984_(roman)",
+    "note": "Parution d'origine, faute de date française au jour près."
+  },
+  {
+    "id": "livre-fraternite-anneau-1954",
+    "date": "1954-07-29",
+    "title": {
+      "fr": "La Fraternité de l'Anneau",
+      "en": "The Fellowship of the Ring",
+      "it": "La Compagnia dell'Anello",
+      "es": "La Comunidad del Anillo"
+    },
+    "kind": "book-release",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/La_Fraternit%C3%A9_de_l%27Anneau",
+    "note": "Parution d'origine, faute de date française au jour près."
+  },
+  {
+    "id": "livre-harry-potter-1-1998",
+    "date": "1998-10-09",
+    "regionalDates": {
+      "GB": "1997-06-26"
+    },
+    "title": {
+      "fr": "Harry Potter à l'école des sorciers",
+      "en": "Harry Potter and the Philosopher's Stone",
+      "de": "Harry Potter und der Stein der Weisen",
+      "it": "Harry Potter e la pietra filosofale",
+      "es": "Harry Potter y la piedra filosofal"
+    },
+    "kind": "book-release",
+    "importance": 3,
+    "source": "https://fr.wikipedia.org/wiki/Harry_Potter_%C3%A0_l%27%C3%A9cole_des_sorciers",
+    "note": "Parution française selon l'article."
+  },
+  {
+    "id": "livre-harry-potter-7-2007",
+    "date": "2007-10-26",
+    "regionalDates": {
+      "GB": "2007-07-21"
+    },
+    "title": {
+      "fr": "Harry Potter et les Reliques de la Mort",
+      "en": "Harry Potter and the Deathly Hallows",
+      "de": "Harry Potter und die Heiligtümer des Todes",
+      "it": "Harry Potter e i Doni della Morte",
+      "es": "Harry Potter y las reliquias de la Muerte"
+    },
+    "kind": "book-release",
+    "importance": 2,
+    "source": "https://fr.wikipedia.org/wiki/Harry_Potter_et_les_Reliques_de_la_Mort",
+    "note": "Parution française selon l'article."
+  }
+]

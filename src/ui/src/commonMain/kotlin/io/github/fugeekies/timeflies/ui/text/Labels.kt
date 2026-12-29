@@ -12,7 +12,9 @@ import io.github.fugeekies.timeflies.ui.resources.date_long
 import io.github.fugeekies.timeflies.ui.resources.date_short
 import io.github.fugeekies.timeflies.ui.resources.date_with_day_name
 import io.github.fugeekies.timeflies.ui.resources.days
+import io.github.fugeekies.timeflies.ui.resources.family_books
 import io.github.fugeekies.timeflies.ui.resources.family_cinema
+import io.github.fugeekies.timeflies.ui.resources.family_contents_books
 import io.github.fugeekies.timeflies.ui.resources.family_contents_cinema
 import io.github.fugeekies.timeflies.ui.resources.family_contents_games_tech
 import io.github.fugeekies.timeflies.ui.resources.family_contents_history
@@ -28,6 +30,7 @@ import io.github.fugeekies.timeflies.ui.resources.family_series_tv
 import io.github.fugeekies.timeflies.ui.resources.family_sport
 import io.github.fugeekies.timeflies.ui.resources.first_of_month
 import io.github.fugeekies.timeflies.ui.resources.kind_album_release
+import io.github.fugeekies.timeflies.ui.resources.kind_book_release
 import io.github.fugeekies.timeflies.ui.resources.kind_death
 import io.github.fugeekies.timeflies.ui.resources.kind_election
 import io.github.fugeekies.timeflies.ui.resources.kind_film_release
@@ -45,10 +48,12 @@ import io.github.fugeekies.timeflies.ui.resources.person_age_under_one
 import io.github.fugeekies.timeflies.ui.resources.type_actor_turned_politician
 import io.github.fugeekies.timeflies.ui.resources.type_animated_feature
 import io.github.fugeekies.timeflies.ui.resources.type_blockbuster
+import io.github.fugeekies.timeflies.ui.resources.type_book_release
 import io.github.fugeekies.timeflies.ui.resources.type_boy_band_hit
 import io.github.fugeekies.timeflies.ui.resources.type_cartoon_on_tv
 import io.github.fugeekies.timeflies.ui.resources.type_diva_hit
 import io.github.fugeekies.timeflies.ui.resources.type_drama_series_hit
+import io.github.fugeekies.timeflies.ui.resources.type_eurovision_win
 import io.github.fugeekies.timeflies.ui.resources.type_football_star_peak
 import io.github.fugeekies.timeflies.ui.resources.type_french_comedy_hit
 import io.github.fugeekies.timeflies.ui.resources.type_french_president_elected
@@ -71,10 +76,12 @@ import io.github.fugeekies.timeflies.ui.resources.type_sega_console
 import io.github.fugeekies.timeflies.ui.resources.type_sitcom_hit
 import io.github.fugeekies.timeflies.ui.resources.type_social_network_launch
 import io.github.fugeekies.timeflies.ui.resources.type_software_launch
+import io.github.fugeekies.timeflies.ui.resources.type_space_event
 import io.github.fugeekies.timeflies.ui.resources.type_sports_record
 import io.github.fugeekies.timeflies.ui.resources.type_summer_hit
 import io.github.fugeekies.timeflies.ui.resources.type_tennis_grand_slam
 import io.github.fugeekies.timeflies.ui.resources.type_tour_de_france_win
+import io.github.fugeekies.timeflies.ui.resources.type_toy_launch
 import io.github.fugeekies.timeflies.ui.resources.type_us_president_elected
 import io.github.fugeekies.timeflies.ui.resources.type_video_game_phenomenon
 import io.github.fugeekies.timeflies.ui.resources.type_world_cup_win
@@ -111,6 +118,7 @@ internal fun kindResource(kind: EventKind): StringResource =
         EventKind.SINGLE_RELEASE -> Res.string.kind_single_release
         EventKind.DEATH -> Res.string.kind_death
         EventKind.PRODUCT_LAUNCH -> Res.string.kind_product_launch
+        EventKind.BOOK_RELEASE -> Res.string.kind_book_release
         EventKind.GAME_RELEASE -> Res.string.kind_game_release
         EventKind.SPORT -> Res.string.kind_sport
         EventKind.HISTORY -> Res.string.kind_history
@@ -139,6 +147,7 @@ fun familyContents(family: Family): String = stringResource(
         Family.SERIES_TV -> Res.string.family_contents_series_tv
         Family.CINEMA -> Res.string.family_contents_cinema
         Family.MUSIC -> Res.string.family_contents_music
+        Family.BOOKS -> Res.string.family_contents_books
         Family.SPORT -> Res.string.family_contents_sport
         Family.GAMES_TECH -> Res.string.family_contents_games_tech
         Family.HISTORY -> Res.string.family_contents_history
@@ -150,6 +159,7 @@ private fun familyResource(family: Family): StringResource = when (family) {
     Family.SERIES_TV -> Res.string.family_series_tv
     Family.CINEMA -> Res.string.family_cinema
     Family.MUSIC -> Res.string.family_music
+    Family.BOOKS -> Res.string.family_books
     Family.SPORT -> Res.string.family_sport
     Family.GAMES_TECH -> Res.string.family_games_tech
     Family.HISTORY -> Res.string.family_history
@@ -272,6 +282,10 @@ fun typeLabel(type: EventType): String = stringResource(
         EventType.SOCIAL_NETWORK_LAUNCH -> Res.string.type_social_network_launch
         EventType.SOFTWARE_LAUNCH -> Res.string.type_software_launch
         EventType.MUSIC_FORMAT -> Res.string.type_music_format
+        EventType.TOY_LAUNCH -> Res.string.type_toy_launch
+        EventType.BOOK_RELEASE -> Res.string.type_book_release
+        EventType.EUROVISION_WIN -> Res.string.type_eurovision_win
+        EventType.SPACE_EVENT -> Res.string.type_space_event
         EventType.FRENCH_PRESIDENT_ELECTED -> Res.string.type_french_president_elected
         EventType.US_PRESIDENT_ELECTED -> Res.string.type_us_president_elected
         EventType.ACTOR_TURNED_POLITICIAN -> Res.string.type_actor_turned_politician
