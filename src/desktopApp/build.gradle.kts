@@ -66,6 +66,15 @@ tasks.register<JavaExec>("siteScreenshots") {
     args(rootProject.file("site/assets").absolutePath)
 }
 
+// Phone screenshots of the Play Store listing, in the five languages (docs/play-store.md).
+tasks.register<JavaExec>("playScreenshots") {
+    group = "documentation"
+    description = "Renders the screenshots of the Play Store listing into build/play-store/."
+    classpath = screenshots.runtimeClasspath
+    mainClass = "io.github.fugeekies.timeflies.desktop.screenshots.PlayScreenshotsKt"
+    args(layout.buildDirectory.dir("play-store").get().asFile.absolutePath)
+}
+
 // `./gradlew :desktopApp:run '-Dtimeflies.debug=true'` hands the option to the app (debug panel, fake date);
 // the quotes are needed in PowerShell, which otherwise splits the option at the dot.
 // Only the local run task gets it: the installer never does (docs/development.md, "Panneau de débogage").

@@ -194,6 +194,7 @@
     <string name="about_report">Falsches Datum melden</string>
     <string name="about_license">Lizenz GPL v3</string>
     <string name="about_third_party">Lizenzen der Schriften und Bibliotheken</string>
+    <string name="about_privacy_policy">Datenschutzerklärung</string>
     <string name="about_privacy">Keine persönlichen Daten verlassen dieses Gerät.</string>
     <string name="settings_release_check">Beim Start nach neuen Versionen suchen</string>
     <string name="settings_release_check_help">Höchstens einmal am Tag fragt TimeFlies GitHub nach der neuesten veröffentlichten Version. Sonst wird nichts gesendet.</string>

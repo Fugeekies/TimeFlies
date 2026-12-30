@@ -58,6 +58,7 @@ import io.github.fugeekies.timeflies.ui.resources.about_inspired_before
 import io.github.fugeekies.timeflies.ui.resources.about_inspired_episode
 import io.github.fugeekies.timeflies.ui.resources.about_license
 import io.github.fugeekies.timeflies.ui.resources.about_privacy
+import io.github.fugeekies.timeflies.ui.resources.about_privacy_policy
 import io.github.fugeekies.timeflies.ui.resources.about_releases
 import io.github.fugeekies.timeflies.ui.resources.about_report
 import io.github.fugeekies.timeflies.ui.resources.about_source
@@ -114,6 +115,7 @@ private const val RELEASES_URL = "$REPOSITORY_URL/releases"
 private const val ISSUES_URL = "$REPOSITORY_URL/issues"
 private const val LICENSE_URL = "$REPOSITORY_URL/blob/main/LICENSE"
 private const val THIRD_PARTY_LICENSES_URL = "$REPOSITORY_URL/tree/main/licenses"
+private const val PRIVACY_POLICY_URL = "https://fugeekies.github.io/TimeFlies/privacy.html"
 
 /**
  * The Settings screen (docs/design/screens/settings.md).
@@ -124,6 +126,8 @@ private const val THIRD_PARTY_LICENSES_URL = "$REPOSITORY_URL/tree/main/licenses
  * @param personalEvents the "Mes événements" panel (decision of 19/11/2026); null hides it (previews).
  * @param onUnlockDebug called after 7 taps on the version line: shows the debug panel for this session (issue #52);
  *   null when it is already shown or cannot be.
+ * @param showReleases the "Versions" link and the check for new versions; false in the version of the Play Store, which
+ *   updates the app itself (decision of 30/12/2026).
  */
 @Composable
 fun SettingsScreen(
@@ -134,6 +138,7 @@ fun SettingsScreen(
     widget: WidgetPinning? = null,
     personalEvents: PersonalEventsViewModel? = null,
     onUnlockDebug: (() -> Unit)? = null,
+    showReleases: Boolean = true,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val current = state ?: return
@@ -173,7 +178,7 @@ fun SettingsScreen(
                 Panel { WindowsPanel(current.windows, viewModel) }
             }
             Eyebrow(stringResource(Res.string.settings_about))
-            Panel { AboutPanel(appVersion, current.eventCount, current.availableRelease, current.releaseCheck, viewModel::onReleaseCheck, onUnlockDebug) }
+            Panel { AboutPanel(appVersion, current.eventCount, current.availableRelease, current.releaseCheck, viewModel::onReleaseCheck, onUnlockDebug, showReleases) }
         }
     }
 }
@@ -318,6 +323,7 @@ private fun AboutPanel(
     releaseCheck: Boolean,
     onReleaseCheck: (Boolean) -> Unit,
     onUnlockDebug: (() -> Unit)?,
+    showReleases: Boolean,
 ) {
     val colors = MaterialTheme.colorScheme
     val uriHandler = LocalUriHandler.current
@@ -369,17 +375,20 @@ private fun AboutPanel(
         }
     }
     Column {
-        listOf(
+        listOfNotNull(
             Res.string.about_source to REPOSITORY_URL,
-            Res.string.about_releases to RELEASES_URL,
+            Res.string.about_releases.takeIf { showReleases }?.to(RELEASES_URL),
             Res.string.about_report to ISSUES_URL,
             Res.string.about_license to LICENSE_URL,
             Res.string.about_third_party to THIRD_PARTY_LICENSES_URL,
+            Res.string.about_privacy_policy to PRIVACY_POLICY_URL,
         ).forEach { (label, url) ->
             TextButton(onClick = { uriHandler.openUri(url) }) { Text("${stringResource(label)} ›") }
         }
     }
-    CheckRow(stringResource(Res.string.settings_release_check), releaseCheck, onReleaseCheck)
-    Text(stringResource(Res.string.settings_release_check_help), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = 48.dp))
+    if (showReleases) {
+        CheckRow(stringResource(Res.string.settings_release_check), releaseCheck, onReleaseCheck)
+        Text(stringResource(Res.string.settings_release_check_help), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = 48.dp))
+    }
     Text(stringResource(Res.string.about_privacy), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
 }

@@ -353,6 +353,7 @@
     <string name="about_report">Signaler une erreur de date</string>
     <string name="about_license">Licence GPL v3</string>
     <string name="about_third_party">Licences des polices et bibliothèques</string>
+    <string name="about_privacy_policy">Politique de confidentialité</string>
     <string name="about_privacy">Aucune donnée personnelle ne quitte cet appareil.</string>
     <!-- New versions (decision of 16/11/2026) -->
     <string name="settings_release_check">Chercher les nouvelles versions au démarrage</string>

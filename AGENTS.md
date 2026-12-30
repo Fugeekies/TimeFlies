@@ -19,6 +19,7 @@ Ce fichier est la **source unique** des instructions pour les agents IA : GitHub
 | `docs/design/mockups/` | Maquettes visuelles (HTML et PNG) des écrans Android et Windows. En cas d'écart, les specs de `docs/design/screens/` font foi. |
 | `site/` | Page de présentation publiée sur GitHub Pages (`fugeekies.github.io/TimeFlies`) par `.github/workflows/pages.yml`, en anglais : seul ce dossier est publié. Captures des vrais écrans (`./gradlew :desktopApp:siteScreenshots`), image d'aperçu `social-preview.png` (1280×640), `sitemap.xml`. |
 | `docs/roadmap.md` | Jalons à faire et terminés. |
+| `docs/play-store.md` | Publication sur le Play Store : variante `play`, fiche, formulaires, étapes. |
 | `docs/guide/<langue>/` | Guide d'utilisation en cinq langues (`en`, `fr`, `de`, `it`, `es`), une page courte par sujet, comme LMU-DeltaRacing (décision du 17/11/2026). |
 
 Les points marqués **À valider** et les « Questions ouvertes » de ces documents ne sont pas tranchés : poser la question avant de coder un comportement qui en dépend. Une décision prise est datée dans le document (« décision du JJ/MM/AAAA »).
@@ -43,6 +44,7 @@ Les points marqués **À valider** et les « Questions ouvertes » de ces docume
 ## Distribution
 
 - La **CI** (`.github/workflows/ci.yml`) lance les tests, la compilation des deux applications et les benchmarks sur chaque PR prête et sur `main` (décision du 14/11/2026). Les **releases** viennent **à la fin** (jalon 13) : le workflow « Release » (`.github/workflows/release.yml`), lancé à la main, compile l'**APK** Android signée et l'**installeur Windows** Inno Setup (`TimeFlies-X.Y.Z-Setup.exe`, sans WiX, comme LMU-DeltaRacing, décision du 16/11/2026) et les publie dans les Releases.
+- **Deux variantes Android** (décision du 30/12/2026, ADR 0004) : `github`, l'APK des releases, et `play`, la version du Play Store, sans recherche de version ni permission Internet (`docs/play-store.md`).
 - L'APK est signée avec une clé stable, gardée dans les secrets du dépôt, jamais dans le code.
 
 ## Graphe du code

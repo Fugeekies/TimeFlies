@@ -11,6 +11,16 @@ La **V1** = les jalons de code 1 à 10 et le palier 1 de chaque thème de donné
 
 ## À faire
 
+### Jalon — Publication sur le Play Store
+Procédure détaillée dans [`play-store.md`](play-store.md).
+- [x] Variante `play` sans recherche de version ni permission Internet, bundle signé dans le workflow « Release ».
+- [x] Politique de confidentialité, textes de la fiche en cinq langues, icône, image de présentation et captures.
+- [ ] Choisir le public cible de la fiche.
+- [ ] Compte développeur, création de l'application et envoi de la clé de signature actuelle.
+- [ ] Test interne sur un téléphone, par-dessus l'APK de GitHub.
+- [ ] Test fermé (12 testeurs, 14 jours), puis production.
+- [ ] Lien du Play Store dans le README, la page de présentation et le guide.
+
 ### Jalon — Restes des jalons terminés
 Points laissés ouverts par des jalons livrés, regroupés ici pour ne pas garder ces jalons ouverts.
 - [ ] (CI) Rendre le job « Tests et compilation » obligatoire avant fusion dans la règle de protection de `main`.

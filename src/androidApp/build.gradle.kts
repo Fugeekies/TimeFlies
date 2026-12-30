@@ -35,7 +35,7 @@ android {
     }
 
     // The stable release key, from the repository secrets in release.yml (never in the code). Without it,
-    // a local assembleRelease gives an unsigned APK.
+    // a local build is signed with the debug key.
     val keystore = providers.environmentVariable("ANDROID_KEYSTORE_FILE").orNull
     signingConfigs {
         if (keystore != null) {
@@ -62,6 +62,23 @@ android {
             // on an emulator. release.yml stops before building when the key is missing.
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
+    }
+
+    // Two ways to install TimeFlies on Android (docs/adr/0004-two-android-flavors.md): the APK of the GitHub releases,
+    // which looks for its new versions there, and the bundle of the Play Store, which must not and has no Internet
+    // permission. Same applicationId and same key: one installs over the other.
+    flavorDimensions += "store"
+    productFlavors {
+        create("github") {
+            dimension = "store"
+            isDefault = true
+        }
+        create("play") { dimension = "store" }
+    }
+
+    // The language is chosen inside the app: the Play Store must deliver the five of them, not the phone's only.
+    bundle {
+        language { enableSplit = false }
     }
 
     buildFeatures {

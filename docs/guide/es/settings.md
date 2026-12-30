@@ -47,6 +47,6 @@ Consulta [el icono de la barra de tareas](windows-tray.md).
 
 ## Acerca de
 
-La versión, el número de acontecimientos de la base y los enlaces **Código fuente**, **Versiones** (en GitHub), **Informar de una fecha errónea**, **Licencia GPL v3** y **Licencias de las fuentes y bibliotecas**. Cuando se conoce una versión más reciente, un indicador abre directamente su release.
+La versión, el número de acontecimientos de la base y los enlaces **Código fuente**, **Versiones** (en GitHub), **Informar de una fecha errónea**, **Licencia GPL v3**, **Licencias de las fuentes y bibliotecas** y **Política de privacidad**. Cuando se conoce una versión más reciente, un indicador abre directamente su release.
 
 **Buscar nuevas versiones al iniciar**: como mucho una vez al día, TimeFlies pregunta a GitHub por la última versión publicada. No se envía nada más. Desmarca la casilla para desactivarlo.

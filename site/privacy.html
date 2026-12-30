@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TimeFlies privacy policy</title>
+    <meta name="description" content="Privacy policy of TimeFlies for Android and Windows: no account, no data collected, everything stays on your device.">
+    <link rel="canonical" href="https://fugeekies.github.io/TimeFlies/privacy.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any">
+    <meta name="theme-color" content="#E8DFD2">
+    <style>
+        @font-face { font-family: Atkinson; font-weight: 400; font-display: swap; src: url("assets/fonts/atkinson-regular-latin.woff2") format("woff2"); }
+        @font-face { font-family: Atkinson; font-weight: 700; font-display: swap; src: url("assets/fonts/atkinson-bold-latin.woff2") format("woff2"); }
+        @font-face { font-family: Caveat; font-weight: 700; font-display: swap; src: url("assets/fonts/caveat-bold-latin.woff2") format("woff2"); }
+
+        /* Same palette as index.html. */
+        :root { --background: #E8DFD2; --text: #2B2420; --muted: #6A5D52; --accent: #9A4E1C; }
+        @media (prefers-color-scheme: dark) {
+            :root { --background: #1C1714; --text: #F1E8DD; --muted: #BFAF9F; --accent: #E39A62; }
+        }
+
+        body { max-width: 44rem; margin: 0 auto; padding: 1.25rem 16px 3rem; background: var(--background); color: var(--text); font-family: Atkinson, "Segoe UI", sans-serif; line-height: 1.6; }
+        a { color: var(--accent); }
+        .brand { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--text); text-decoration: none; font-family: Caveat, cursive; font-size: 2.1rem; line-height: 1; }
+        h1 { margin: 2rem 0 0.25rem; font-size: 2rem; line-height: 1.2; }
+        h2 { margin: 2rem 0 0.5rem; font-size: 1.25rem; }
+        .date { margin: 0; color: var(--muted); }
+    </style>
+</head>
+<body>
+    <a class="brand" href="./"><img src="assets/logo.png" alt="" width="56" height="56">TimeFlies</a>
+
+    <main>
+        <h1>Privacy policy</h1>
+        <p class="date">Last updated: 30 December 2026</p>
+
+        <p>This policy covers the TimeFlies app for Android and Windows, published by Fugeekies. In short: <strong>TimeFlies has no account, no ads and no analytics, and it does not collect or share any personal data.</strong></p>
+
+        <h2>What stays on your device</h2>
+        <p>TimeFlies saves only what you give it, in the app's own files on your device:</p>
+        <ul>
+            <li>your birth month and year (never the day), if you choose to give them, to work out your age at each event;</li>
+            <li>your own events (a title and a date), if you add any;</li>
+            <li>your settings: display style, language, region and themes shown.</li>
+        </ul>
+        <p>None of it is sent to us or to anyone else. The other ages you add on a screen are never saved. The events shown by the app are built into it.</p>
+
+        <h2>Exporting your events</h2>
+        <p>Settings › My events can write your events to a file, in the place you pick, and read it back. This happens only when you ask for it. If you pick an online storage service, that service's own policy applies to the file.</p>
+
+        <h2>Internet connections</h2>
+        <ul>
+            <li><strong>Android, from Google Play:</strong> the app makes no connection and does not have the Internet permission.</li>
+            <li><strong>Android, from the APK file, and Windows:</strong> once a day at most, the app asks GitHub for the number of the latest version. The request contains no personal data; like any connection, it shows your IP address to GitHub, whose <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> applies. You can turn this check off in Settings › About.</li>
+        </ul>
+        <p>Links in the app, such as the source of a date, open in your browser only when you tap them.</p>
+
+        <h2>Security, retention and deletion</h2>
+        <p>Your data is kept in the app's own folder, for as long as you keep the app. You can erase your birth month and year and your events at any time in Settings. On Android, that folder is private to the app and uninstalling TimeFlies deletes everything. On Windows, the files are in <code>%APPDATA%\TimeFlies</code> and remain after uninstalling: delete that folder to remove them. A file you exported is yours to delete.</p>
+
+        <h2>Changes and contact</h2>
+        <p>Any change to this policy is published on this page, with its date. For any question about privacy, open an issue on the <a href="https://github.com/Fugeekies/TimeFlies/issues">TimeFlies project page</a>. Issues are public: do not write personal information in them.</p>
+    </main>
+</body>
+</html>
