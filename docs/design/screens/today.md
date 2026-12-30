@@ -42,7 +42,7 @@
 * Réglages › Affichage peut activer « Regrouper les événements des jours suivants » : chaque date est une ligne pliable autonome, « Mercredi 4 novembre · 3 événements », ouverte ou refermée à la demande ; sans l'option, toutes les dates sont ouvertes au départ et chaque ligne peut être pliée.
 
 #### Bandeau de nouvelle version (décision du 16/11/2026)
-* Quand GitHub publie une version plus récente que celle qui tourne : un bandeau en haut de l'écran, « Nouvelle version : TimeFlies 0.2.0 », avec **Télécharger** (la page de la release dans le navigateur) et **Plus tard** (le bandeau ne revient qu'avec la version suivante).
+* Quand GitHub publie une version plus récente que celle qui tourne : un bandeau en haut de l'écran, « Nouvelle version : TimeFlies 0.2.0 », avec **Télécharger** (la page de la release dans le navigateur) et **Plus tard** (le bandeau ne revient qu'avec la version suivante). Jamais dans la version du Play Store (décision du 30/12/2026).
 * Rien sans version plus récente, sans connexion, avec la case décochée dans Réglages › À propos, ni dans une compilation locale.
 
 #### En style Album (décision du 27/12/2026, jalon 20)

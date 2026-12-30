@@ -43,7 +43,7 @@
 
 ---
 
-**Privacy policy:** TimeFlies has no account and sends no personal data. The events are built into the app and the settings stay on the device. The only connection is the update check: once a day at most, the app asks GitHub for the latest release, without sending any personal data (GitHub's [privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies to that request); it can be turned off in Settings › About. No data is collected.
+**[Privacy policy](https://fugeekies.github.io/TimeFlies/privacy.html):** TimeFlies has no account and sends no personal data. The events are built into the app and the settings stay on the device. The only connection is the update check: once a day at most, the app asks GitHub for the latest release, without sending any personal data (GitHub's [privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) applies to that request); it can be turned off in Settings › About. No data is collected.
 
 ---
 

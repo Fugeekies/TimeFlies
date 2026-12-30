@@ -194,6 +194,7 @@
     <string name="about_report">Report a wrong date</string>
     <string name="about_license">GPL v3 licence</string>
     <string name="about_third_party">Font and library licences</string>
+    <string name="about_privacy_policy">Privacy policy</string>
     <string name="about_privacy">No personal data leaves this device.</string>
     <string name="settings_release_check">Check for new versions at startup</string>
     <string name="settings_release_check_help">Once a day at most, TimeFlies asks GitHub for the latest published version. Nothing else is sent.</string>

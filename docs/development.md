@@ -25,12 +25,13 @@
 
 ```bash
 ./gradlew :desktopApp:run            # lance la version PC
-./gradlew :androidApp:assembleDebug  # compile l'APK de débogage
-./gradlew :androidApp:installDebug   # installe la version de débogage sur le téléphone ou l'émulateur
+./gradlew :androidApp:assembleGithubDebug  # compile l'APK de débogage (assemblePlayDebug : version du Play Store)
+./gradlew :androidApp:installGithubDebug   # installe la version de débogage sur le téléphone ou l'émulateur
 ./gradlew check                      # tous les tests, dont la validation des fichiers d'événements
 ./gradlew :data:desktopTest          # tests de la couche data seulement (affiche le rapport de couverture)
 ./gradlew :benchmarks:benchmark      # benchmarks (environ 1 min, hors de check)
 ./gradlew :desktopApp:siteScreenshots # captures de la page de présentation dans site/assets/
+./gradlew :desktopApp:playScreenshots # captures de la fiche Play Store dans src/desktopApp/build/play-store/
 ```
 
 Les benchmarks mesurent le chargement de la base et le calcul de chaque page, sur les fichiers réels et sur des jeux synthétiques de 500 à 10 000 événements. Les mesures s'écrivent dans `benchmarks/build/reports/benchmarks/mesures.json`, au format commun de [CI-Tools](https://github.com/Fugeekies/CI-Tools/tree/main/benchmark-report). La CI en fait un rapport, dans le résumé du run et en artefact. Pour l'obtenir sur son PC (Git Bash) :
@@ -87,7 +88,7 @@ En cas de fausse alerte : `git commit --no-verify`.
 - **Émulateur sans Android Studio** (mis en place le 16/11/2026) : le SDK de compilation (`sdk.dir`) n'est souvent pas modifiable sans droits administrateur ; l'émulateur vit dans un SDK utilisateur à part, `%LOCALAPPDATA%\Android\Sdk`.
   1. Une fois, en administrateur : `Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All`, puis redémarrer (accélération WHPX ; `emulator -accel-check` doit répondre « WHPX … is installed and usable »).
   2. Une fois : `sdkmanager --sdk_root=%LOCALAPPDATA%\Android\Sdk "emulator" "platform-tools" "cmdline-tools;latest" "system-images;android-36;google_apis;x86_64"`, puis, avec l'`avdmanager` de ce SDK (`ANDROID_SDK_ROOT` pointé dessus) : `avdmanager create avd --name TimeFlies_Pixel --package "system-images;android-36;google_apis;x86_64" --device pixel_7`.
-  3. À chaque fois : `& "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd TimeFlies_Pixel`, puis `./gradlew :androidApp:installDebug`.
+  3. À chaque fois : `& "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd TimeFlies_Pixel`, puis `./gradlew :androidApp:installGithubDebug`.
 - La version de débogage a son propre identifiant (suffixe `.debug`) : elle s'installe à côté de la version publiée sans l'écraser.
 - Widget : mise à jour forcée depuis le panneau de débogage. La tâche de minuit (`widget-midnight`) se voit dans **App Inspection › Background Task Inspector** d'Android Studio, ou avec `adb shell dumpsys jobscheduler | grep timeflies`.
 
@@ -136,20 +137,21 @@ Méthode reprise de LMU-DeltaRacing (décision du 16/11/2026) : pas de WiX, un i
 
 ### Publier une version
 1. Sur GitHub : **Actions › Release › Run workflow**, branche `main`, type de version **Majeur**, **Mineur** ou **Patch** (la première version, sans tag, devient `v0.1.0` en Mineur).
-2. Le workflow lance les tests, compile l'APK signée et l'installeur Windows, puis crée le tag `vX.Y.Z` et la release avec les deux fichiers et les notes tirées des PR fusionnées.
+2. Le workflow lance les tests, compile l'APK signée, le bundle du Play Store et l'installeur Windows, puis crée le tag `vX.Y.Z` et la release avec les deux fichiers et les notes tirées des PR fusionnées. Le bundle n'est pas joint à la release : il reste dans l'artefact `play-store-bundle` du run, à envoyer à la main ([`play-store.md`](play-store.md)).
 3. Pour essayer sans rien publier : décocher **Publier** ; les deux fichiers restent en artefacts du run (une branche autre que `main` est alors permise).
 
 Avant de publier, passer la section `## [Unreleased]` du `CHANGELOG.md` sous le numéro de la version, dans une PR.
 
 ### Construire en local
 ```bash
-./gradlew :androidApp:assembleRelease -Ptimeflies.version=0.1.0     # APK réduite par R8, signée avec la clé de débogage sans les variables de la clé
+./gradlew :androidApp:assembleGithubRelease -Ptimeflies.version=0.1.0     # APK réduite par R8, signée avec la clé de débogage sans les variables de la clé
+./gradlew :androidApp:bundlePlayRelease -Ptimeflies.version=0.1.0       # bundle du Play Store (docs/play-store.md)
 ./gradlew :desktopApp:createDistributable -Ptimeflies.version=0.1.0 # src/desktopApp/build/compose/binaries/main/app/TimeFlies/
 iscc /DAppVersion=0.1.0 packaging\windows\installer.iss                       # output\TimeFlies-Setup.exe (Inno Setup 6 installé)
 ```
 Sans `-Ptimeflies.version`, l'application affiche « version de développement » et ne cherche jamais de nouvelle version. Avec une version plus ancienne que la dernière publiée (`-Ptimeflies.version=0.0.9`), le bandeau « Nouvelle version » apparaît sur Aujourd'hui : c'est ainsi qu'il se teste.
 
-L'APK de release passe par **R8** (réduction du code, décision du 16/11/2026 : 11 Mo → 2,7 Mo). Après un changement de bibliothèque, l'installer sur l'émulateur (`adb install -r src/androidApp/build/outputs/apk/release/androidApp-release.apk`) et parcourir les écrans et le widget : une classe retirée à tort ne se voit qu'à l'exécution. Les règles propres à TimeFlies sont dans `src/androidApp/proguard-rules.pro`.
+L'APK de release passe par **R8** (réduction du code, décision du 16/11/2026 : 11 Mo → 2,7 Mo). Après un changement de bibliothèque, l'installer sur l'émulateur (`adb install -r src/androidApp/build/outputs/apk/github/release/androidApp-github-release.apk`) et parcourir les écrans et le widget : une classe retirée à tort ne se voit qu'à l'exécution. Les règles propres à TimeFlies sont dans `src/androidApp/proguard-rules.pro`.
 
 ### Clé de signature Android (une seule fois)
 La même clé doit signer toutes les versions : sans elle, Android refuse d'installer une mise à jour par-dessus. Elle n'est jamais dans le dépôt.
@@ -165,4 +167,4 @@ La même clé doit signer toutes les versions : sans elle, Android refuse d'inst
    gh secret set ANDROID_KEY_ALIAS --body timeflies
    gh secret set ANDROID_KEY_PASSWORD
    ```
-Sans ces secrets, le job « APK Android » s'arrête avec un message clair.
+Sans ces secrets, le job « Android » s'arrête avec un message clair.

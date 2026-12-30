@@ -122,7 +122,8 @@ data class WidgetPinning(val pin: (() -> Unit)?)
  * @param debugMode whether the panel is shown: from the start in a debug build, after 7 taps on the version in a
  *   release (issue #52); by default, shown whenever [debugTools] are given.
  * @param platform what only one platform adds (Windows tray, Android widget).
- * @param releaseUpdates the banner of a new version on Today; null where nothing is looked for (tests, previews).
+ * @param releaseUpdates the banner of a new version on Today; null where nothing is looked for (Play Store, tests,
+ *   previews): Settings then hides everything about versions.
  */
 @Composable
 fun App(
@@ -262,6 +263,7 @@ private fun MainScreens(
                     personalEvents = viewModel { PersonalEventsViewModel(personalEvents, clock, platform.files) },
                     // The hidden way to the debug panel (issue #52): only while it is not shown yet.
                     onUnlockDebug = if (debugTools != null && !debugEnabled) debugMode::enable else null,
+                    showReleases = releaseUpdates != null,
                 )
                 // Their reduced mode (without birth) also offers ages picked on the fly.
                 Destination.EQUIVALENCES -> EquivalencesScreen(

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the APK of the GitHub releases: the version of the Play Store never connects to anything. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Only to look for a new version on GitHub, once a day at most (decision of 16/11/2026). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+</manifest>

@@ -42,6 +42,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.YearMonth
+import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
 
@@ -77,7 +78,7 @@ fun main(args: Array<String>) {
 }
 
 /** The size of a screenshot in dp and its density. */
-private class Frame(val widthDp: Int, val heightDp: Int, val density: Float)
+internal class Frame(val widthDp: Int, val heightDp: Int, val density: Float)
 
 /** The fixed date of the screenshots: [TODAY_EVENT] came out in France 25 years earlier. */
 private val TODAY = LocalDate(2026, 12, 5)
@@ -106,7 +107,7 @@ private class MemoryPersonalEvents(sample: List<PersonalEvent>) : PersonalEventR
 
 /** One launch of the app, through which [Session] taps and captures. */
 @OptIn(ExperimentalTestApi::class)
-private class Session(private val test: ComposeUiTest, private val output: File) {
+internal class Session(private val test: ComposeUiTest, private val output: File) {
     /** Taps the node showing [text]; [substring] also finds text drawn inside a card that hides it from the merged tree. */
     fun tap(text: String, substring: Boolean = false) {
         test.onNodeWithText(text, substring = substring, useUnmergedTree = substring).performClick()
@@ -115,23 +116,27 @@ private class Session(private val test: ComposeUiTest, private val output: File)
 
     fun capture(name: String) {
         val file = output.resolve(name)
-        val image = test.onRoot().captureToImage().toAwtImage()
+        val captured = test.onRoot().captureToImage().toAwtImage()
+        // Opaque: the Play Console refuses transparency, and the screens have none.
+        val image = BufferedImage(captured.width, captured.height, BufferedImage.TYPE_INT_RGB)
+        image.createGraphics().apply { drawImage(captured, 0, 0, null) }.dispose()
         ImageIO.write(image, "png", file)
         println("$file (${image.width} x ${image.height})")
     }
 }
 
 @OptIn(ExperimentalTestApi::class, ExperimentalComposeUiApi::class, InternalComposeUiApi::class)
-private fun session(
+internal fun session(
     output: File,
     frame: Frame,
     style: DisplayStyle,
     personalEvents: List<PersonalEvent> = emptyList(),
+    language: AppLanguage = AppLanguage.ENGLISH,
     steps: Session.() -> Unit,
 ) {
     val clock = Clock { TODAY }
     val settings = MemorySettings(
-        Settings(birth = YearMonth(1991, 5), onboardingDone = true, displayStyle = style, language = AppLanguage.ENGLISH),
+        Settings(birth = YearMonth(1991, 5), onboardingDone = true, displayStyle = style, language = language),
     )
     val personal = MemoryPersonalEvents(personalEvents)
     val base = JsonEventRepository(readFile = ::readResourceFile, clock = clock, excludedGroups = { settings.settings.first().excludedEventGroups })

@@ -11,6 +11,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Added
 
+- Version Android pour le Play Store, à côté de l'APK de GitHub : sans recherche de nouvelle version ni permission Internet. Le workflow « Release » produit aussi son bundle signé ; fiche en cinq langues, images et procédure dans `docs/play-store.md`.
+- Politique de confidentialité sur [fugeekies.github.io/TimeFlies/privacy.html](https://fugeekies.github.io/TimeFlies/privacy.html), liée dans Réglages › À propos.
 - Quatre nouveaux types et un thème **Livres & manga** : livre ou manga phénomène (22 événements), victoire à l'Eurovision (25), jouet culte (6) et conquête spatiale (26, dont 6 venus des « Grands événements »).
 - Téléphones cultes : 8 premiers événements pour le type resté vide (Bi-Bop, Nokia 3310, iPhone, Pixel…).
 

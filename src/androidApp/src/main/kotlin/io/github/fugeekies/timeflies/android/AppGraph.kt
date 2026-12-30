@@ -5,7 +5,6 @@ import io.github.fugeekies.timeflies.data.debug.DataDebugTools
 import io.github.fugeekies.timeflies.data.events.JsonEventRepository
 import io.github.fugeekies.timeflies.data.personal.DataStorePersonalEventRepository
 import io.github.fugeekies.timeflies.data.personal.WithPersonalEvents
-import io.github.fugeekies.timeflies.data.release.GitHubReleases
 import io.github.fugeekies.timeflies.data.settings.DataStoreSettingsRepository
 import io.github.fugeekies.timeflies.data.time.AdjustableClock
 import io.github.fugeekies.timeflies.data.time.SystemClock
@@ -87,8 +86,8 @@ class AppGraph(filesDir: File, debug: Boolean) {
         clock = clock,
     )
 
-    // New versions on GitHub (decision of 16/11/2026); a local build has no version and never asks.
-    val releaseUpdates = ReleaseUpdates(GitHubReleases(::httpText), settings, clock, BuildConfig.RELEASE_VERSION)
+    /** New versions on GitHub, in the APK installed by hand; null in the version of the Play Store (ReleaseChannel.kt). */
+    val releaseUpdates: ReleaseUpdates? = releaseUpdates(settings, clock)
     val debugTools: DebugTools = DataDebugTools(adjustableClock, settings, baseEvents)
 
     /** The debug panel shown from the start in a debug build, otherwise after 7 taps on the version, for this run. */
